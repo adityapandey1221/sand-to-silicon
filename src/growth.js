@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {group,mesh,ramp,mix,material} from './stage.js'
+import {group,mesh,ramp,mix,material,shader} from './stage.js'
 import {tau,steel,dark,light,brass,carbon,ivory,aqua,cyl,band,bolts,shell,repeat,molten,halo} from './quartz-tools.js'
 import {wafer} from './wafer.js'
 
@@ -15,7 +15,15 @@ function puller(g){
  shell(vessel,'Heating element',brass,1.15,.03,1.03,.048,1.21)
  const spin=group(vessel)
  const pool=molten(spin,.927,1.02)
- cyl(spin,'Silicon melt',new T.MeshBasicMaterial({color:0xff6611,toneMapped:false}),.922,.274,.88)
+ const liquid=shader(`
+   void main(){
+     float d=vUv.y;
+     float wave=.03*sin(vUv.x*88.)+.015*cos(vUv.x*201.);
+     vec3 c=mix(vec3(.62,.09,.015),vec3(1.,.46,.034),smoothstep(-.08,.77,d+wave));
+     c+=vec3(1.,.4,.28)*smoothstep(.79,1.,d+wave*.48);
+     gl_FragColor=vec4(c,1.);
+   }`)
+ mesh(spin,new T.CylinderGeometry(.924,.903,.28,128,1,true),liquid,'Silicon melt',0,.88,0)
  repeat(spin,new T.BoxGeometry(.047,.12,.01),steel,'Rotation marks',36,
    (o,i,a)=>{o.position.set(1.101*Math.sin(a),.603,1.101*Math.cos(a));o.rotation.y=a})
  const shine=halo(vessel,0,1,.7,1.2)
@@ -33,7 +41,7 @@ function puller(g){
    const drop=ramp(45.9,48.4,t)
    charge.position.set(-1.6+drop*1.18,2.24-1.52*drop,.29)
    charge.rotation.y=t*.74
-   charge.visible=t<48.4
+   charge.visible=t<48.4&&t>=46.5
    spin.rotation.y=-t*.58
    pool(t)
    ring.scale.setScalar(diameter)
@@ -45,12 +53,13 @@ function puller(g){
 }
 // Circumferential striations on the as-grown ingot catch the strip light.
 function boule(){
- const mat=material(0x727984,.89,.185)
+ const mat=material(0x818894,.84,.213)
  mat.onBeforeCompile=p=>{
    p.fragmentShader=p.fragmentShader.replace('#include <roughnessmap_fragment>',`
      #include <roughnessmap_fragment>
      float h=dot(vViewPosition,vec3(viewMatrix[1]));
-     roughnessFactor+=.034*(.5+.5*cos(h*303.))*(1.-smoothstep(.004,.013,fwidth(h)));
+     diffuseColor.rgb*=.97+.025*sin(h*510.)+.02*cos(h*98.)+.012*sin(h*333.);
+     roughnessFactor+=.054*(.5+.5*cos(h*303.))*(1.-smoothstep(.004,.013,fwidth(h)));
    `)
  }
  return mat
@@ -86,7 +95,7 @@ export function growth(g){
    o.rotation.x=Math.PI/2
  })
  const sliced=group(crystal)
- const raw=material(0x718293,.73,.37)
+ const raw=material(0x53606b,.57,.46)
  const discs=[]
  for(let i=0;i<32;i++)discs.push(cyl(sliced,'Sawn wafer',raw,.417,pitch,0,0,0,.417,96))
  const finished=wafer(g)
@@ -106,13 +115,19 @@ export function growth(g){
  repeat(rinse,new T.CylinderGeometry(.004,.008,.63,6),aqua,'Rinse water',26,(o,i,a)=>{
    o.position.set(.43*Math.sin(a),.32,.43*Math.cos(a))
  })
+ const bath=group(g)
+ const solution=material(0x50bdc2,.13,.19)
+ solution.transparent=true;solution.opacity=.54;solution.depthWrite=false
+ cyl(bath,'Etchant',solution,1.065,.192,0)
+ cyl(bath,'Etch bath',dark,1.102,.083,-.125)
+ band(bath,steel,1.067,.087,.018,'Etch bath rim')
  const pad=group(g)
  cyl(pad,'Polishing cloth',ivory,.63,.075,.043)
  cyl(pad,'Polishing head',steel,.619,.137,.142)
  band(pad,brass,.615,.167,.017)
  cyl(pad,'Spindle',dark,.14,.41,.409)
  bolts(pad,.42,.218,12)
- return {plates,grip,body,tool:tool.vessel,saw,discs,pad,finished:finished.root,update(t){
+ return {bath,plates,grip,body,tool:tool.vessel,saw,discs,pad,finished:finished.root,update(t){
    const dip=ramp(47.7,49.7,t)
    const widen=ramp(50.2,54.4,t)
    const length=1.64*ramp(53.6,59.7,t)
@@ -142,16 +157,16 @@ export function growth(g){
    saw.position.x=-.55+1.1*slice-1.7*(1-ramp(65.4,66.65,t))+1.8*ramp(69.5,71,t)
    saw.visible=t>65.4&&t<71
    sliced.visible=t>=66.5&&t<74.6
-   const spacing=pitch+.008*expand
+   const spacing=mix(pitch,.043,expand)
    discs.forEach((d,i)=>{
-     d.position.y=(i-15.5)*spacing
-     d.scale.y=1-.18*slice
+     d.position.y=(i-15.5)*spacing+.145*expand*Math.max(0,i-28)
+     d.scale.set(1,1-.18*slice-.673*expand,1)
      d.visible=i<31||t<72.9
    })
    const y=mix(.99+15.5*spacing,1.25,zoom)
    const scale=mix(.417,1,zoom)
    const selected=discs[31]
-   selected.position.y+=.49*expand
+   selected.position.y+=.055*expand
    const level=y+.49*expand*(1-zoom)
    const polish=ramp(77.8,80,t)
    finished.surface.uniforms.polish.value=t<77.8?-1:mix(-1.1,1.15,polish)
@@ -162,20 +177,22 @@ export function growth(g){
    selected.visible=t<77.8
    if(t>=72.9){
      selected.position.y=level-crystal.position.y
-     selected.scale.set(scale/.417,mix(.82,.37,zoom),scale/.417)
+     selected.scale.set(scale/.417,mix(.147,.34,zoom),scale/.417)
      sliced.visible=t<77.8
      for(let i=0;i<31;i++)discs[i].visible=t<74.6
    }
-   plates.visible=t>=74.2&&t<76.3
+   plates.visible=t>=74.2&&t<75.72
    plates.position.y=level
    plates.children.forEach((p,i)=>{
-     p.position.y=(i*2-1)*1.38*(1-ramp(74.2,74.96,t)+ramp(75.66,76.3,t))
+     p.position.y=(i*2-1)*1.38*(1-ramp(74.2,74.72,t)+ramp(75.21,75.72,t))
      p.rotation.y=(i*2-1)*t*3
    })
-   rinse.visible=t>=76.5&&t<77.78
+   bath.position.y=level-1.6*(1-ramp(75.5,75.96,t)+ramp(76.55,76.93,t))
+   bath.visible=t>75.5&&t<76.93
+   rinse.visible=t>=76.63&&t<77.98
    rinse.position.y=level
    rinse.rotation.y=t*4
-   rinse.scale.setScalar(ramp(76.5,76.88,t)*(1-ramp(77.4,77.78,t)))
+   rinse.scale.setScalar(ramp(76.63,76.97,t)*(1-ramp(77.4,77.78,t)))
    pad.visible=t>=77.25&&t<80.7
    pad.position.set(-2+1.7*ramp(77.25,78.15,t)+.76*polish+1.85*ramp(79.87,80.7,t),level,0)
    pad.rotation.y=t*4

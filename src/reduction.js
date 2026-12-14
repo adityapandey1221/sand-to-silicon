@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {mesh,group,ramp,material} from './stage.js'
-import {tau,steel,light,brass,ivory,dark,carbon,hot,cyl,band,bolts,box,shell,pipe,repeat,molten,halo} from './quartz-tools.js'
+import {tau,steel,light,brass,dark,carbon,hot,cyl,band,bolts,box,shell,pipe,repeat,molten,halo} from './quartz-tools.js'
 import {random} from './views.js'
 
 export function sand(g){
@@ -21,12 +21,12 @@ export function sand(g){
    o.rotation.set(rand()*3,rand()*3,rand()*3)
    return new T.Color(palette[Math.floor(rand()*palette.length)]).multiplyScalar((.26+.65*rand())*(.70+.30*Math.cos(1.6*x-.4)))
  })
- const rock=new T.IcosahedronGeometry(1,1)
+ const rock=new T.IcosahedronGeometry(1,2)
  const pos=rock.attributes.position
  for(let i=0;i<pos.count;i++){
    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i)
    const f=1+.08*Math.cos(x*7+y*6-z*2)+.09*Math.sin(z*4-y*5)
-   pos.setXYZ(i,x*f+.17*y,y*f*.93,z*f*.82)
+   pos.setXYZ(i,x*f+.27*y,Math.min(.87-y*.08,y*f*.93),z*f*.82)
  }
  rock.computeVertexNormals()
  const crystal=new T.ShaderMaterial({
@@ -40,25 +40,35 @@ export function sand(g){
    }`,
    fragmentShader:`varying vec3 N,P,V;
    uniform float time;
+   // A few tilted planes fracture the refracted ray inside the grain.
+   float fissure(vec3 p,vec3 axis){
+     float w=dot(p,axis)+.085*sin(dot(p.zxy,axis)*9.);
+     w+=.017*sin(w*24.+p.x*33.)+.003*cos(110.*p.z);
+     return (1.-smoothstep(.0,.023,abs(w)))*.27+.09*step(0.,w);
+   }
    void main(){
      vec3 v=normalize(V),n=normalize(N),r=reflect(-v,n);
-     vec3 q=refract(-v,n,.65)+P*.42;
+     if(!gl_FrontFacing)n=-n;
+     vec3 q=refract(-v,n,.646)+P*.57;
      float f=pow(1.-abs(dot(n,v)),2.);
      float l=.5+.5*sin(q.y*8.+q.x*11.+cos(q.z*15.));
      float ridge=abs(sin(dot(q,vec3(1.,1.6,-.7))*6.+.15*sin(20.*P.z)));
      float glint=pow(max(0.,dot(r,normalize(vec3(sin(.77*time),.74,.45)))),30.);
-     vec3 c=mix(vec3(.43,.26,.115),vec3(.99,.87,.62),.58*l+.36*(.5+.5*r.y));
+     vec3 c=mix(vec3(.115,.19,.22),vec3(.95,.91,.82),.55*l+.43*(.5+.5*r.y));
+     float lace=fissure(q,vec3(.57,.21,-.28))+fissure(q,vec3(.39,-.94,.33))+fissure(q,vec3(.4,.75,.37));
+     c+=lace*vec3(.82,.96,1.)+.2*pow(1.-abs(r.x),12.);
+     c+=.037*fract(sin(dot(P,vec3(437.,911.,738.)))*6422.);
      c+=.08*(1.-smoothstep(0.,.09,ridge));
      c+=vec3(.22,.43,.54)*f+vec3(.85,.94,1.)*glint;
      c+=vec3(.54,.8,.95)*pow(max(0.,r.y),15.);
-     gl_FragColor=vec4(c,.90+.10*f);
-   }`,transparent:true})
+     gl_FragColor=vec4(c,gl_FrontFacing?.64+.33*f:.62);
+   }`,transparent:true,side:T.DoubleSide})
  const grain=mesh(g,rock,crystal,'Quartz · silicon dioxide')
  const shine=halo(g,0,0,0,.53,0xfff8e0)
  return {grain,shine,update(t){
    const k=ramp(1.4,8,t)
    grain.scale.setScalar(.092+.295*k)
-   grain.position.y=.88+.51*k
+   grain.position.set(0,.88+.51*k,0)
    grain.rotation.set(.25+.035*t,.14*t,.32)
    crystal.uniforms.time.value=t
    shine.position.copy(grain.position)
@@ -99,20 +109,28 @@ export function furnace(g){
  const lightSource=new T.PointLight(0xff680d,3,2.44)
  lightSource.position.set(-.1,1.04,.52);g.add(lightSource)
  const tap=group(g)
- tap.position.set(-.26,.86,.96)
+ tap.position.set(-.30,.86,.93)
  box(tap,dark,'Tap channel',0,-.048,.22,.23,.066,.62)
  for(const x of [-.115,.115])box(tap,steel,'Tap channel',x,-.012,.22,.038,.13,.62)
  const flow=group(tap)
  pipe(flow,'Molten silicon',hot,[[0,0,-.14],[0,0,.45],[0,-.025,.58],[0,-.12,.65],[0,-.681,.73]],.056)
  const flare=halo(tap,0,-.17,.68,.96)
- const ladle=group(tap);ladle.position.set(0,-.79,.75)
+ const ladle=group(tap);ladle.position.set(0,-.79,.713)
  cyl(ladle,'Ladle base',dark,.31,.09,.08)
  const cup=new T.LatheGeometry([[.29,.064],[.302,.069],[.403,.472],[.38,.475],[.269,.092],[.002,.092]].map(p=>new T.Vector2(...p)),64)
  mesh(ladle,cup,dark,'Ladle')
  for(const y of [.08,.37,.47])band(ladle,steel,.302+.21*y,y,.024)
  const fill=cyl(ladle,'Collected silicon',hot,.37,.018,.475)
  for(const x of [-.41,.41])box(ladle,steel,'Lifting lug',x,.37,0,.098,.09,.16)
- return {tap,update(t){
+ const gas=[]
+ for(let j=0;j<7;j++)gas.push(mesh(g,new T.SphereGeometry(.026,12,8),light,'Carbon monoxide'))
+ return {tap,gas,update(t){
+   gas.forEach((d,i)=>{
+     const k=(t*.42+i/7)%1
+     d.visible=t<15.8
+     d.position.set(-.54+.071*Math.cos(9*k),1.24+k*.87,.12+.036*Math.sin(13*k))
+     d.scale.setScalar(Math.sin(k*Math.PI))
+   })
    updatePool(t)
    const k=ramp(14.8,16.3,t)
    flow.scale.set(k,1,1);flow.visible=k>.01

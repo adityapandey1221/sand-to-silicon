@@ -1,0 +1,16 @@
+{
+ "visual":{
+  "lighting":8,"materials":7,"composition":8,"motion":8,"labels":9,"atmosphere":7,"overall":8,
+  "improvements":["Translucent quartz, glowing melt, thinner wafers and a matching final caption.","The impurity outlet, gas particles and separate finishing steps help show the process."],
+  "remaining":["Regular triangular facets on quartz.","The rods and ingot look similarly machined. Wafer reflections are bright.","The last finishing operations need more time."],
+  "motionBasis":"Sampled staging and pacing. Playback smoothness unverified."
+ },
+ "accuracy":{
+  "overall":9.5,"issues":[],
+  "simplifications":["The column shows one cut of the purification process.","The wafer thickness and spacing are exaggerated.","Slurry omitted. Cleaning and inspection summarized by a caption."]
+ },
+ "clarity":{
+  "overall":9.3,"beats":[10,10,8,10,9,9,9],
+  "notes":["Make the origin of trichlorosilane and the significance of grain boundaries more explicit.","The ingot callout was hard to see in the still.","Lapping, etching and rinsing pass quickly."]
+ }
+}

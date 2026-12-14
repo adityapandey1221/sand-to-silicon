@@ -155,6 +155,37 @@ First chapter baseline. The 24-sample SwiftShader path at 588 × 333 peaked at 1
 
 Independent still and sequence reviews scored visual **7** (lighting 7, materials 6, composition 8, motion 7, labels 8, atmosphere 7), accuracy **9**, clarity **8.4** (10 / 9 / 7 / 8 / 9 / 9 / 7). The crystal-structure caption came before any lattice. The purity sequence lost the route of the liquid and the etching step was easy to miss. The grain looked metallic and the wafer edges looked thick. Retain as comparison evidence. Below the visual target, so continue the chapter review.
 
+### Round 2 · Following the material through the machines
+
+[Baseline 67debe3](evidence/ch01/r1/) → [Revised screenshots and inspection links](evidence/ch01/r2/) · [Sampled motion](evidence/ch01/r2/motion.jpg) · [Judge JSON](evidence/ch01/r2/judges.json) · [Cloud run](evidence/ch01/r2/bench.json) · [Repeat](evidence/ch01/r2/bench-repeat.json)
+
+Follow the grain, the purified stream and the piece of cooled rod through changes of equipment. The cutaway now identifies escaping CO and the outlet for less volatile impurities. The next beat explains vaporizing the liquid and adding hydrogen. The quartz refracts light through irregular facets, the melt has a glow gradient, and three thin slices rise off the stack. A labeled etch bath separates lapping from rinsing. The closing label describes the blank wafer. The lattice belongs to chapter 2.
+
+| Independent review | Round 1 → 2 |
+| --- | --- |
+| Visual overall | 7 → **8** |
+| Lighting, materials, composition | 7 / 6 / 8 → 8 / 7 / 8 |
+| Motion, labels, atmosphere | 7 / 8 / 7 → 8 / 9 / 7 |
+| Accuracy | 9 → **9.5** |
+| Clarity | 8.4 → **9.3** |
+| Clarity by beat | 10 / 9 / 7 / 8 / 9 / 9 / 7 → 10 / 10 / 8 / 10 / 9 / 9 / 9 |
+
+The judges saw the locked stills and sampled sequence. The visual judge also saw the supplied references. No scores fell. Materials and atmosphere remain at 7. The ingot and rods have similar reflections, the sliced wafers are bright and the last three finishing steps move quickly. Slurry and some separation stages are omitted. Sources explain the chemical conversion, grain boundaries and the schematic dimensions. Keep this revision for the M5 checkpoint.
+
+| 24 samples at 588 × 333, SwiftShader | Round 1 | Round 2 | Repeat after rewind fix |
+| --- | ---: | ---: | ---: |
+| Average fps | 3.759 | 4.238 | 4.180 |
+| p50 / p95 in ms | 188.3 / 770.3 | 174.9 / 757.2 | 164.2 / 579.8 |
+| p99 and worst in ms | 890.9 | 759.2 | 831.1 |
+| Over 16.7 / 33.3 ms | 24 / 24 | 24 / 23 | 24 / 23 |
+| Resolution drops | 0 | 0 | 0 |
+| Calls / triangles | 115 / 296,356 | 115 / 296,456 | 115 / 296,456 |
+| Load / initial compile in ms | 358.5 / 74.5 | 313 / 87.6 | 316.4 / 66.8 |
+
+The added geometry costs 100 triangles at the sampled peak. The shared environment remains 950,272 estimated bytes. Compilation time varied between runs. This visual revision bundles related corrections and cannot isolate their timing effects. Every software run misses the hardware time limits. GPU timers were unavailable.
+
+**Verification.** The production build and five tests passed. The [pose test](tests/quartz.test.js) checks all 4,980 poses before frustum culling. The conservative upper bounds are **131 draw calls** and **308,958 triangles**. It also compares visible transforms when scrubbing forward and back through 23 timestamps. Rewinding to the saw initially left the selected wafer enlarged. Resetting all three scale axes fixed it. The repeat capture matched the reviewed chapter imagery at all 16 locks. Minor pixel changes were confined to the playback controls. No changes to the p95 gate.
+
 ## BENCH NEEDED
 
 On the M5 MacBook Air, turn Low Power Mode off, use Chrome at 100% zoom with graphics acceleration and a 60 Hz display, and close DevTools.

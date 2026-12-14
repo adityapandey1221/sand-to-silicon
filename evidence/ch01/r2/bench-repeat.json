@@ -1,0 +1,122 @@
+{
+  "tests": [
+    "quartz"
+  ],
+  "seed": 130571,
+  "preset": "native",
+  "scale": 0.2,
+  "samples": 24,
+  "bench": true,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "devicePixelRatio": 1,
+  "chapters": [
+    {
+      "name": "quartz",
+      "chapter": 1,
+      "loadMs": 316.4,
+      "shaderCompileMs": 66.8,
+      "frameMs": {
+        "frames": 24,
+        "avgFps": 4.18,
+        "p50": 164.2,
+        "p95": 579.8,
+        "p99": 831.1,
+        "worst": 831.1,
+        "over16_7": 24,
+        "over33_3": 23
+      },
+      "resolution": [
+        {
+          "frame": 0,
+          "w": 588,
+          "h": 333
+        }
+      ],
+      "drops": 0,
+      "calls": 115,
+      "triangles": 296456,
+      "textureBytes": 950272,
+      "gpuMs": {
+        "available": false,
+        "disjoint": false,
+        "main": null,
+        "shadows": null,
+        "ao": null,
+        "bloom": null,
+        "volumetrics": null,
+        "post": null
+      },
+      "hidden": false,
+      "atTargetSize": false,
+      "fullTest": false,
+      "withinLimits": false,
+      "checkpoints": [
+        {
+          "t": 0,
+          "calls": 5,
+          "triangles": 273928
+        },
+        {
+          "t": 7.217,
+          "calls": 5,
+          "triangles": 273928
+        },
+        {
+          "t": 14.435,
+          "calls": 53,
+          "triangles": 35032
+        },
+        {
+          "t": 21.652,
+          "calls": 115,
+          "triangles": 99080
+        },
+        {
+          "t": 28.87,
+          "calls": 74,
+          "triangles": 64378
+        },
+        {
+          "t": 36.087,
+          "calls": 58,
+          "triangles": 25608
+        },
+        {
+          "t": 43.304,
+          "calls": 55,
+          "triangles": 24408
+        },
+        {
+          "t": 50.522,
+          "calls": 20,
+          "triangles": 16086
+        },
+        {
+          "t": 57.739,
+          "calls": 21,
+          "triangles": 16534
+        },
+        {
+          "t": 64.957,
+          "calls": 5,
+          "triangles": 1218
+        },
+        {
+          "t": 72.174,
+          "calls": 33,
+          "triangles": 12290
+        },
+        {
+          "t": 79.391,
+          "calls": 9,
+          "triangles": 7650
+        },
+        {
+          "t": 83,
+          "calls": 4,
+          "triangles": 5314
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {mesh,group,ramp,material} from './stage.js'
-import {tau,steel,light,brass,dark,carbon,ivory,aqua,cyl,band,bolts,shell,pipe,repeat,halo} from './quartz-tools.js'
+import {tau,steel,light,brass,dark,carbon,aqua,cyl,band,bolts,shell,pipe,repeat,halo} from './quartz-tools.js'
 
 export function distill(g){
  const mist=material(0x279bb1,.23,.23)
@@ -21,7 +21,7 @@ export function distill(g){
  band(column,dark,.47,.22,.036)
  cyl(column,'Vapor outlet',steel,.116,.19,2.44)
  pipe(g,'Chlorosilane feed',brass,[[-1.51,.28,0],[-1.51,1.17,0],[-.89,1.17,0]],.065)
- pipe(g,'Bottoms',steel,[[-.46,.18,0],[-.46,.18,.7],[-1.34,.18,.7]],.049)
+ pipe(g,'Less volatile impurities',brass,[[-.46,.18,0],[-.46,.18,.7],[-1.34,.18,.7]],.049)
  pipe(g,'Overhead vapor',steel,[[-.47,2.5,0],[-.47,2.6,0],[.87,2.6,0],[.87,2.28,0]],.055)
  const condenser=group(g);condenser.position.x=.87
  cyl(condenser,'Condenser',dark,.23,.95,1.85)
@@ -71,6 +71,8 @@ export function deposit(g){
    cores.push(bridge)
  }
  const glow=halo(g,0,1.26,.68,2.9)
+ const inlet=[]
+ for(let i=0;i<19;i++)inlet.push(mesh(g,new T.SphereGeometry(.015,8,6),aqua,'Trichlorosilane vapor and hydrogen'))
  const fragment=group(g)
  const shardMat=material(0xa6b6c7,.86,.22)
  shardMat.flatShading=true
@@ -80,6 +82,11 @@ export function deposit(g){
    part.rotation.set(.6*i,i,1.6*i)
  }
  return {rods,fragment,update(t){
+   inlet.forEach((o,i)=>{
+      const f=(t*.49+i*.314)%1
+      o.position.set(.64*Math.cos(i*7+.7*f),.36+1.48*f,.64*Math.sin(i*7+.7*f))
+      o.visible=t<40
+   })
    const k=ramp(35.2,41.3,t),show=ramp(40.7,43.6,t)
    for(const m of cores)m.scale.set(.16+.84*k,1,.16+.84*k)
    hotRod.emissive.setRGB(2.35,.29,.015).multiplyScalar(1-ramp(39,43,t))
