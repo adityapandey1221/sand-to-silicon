@@ -1,1225 +1,2810 @@
-# From Sand to Silicon
+# From sand to Paris
 
-## The question that holds the scroll together
+**Storyboard for review** · 18 sections · 206 scenes · 429 fixed views · 44:04 at the suggested reading pace
 
-**What word could come next after “A grain of”?** Begin with the viewer pressing Send. At the end, they should be able to explain to a classmate how electricity helped put “sand” on the screen, why another ending was possible and which work happened before they pressed Send. Each stop should answer one question, show what changed and give a reason to look closer. Introduce each new term next to a visible example. Keep equations and extra qualifications available in Sources.
+**What is the capital of France?** A thumb presses Enter. Three dots pulse once. We leave the answer hanging while we learn how to make one electrical decision and how to combine billions of them. The same phone, question and unfinished pulse return for the final descent. The answer arrives a piece at a time. Only then does the glass dissolve into the sand we started with.
 
-The [interactive overview](https://sand-to-silicon.vercel.app/) is a short path through the whole idea. Its timestamps differ from the proposed long film below. The [24 captions](src/journey.js), [camera locks](src/views.js) and [worked arithmetic](src/example.js) share one reversible timeline.
+[Scene index](#scene-index) · [How to read a scene](#how-to-read-a-scene) · [One addition](#one-addition) · [TinyQV source and layout](#the-real-chip) · [The Paris calculation](#the-paris-replay) · [Build and review order](#build-and-review-order) · [Reference frames](REFS.md)
 
-| Time | What the viewer can follow |
+This replaces the earlier storyboard and narration plan. It describes the proposed experience. The [previous release](https://github.com/adityapandey1221/sand-to-silicon/tree/82328a68045cd99b003e5bd55323fbd6e603e6b7) remains available for comparison.
+
+## Scene index
+
+Each question opens its section in the reader’s own words. Show the problem visually before the first explanation. The questions in the last column below are the opening lines, followed by the scene sentences. Do not stack them. The time column is a reference for the camera and voice pass. A reader can stop anywhere.
+
+| Section | Start | Scenes | Opening question |
+| --- | ---: | ---: | --- |
+| [01 The hook](#01-the-hook) | 00:00 | 5 | What happens in the gap between pressing Enter and seeing a reply? |
+| [02 Electricity](#02-electricity) | 01:02 | 10 | What has to happen for a lamp to light? |
+| [03 Bits](#03-bits) | 03:00 | 9 | How can the same lamp stand for a number, a letter or a picture? |
+| [04 Sand to wafer](#04-sand-to-wafer) | 04:51 | 10 | How can a rough rock give us a surface for tiny, repeatable switches? |
+| [05 Semiconductors](#05-semiconductors) | 06:58 | 8 | How can we choose where charge will move inside one crystal? |
+| [06 The transistor](#06-the-transistor) | 08:37 | 9 | How can one electrical signal control another without moving a lever? |
+| [07 Logic gates](#07-logic-gates) | 10:28 | 9 | How can switches test a condition and produce a reliable answer? |
+| [08 Adders](#08-adders) | 12:20 | 9 | How do switches add numbers too large for a single bulb? |
+| [09 Memory](#09-memory) | 14:21 | 11 | How can we keep eight after the inputs have gone away? |
+| [10 The CPU](#10-the-cpu) | 16:35 | 11 | Who chooses the inputs and decides when the answer is safe to save? |
+| [11 Making the chip](#11-making-the-chip) | 18:54 | 21 | How do we turn a working diagram into physical switches and wires? |
+| [12 Software](#12-software) | 23:17 | 11 | How does a line someone writes cause a particular wire to change? |
+| [13 Text as numbers](#13-text-as-numbers) | 25:58 | 7 | How should a computer break our question into pieces it can reuse? |
+| [14 Vectors, matrices and GPUs](#14-vectors-matrices-and-gpus) | 27:24 | 13 | How can we compare many clues at once? |
+| [15 Neural networks](#15-neural-networks) | 30:02 | 12 | Who chooses the numbers a useful calculation needs? |
+| [16 Language models](#16-language-models) | 32:31 | 30 | How can a network use earlier text to predict the next piece? |
+| [17 The data center](#17-the-data-center) | 39:06 | 9 | Where can all those numbers fit and how does the question reach them? |
+| [18 The finale](#18-the-finale) | 41:00 | 12 | Can you explain what happened when you pressed Enter? |
+
+## How to read a scene
+
+**Show, name, test.** Lead with an observable change. A lit lamp goes dark when a contact lifts. Let the viewer see that opening first, then name the effect with the one sentence in the quotation. Give the object, the sentence and the control the same point of focus. The scene headings, technical notes and review questions are production directions. Reveal a technical label only after its referent is visible. If a learner must open Sources to follow the main argument, split the scene.
+
+**The two examples.** Carry the five and three trays into the paper addition, a remembered eight, a CPU instruction, a physical design example and finally the software that requested the addition. Keep `x = a + b` in a small margin locator from 08 through 12. At 13 restore the **exact** frozen question. Keep a small chip of that sentence visible through the math and practice scenes, then return the same seven input pieces to the model. Preserve spaces, capitalization and punctuation. From the first model score until the end of inference, keep **Toy example · illustrative probabilities** visible, including during zooms.
+
+### The reading surface
+
+- Use a real document with eighteen addressable sections, normal native scroll height and a shared sticky stage. Drive a reversible camera timeline from each section’s measured top, bottom and the current page offset. Each section pins while its scenes play. A range of scroll positions maps to a range of motion within each scene. No intercepted wheel deltas, automatic slide changes, mandatory clicks, scroll snapping or invisible timers that advance the story.
+- Size each scene’s track from its review duration, starting around one viewport per ten reference seconds. Reserve a quiet region after a reveal. On resize, font load or phone rotation, recover the same scene ID and fraction. Browser Back restores position. Page Up, Page Down, scrollbar dragging, touch and a trackpad must all reach every frame. The jump menu lists all eighteen section questions. **Zoom in a level** and **Back** navigate to real in-page anchors.
+- The ladder order is **Sand → Silicon → Transistor → Gate → Adder → Memory → CPU → Chip → Software → Tokens → GPU → Model → Data center**. Start with unlit marks at the freeze. Mark Sand at the hand. Electricity and Bits use small named substeps on this first rung. Map the other sections to the headings below. Keep the current rung bright with a pointer, the visited path visible and future marks subdued. Reveal names as their pictures appear. On phones retain all thirteen marks plus the current name. The finale revisits rungs in camera order. Highlight the earlier picture for one to two seconds at each change.
+- Keep a ruler visible beside the ladder. In physical scenes it measures length at the selected point in the active view. Project two points separated in the camera’s horizontal direction at that depth, select a readable 1, 2 or 5 × 10ⁿ interval and update continuously through m, cm, mm, µm and nm. Tie calipers to named endpoints. On an oblique plane use the local tangent and say what is measured. In split views give each magnification a ruler. Mark approximate dimensions, schematic distances and stretched heights. A purely abstract view retains the ruler slot with a real unit such as **4 bits**, **1 cycle**, **7 tokens** or **1 grid step** and the label **diagram**. Never imply that attention has a physical length.
+- The default scroll path demonstrates every result even without input. Pause at any point to change a variable. A slider updates the neighboring diagram immediately. Orbit, hover, tap and keyboard focus expose parts. Reserve vertical touch for scrolling, with horizontal controls and explicit accessible alternatives to dragging. Let text fields retain typing and selection. Give every widget a reset and a visible readout. Preserve edited values on reverse scroll. Bind linked scenes to the same state and label deliberate switches to the canonical replay. Clear the alternate example only on reset.
+- An optional **Sources and simplifications** panel exposes the current note, definitions and cited examples. A small **Simplified**, **Analogy**, **Time compressed**, **Measured layout** or **Toy example** marker stays on the relevant view. Do not place essential explanations only in hover text. Reduced motion uses matched landmarks and short fades, identical controls, captions and reading order. Keep a text transcript and deterministic keyboard equivalents. No question or name leaves the browser in this demonstration.
+
+### The visual system
+
+Keep the [production brief](PROMPT.md) for material, camera and lighting details. The section order, interaction and review stops here take precedence. Use the approved wafer study for the lighting rig. Reference footage guides framing and timing only.
+
+| What the viewer sees | Fixed meaning and treatment |
 | --- | --- |
-| 0:00–0:20 | Send the message. The browser encodes and encrypts it. Packets reach the service. |
-| 0:20–0:59 | Isolate three pieces of the phrase. IDs select table rows. Attention weights the rows, then the columns add up to [1, 2]. |
-| 0:59–1:22 | Move into one compute unit on an illustrative GPU. Look under the wiring at a silicon switch. |
-| 1:22–3:03 | Go back to the factory. The entire first chapter and the inspection dive show how a chip came to exist before Send. |
-| 3:03–3:31 | Return to execution. Toggle a voltage. Close two switches to see the condition for a binary carry. |
-| 3:31–3:59 | Retrieve [1, 2]. Multiply by the learned weights for one candidate. Convert four scores into chances. |
-| 3:59–4:36 | Draw a ticket, decode ID 3 and return the text. Explain how the next round can use the new piece. Pull back to the sand. |
+| Material and light | Slate hex floor #0D0F12, soft contact shadows, broad key, cool rim #80D8FF, beveled edges and a dark falloff. Realistic roughness before bloom. For cleanrooms use high-key 5500 K strips, matte shells and amber carriers. Keep reference images internal. |
+| Charge | Electrons are cyan #24E6FF dots with minus signs on inspection. Holes are hollow pink #F690B9 rings. White fronts show an electrical disturbance, separate from charge drift. |
+| Logic | **1** is orange #FF962F on a solid lit line. **0** is dim grey #57616D on a thin line with a readable numeral. Unsettled is a dashed outline and a dash. Clock edges use yellow #FFDB57 ticks. Gates retain their labels at every scale. |
+| Doping and fabrication | N type #227E79 with dotted texture, P type #A34F75 with hatching. Body material near-black silicon, copper #C87A3E, oxide #E3DAC9, terracotta gate #B84328, green resist #4EA863. Show nature and type separately at cut surfaces. |
+| Paths | Address chevrons green, instruction ribbons violet, data squares white. The bits inside obey the orange and grey rule. Use named, directional arrows. Circuit junctions have dots. |
+| Math | Black plane with fine ticks. Color follows a value between positions. Use blue and gold for row and column brackets, signs and lengths for numbers. Preserve the source row while a copy moves. Red triangles and blue circles identify training examples independently of bit values. |
+| Model | One outline for the current position, thicker arcs for larger shares, thin ghost of the previous total. Separate attention over **positions** from probabilities over **next pieces**. Avoid a mark suggesting a single neuron contains Paris. |
 
-The overview uses one toy head with identity value mapping, invented weights and no positional encoding. Its distinct rows [4, 0], [0, 2], [0, 4] make it possible to follow both columns. One quarter, one half and one quarter of those rows add up to [1, 2]. The final dot product for “ sand” is 1 × (ln 5 − 0.8) + 2 × 0.4 = ln 5. The other three scores are zero. Softmax yields 1, 1, 1 and 5 shares of eight. The draw uses the same probabilities as the film example. Those numbers illustrate a mechanism and make no claim about OpenAI's actual predictions.
+**Motion and continuity.** Frame the contact, facet or cell carried into the next scene at the same projected position while the surroundings change. Preserve a small overview window through a deep zoom. Match exposure and velocity across anchors. Use a short radial streak only in the middle of a scale transition. Hold one main label and at most two context labels. On physical shots use camera parallax and real geometry. Sand, fab, layout and data-center travel may use original Blender renders at explicitly indexed positions if necessary. Controls, probes, circuit paths, learning and model calculations remain live. Do not flatten an orbit into a warped image.
 
-Keep the two directions connected as the longer chapters arrive. Name what the GPU needs before explaining the fabrication step. When a bit changes, show how it contributes to a calculation. Once a word appears, return to the same question and show the trip back to the browser. Network routing and model architecture vary. Distinguish the little teaching CPU in chapters 7–9 from the accelerator used for model inference.
+**Three clocks.** The chat waits at Enter. Manufacturing and training are earlier work. Execution resumes in the finale. At every compressed transition change the tool or object in frame, show a stage verb and advance a small clock marked **later**, **hours pass**, **weeks compressed** or an explicit step count. Use an illustrative value only with that label. Hold the first complete process loop at reading speed and pause two seconds before accelerating. A slow-motion carrier view says **motion slowed**. Reader time has no bearing on device latency.
 
-## Long film
+### Camera and timing key
 
-**Revised storyboard**　·　11 chapters　·　96 beats　·　21:01 proposed running time
+Each scene below specifies an absolute start, duration and two or three fixed timestamps. The first lock targets the first named object, the last targets the result and any middle lock targets the operation between them. Each time value identifies a unique camera and state when paired with its scene ID. A repeated front view means the camera holds its frame as the contents move.
 
-A grain of quartz becomes a polished wafer. One line of code takes us inside a transistor. The final word brings us back to the grain.
+| Code | View | Azimuth | Elevation | Distance in target radii |
+| --- | --- | ---: | ---: | ---: |
+| W | Wide context | 35° | 31° | 4.8 |
+| M | Surface skim | −26° | 13° | 3.7 |
+| C | Close component | −38° | 24° | 3.5 |
+| X | Cutaway | 12° | 9° | 3.9 |
+| H | High oblique | 24° | 49° | 4.0 |
+| P | Plan | 0° | 87° | 4.2 |
+| F | Front diagram | 0° | 0° | Orthographic, 12% margin |
 
-[Scratch narration](NARRATION.md)　·　[Full trace](#09-the-full-trace)　·　[Worked examples](#worked-examples)　·　[Camera views](#repeatable-camera-views)　·　[60 reference frames](REFS.md)　·　[Progress](PROGRESS.md)
+Local Y is up and +Z is front. Use a 36° vertical field of view, zero roll and the selected object’s bounding sphere. For F, fill the diagram’s allotted safe area. The last target becomes the next entry anchor. Fit smooth position, orientation and logarithmic scale through the locks. Use local origins for very small distances. The finale’s traveling insets use the indicated framing inside a single unbroken outer camera move. No cut to a full-screen diagram on the way back.
 
-| Start | Chapter | Time | Question |
-| --- | --- | ---: | --- |
-| 00:00 | [01 Quartz to a mirror](#01-quartz-to-a-mirror) | 01:23 | How do we turn silica into a single crystal of silicon? |
-| 01:23 | [02 One switch](#02-one-switch) | 01:35 | What has to move for a switch with no moving parts to turn on? |
-| 02:58 | [03 Drawing a chip](#03-drawing-a-chip) | 01:34 | Who decided where that gate belongs? |
-| 04:32 | [04 Inside the fab](#04-inside-the-fab) | 03:02 | How can a flat pattern become a three-dimensional circuit? |
-| 07:34 | [05 From die to motherboard](#05-from-die-to-motherboard) | 01:35 | How does a signal leave the die? |
-| 09:09 | [06 Logic and memory](#06-logic-and-memory) | 02:04 | How do switches add numbers and remember the result? |
-| 11:13 | [07 A working core](#07-a-working-core) | 01:14 | What tells the adder when to run? |
-| 12:27 | [08 Software takes the controls](#08-software-takes-the-controls) | 01:35 | How does an expression become bytes the core can fetch? |
-| 14:02 | [09 The full trace](#09-the-full-trace) | 03:12 | What actually changes when this one line runs? |
-| 17:14 | [10 Parallel arithmetic](#10-parallel-arithmetic) | 01:21 | What changes when we need a million answers? |
-| 18:35 | [11 The next token](#11-the-next-token) | 02:26 | How can repeated arithmetic put a word on screen? |
+The opening question for each section gets its own lead-in included in the first scene’s duration. The quoted lines double as scratch narration. The shot list gives conservative spoken-word counts including the opening question on first scenes. Expand numbers and initials for the read. At 140 words a minute, leave at least two seconds to settle after the line, three at the final hand. Extra time goes to the action before the line or between successive demonstrations. The carry sentence follows the four staged changes clause by clause. Keep the opening promise and invitation on separate beats. For timing, read 256 as “two hundred and fifty six”, 2.7 as “two point seven”, RAM and ASCII as single words and CPU, GPU, ALU and ID as initials. Keep extra demos silent. If a recorded line overruns, simplify it or extend the track and re-lock the views.
 
-## How to read the film
+### Reference key
 
-A moving stripe of white light is the first landmark. It passes from a rough grain to a polished mirror. At the wafer the stripe becomes a narrow inspection window. A gate inside that window becomes the symbol we draw, manufacture and eventually switch. When a program adds **5 + 3**, the viewer has already seen every part of the path that turns a low wire high. In the worked example the sampled token is **“ sand”**. Its first glint takes us home.
+The bare numbers in each section refer to [the 32 supplied Branch fabrication frames](REFS.md#microchips). CPU and GPU numbers refer to the [smartphone](REFS.md#smartphone-cpus) and [graphics card](REFS.md#graphics-cards) sets. Use these for light, grouping and framing. Use the linked technical material for claims. Use the named interactive and film references to judge timing, visibility and manipulation. Each scene inherits the references and visual codes for its section. The new layout, circuit paths, math drawings and chat are original.
 
-**The camera never cuts.** Manufacturing, design and execution happen at different times. At those boundaries keep one corner, contact or bit fixed on screen and change the caption from *physical view* to *design view*, *execution* or *worked example*. Turn the length ruler into a named unit such as bit, cycle or token when the view becomes abstract. The CPU, accelerator and model are separate examples. A push through a diagram means “look inside this idea.”
+## 01 The hook
 
-| During playback | At an inspection stop |
-| --- | --- |
-| Scroll or scrub either way through a continuous timeline. Ease through each landmark. A brief radial streak belongs only in the middle of a scale change. Keep endpoints, labels and calipers sharp. | Stop on the last listed view of each beat. Drag to orbit, point, tap or keyboard-focus a part to isolate it and read its label. **Zoom in a level** advances to the next detail anchor. **Back** retraces it. Resume blends back to the path. |
-| Captions occupy a quiet lower band. The upper left names the chapter and scale. The lower right opens **Sources** for this chapter. Keep one active callout and up to two context labels. | Each scene has a small **simplified** tag. Expand it to see that beat’s accuracy note, the chapter citations and source-specific definitions. Give each control a text label. Reduced motion uses the same anchors with gentle dissolves and no streaks. |
+**Open with** “What happens in the gap between pressing Enter and seeing a reply?”
 
-The timing below is the proposed narration cut. On extended shots, spread the sentences across the action and keep the last pause short. Allow roughly 140 spoken words per minute, reserving the last 1–3 seconds of each beat for the visual to settle. Long moves start under the preceding line. The interactive version can linger indefinitely. For the 1080p60 master, one second corresponds to 60 frames. The film begins at frame zero.
+**Ladder** · Sand
 
-## Light, material and motion
+**Camera route** · phone → glass → one quartz grain
 
-| Study | Direction |
-| --- | --- |
-| ![Copper over hex floor](refs/11_04m10s.jpg) | **Stage** · Slate #0D0F12 to #16191E, low-contrast reflective hexagons, navy falloff. Keep an unbroken contact shadow. A broad overhead softbox and gentle fill hold dark detail. A cyan #80D8FF rear strip draws one clean bevel. Pulse inlaid #00E5FF and #46FF89 traces only at transitions. Use ACES and restrained bloom on emitters. |
-| ![Single FinFET](refs/12_04m30s.jpg) | **Portrait** · Lift a selected part against its defocused neighbors. Separate the green channel from the red gate with an oxide edge. Keep one lit face, one softer side and the shadow underneath. White or cyan Inter labels sit beyond the silhouette with thin elbow leaders. |
-| ![Fab corridor](refs/04_02m05s.jpg) | **Fab** · Let long 5500 K ceiling reflections carry motion along epoxy. Use matte tool shells, dark chamfered feet, amber carriers and black/yellow robot boundaries. Preserve the shell silhouette as it turns frosted. Dim inactive internals before lighting a beam. |
-| ![Process wheel](refs/28_18m20s.jpg) | **Process** · First show three hexagonal badges across the upper rail, then curve them into the wheel. Fire an electric-blue #167BFF radial burst **behind** the model and fade it for inspection as in 29. Keep text upright, enlarge the active badge and move a directional chevron. |
-| ![Signal routing](refs/cpu_09.jpg) | **Signal** · Keep the floorplan fixed while the selected trace crosses it. Use the older smartphone frames for spatial relationships. Retain the shared slate stage, current palette and restrained typography. |
-| ![Thread groups](refs/gpu_11.jpg) | **Parallel work** · Begin with one square and replicate it into a field at the same depth. Break the field only when a mask or data dependency changes what can run. |
+**References** · [Apple product motion](https://www.apple.com/iphone/) · [Ciechanowski](https://ciechanow.ski/) · CPU 08, 14 for screen to detail
 
-**Process key** · green #4EA863 for masks and exposure, blue #4389D7 for addition, red #C94C42 for removal, purple #845EC2 for modification, teal #169E98 for cleaning, magenta #BD559D for inspection. Print a verb and a step marker on every badge. The wheel indexes operations. The highlighted route determines which ones apply to this pass.
+**Explain it back** · Where did we pause, and which things must already exist at that moment?
 
-**Physical scale** · Calipers lock to two real endpoints. A diameter, gate length, contacted pitch and node label must remain distinct. Draw a translucent rectangle before each dive and preserve it in a small locator. Compute any percentage from a named numerator and denominator. For example, 44,000 of 26 billion transistors is about 0.000169% **by count**. That ratio says nothing about area. Keep frame 06’s dimensions and frame 08’s count attached to their own examples.
+### 01.01 · The question
 
-**Microscopy** · For the fin and nanosheet stops, pair a published section with a matching slice plane. Preserve the original scale bar, orientation, caption and credit. Review the Intel Tri-Gate deck and IBM research page below for candidate images. Verify reproduction rights and device identity before embedding any micrograph. Where unavailable, keep the source link and label the model as a schematic.
+`00:00–00:18` · 18 s · 26 words (12 opening + 14 line) · **Locks** `00:01 W` → `00:16 F`
 
-### Palette used in the beat list
+A phone in a pool of light fills the frame until only the empty chat and blinking cursor remain.
 
-| Codes | Surface or signal |
-| --- | --- |
-| Si · Cu · O | Silicon #1C1E22–#2D3139, mirror polish with subtle grazing iridescence on patterned films. Copper #C87A3E–#E09A5A. Oxide #E3DAC9, translucent at cut edges. |
-| G · F · R | Satin gate #B84328. Fin, source and drain #75985C. Resist #4EA863, darkening to #3B7A49 on exposure. |
-| T · B | Tool grey #D0D4DA with amber glass #E59B42. Board #103E32, gold lands #D5A849, white silkscreen. |
-| U · X · J | Violet exposure #5C7CFA. Orange etch #FF6B4A. Implant #845EC2. Stylized paths, with speeds changed for visibility. |
-| E · H · K | Blue electron spheres #439EFF and hollow hole rings #FF7848. Logic high #8DF5FF and low #394653, with numeric flags. Yellow clock edge #FFD84A. |
-| I · D · A | Instruction rectangles #BD9CFF. Data squares #00E5FF. Address chevrons #46FF89. Packet motion marks causality. Charge carriers use E only. |
-| V | Tensor magnitude controls brightness. Cyan #61D9FF is positive, amber #FFB966 negative. Add signs and values on inspection. Normalize to one fixed legend per comparison. |
+> For a moment, the screen gives us no hint of the work behind it.
 
-### Repeatable camera views
+**Try** · Drag the caret to rewind typing.
 
-Each beat gives two timestamped locks on the same path, plus a third for the full trace. Times are absolute **mm:ss**. Frame the named subject at that moment. Use its bounding sphere center as the target and its radius as one unit. Local +Y points up, +Z faces the viewer and +X points right. The front of a section faces +Z. Azimuth turns from +Z toward +X. Elevation rises from the horizontal. Use 36° vertical field of view, 16∶9, zero roll for capture. Preserve the vertical fit at the benchmark aspect ratio.
+**Accuracy** · Use a local staged conversation with no live request.
 
-| Lock | Azimuth | Elevation | Distance | Purpose |
-| --- | ---: | ---: | ---: | --- |
-| W | 35° | 31° | 4.8 | Whole object and context |
-| M | −26° | 13° | 3.7 | Raking light across a surface |
-| P | 0° | 87° | 4.2 | Plan or pattern |
-| F | 0° | 5° | 4.5 | Front diagram or wheel |
-| X | 12° | 9° | 3.9 | Section with visible thickness |
-| C | −38° | 24° | 3.5 | Selected component |
-| H | 24° | 49° | 4.0 | Paths and relationships |
+### 01.02 · Press Enter
 
-For each lock, center on the current subject in the camera sentence, progressing from the first named feature to the last. Record its transform and object ID in the first capture manifest, then freeze them across rounds. Interpolate position, aim and logarithmic scale through the keys with continuous velocity and long quintic tails. Rebase local coordinates across scale boundaries. Freeze drift, procedural seeds, exposure and animation phase for still comparisons. Preserve motion in the accompanying clips.
+`00:18–00:28` · 10 s · 6 words · **Locks** `00:19 F` → `00:26 F`
 
-### First style test after instrumentation
+Type **What is the capital of France?** into the field, depress Enter, move the bubble up and send three dots through one pulse.
 
-The isolated 16-second test has four landmarks. At **00:00 W** float the blank 300 mm wafer above the hex floor, with a clean rim and a single sky reflection. At **00:04 M** let a narrow stripe expose a clearly captioned *finished wafer* time jump. At **00:08 P** pass through one die, separating wires as in 10. At **00:13 C** lift the FinFET into the light of 12. Hold through **00:16**. Judge the continuity of the selected region, the readability of the gate and fin, and the absence of clipping on the wafer edge. Show the clip and stills for approval before expanding the look to other chapters.
+> What is the capital of France?
 
-## 01 Quartz to a mirror
+**Try** · Type the last word or press Enter to preview the same state.
 
-**How do we turn silica into a single crystal of silicon?**
+**Accuracy** · The question itself is the only line and the default path types it automatically.
 
-**Visual study**　[30](refs/30_22m32s.jpg) · [31](refs/31_22m35s.jpg) · [06](refs/06_02m40s.jpg)
+### 01.03 · Freeze the dots
 
-**Sources panel**　[PVEducation · furnace and Siemens route](https://www.pveducation.org/pvcdrom/manufacturing-si-cells/refining-silicon) · [SUMCO · pulling and wafer finishing](https://www.sumcosi.com/english/products/process/) · [Intel · Sand to Silicon, slides 3–17](https://download.intel.com/newsroom/kits/chipmaking/pdfs/Sand-to-Silicon_32nm-Version.pdf)
+`00:28–00:40` · 12 s · 13 words · **Locks** `00:29 F` → `00:38 C`
 
-### 01.01　A fleck of light
+Enlarge the middle dot until its bright squares become visible and freeze the other two in a corner inset.
 
-`00:00–00:11`　11 s　·　**Locks** 00:02 M → 00:09 C　·　**Palette** Si O
+> In the next second, billions of tiny switches will flip to answer this.
 
-Skim the hex floor toward a pile of quartz sand. Lock onto a translucent grain as a reflection sweeps over it. Leave the title in the shadow.
+**Try** · Drag a magnifier over the dot.
 
-> This grain of quartz contains silicon. The trouble is, every silicon atom is bonded to oxygen. How do we free it?
+**Accuracy** · Opening scale cue in a representative scenario, with no timing guarantee or measured event count. Dots indicate waiting.
 
-**Accuracy**　Quartz is SiO₂. The grain introduces the chemistry. Industrial feedstock is selected high-purity quartz or quartzite.
+### 01.04 · An empty ladder
 
-### 01.02　Breaking the bond
+`00:40–00:50` · 10 s · 8 words · **Locks** `00:41 C` → `00:48 M`
 
-`00:11–00:21`　10 s　·　**Locks** 00:13 X → 00:19 C　·　**Palette** T O
+Keep the frozen dot overhead as thirteen unlit marks appear and its squares loosen into glints on grains.
 
-Match the facet to a lump of quartz between carbon electrodes. Cut the furnace wall away and follow the glowing tap stream. **Time jump** · Reduction → tapping / furnace mouth to ladle. Display the small clock marker “later” throughout the change.
+> Let’s build every one of them from sand.
 
-> In an electric furnace, carbon takes oxygen away from silica. Molten silicon collects below, still carrying impurities.
+**Try** · Slide the glass reflection aside and restore it.
 
-**Accuracy**　Show the net reduction SiO₂ + 2C → Si + 2CO. Intermediate reactions and gas treatment omitted.
+**Accuracy** · A visual invitation to build the principle of the switch. This is a rewind to before the question.
 
-### 01.03　Purity
+### 01.05 · Catch the grains
 
-`00:21–00:33`　12 s　·　**Locks** 00:23 F → 00:31 W　·　**Palette** T Si
+`00:50–01:02` · 12 s · 13 words · **Locks** `00:51 M` → `01:00 W`
 
-Follow a bright droplet into a process diagram. Condensation separates a chlorosilane stream. Track the clean outlet into a bell-shaped reactor. **Time jump** · Purification / ladle to distillation column. Display the small clock marker “later” throughout the change.
+The glints fall in shallow arcs, collide and settle in a cupped hand above the hex floor. Light Sand and match a reflection to a lamp.
 
-> We turn the silicon into a compound called trichlorosilane, which we can distill. That lets us separate out much smaller traces of contamination.
+> How can something in your hand become a switch with no moving parts?
 
-**Accuracy**　Siemens route via trichlorosilane. Mark the shift from liquid metal to chemical processing and the time jump.
+**Try** · Tilt the hand and roll the same pale grain into the light.
 
-### 01.04　Nine nines
+**Accuracy** · Use a recorded reversible particle path with fixed seed. Pixels turning to sand is a visual rhyme.
 
-`00:33–00:46`　13 s　·　**Locks** 00:35 W → 00:44 X　·　**Palette** Si T
+## 02 Electricity
 
-Rise beside hot slim rods as a silver coating thickens. Resolve all nine nines beside a fractured rod. **Time jump** · Deposition / thin rod to thick rod. Display the small clock marker “later” throughout the change.
+**Open with** “What has to happen for a lamp to light?”
 
-> Inside the reactor, silicon builds up on hot rods. Count the nines in this example. Even this clean, the rod still contains many crystals.
+**Ladder** · Sand
 
-**Accuracy**　9N means 99.9999999% in the Intel example. Purity specifications vary. Show polycrystalline grains separately from contamination.
+**Camera route** · lamp → wire → atoms → whole loop
 
-### 01.05　One orientation
+**References** · [OpenStax · current and resistance](https://openstax.org/books/physics/pages/19-1-ohms-law) · [PhET circuit kit](https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc) · [Falstad](https://www.falstad.com/circuit/) · [visual reference](https://www.youtube.com/watch?v=3KePcASD0NQ) · [water analogy](https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all)
 
-`00:46–00:58`　12 s　·　**Locks** 00:48 X → 00:56 F　·　**Palette** Si O T
+**Explain it back** · What is already in the wire, what reaches the bulb quickly and why does a gap stop sustained flow?
 
-Track one fragment into a quartz crucible. A small seed touches the glowing pool, then rises with a narrow neck as the crucible rotates. **Time jump** · Crystal growth / seed to shoulder. Display the small clock marker “later” throughout the change.
+### 02.01 · A lamp and a gap
 
-> Melt the pieces again and touch the surface with a single crystal. As the seed rises, fresh silicon freezes in the same orientation.
+`01:02–01:18` · 16 s · 23 words (9 opening + 14 line) · **Locks** `01:03 W` → `01:16 M`
 
-**Accuracy**　Czochralski growth. Pull speed and temperature regulate diameter. Trace dopants can be added deliberately.
+Match the glint to an unlit bulb beside a battery. Touch a loose wire to its terminal, then lift it.
 
-### 01.06　A cylinder of crystal
+> Even a tiny gap in this wire is enough to turn off the lamp.
 
-`00:58–01:11`　13 s　·　**Locks** 01:00 F → 01:09 W　·　**Palette** Si T
+**Try** · Drag the loose end to either side of the gap.
 
-Ride the bright vertical reflection up the widening shoulder, as in 30. Roll to face the cylindrical body and bring parallel saw wires into focus. **Time jump** · Shaping → slicing / hoist to grinder to wire saw. Display the small clock marker “later” throughout the change.
+**Accuracy** · Low-voltage direct-current example throughout this section.
 
-> The neck widens into a long cylinder called an ingot. After shaping, a web of fine wires cuts it into discs.
+### 02.02 · Inside matter
 
-**Accuracy**　Time compressed. Include cropping and diameter grinding in the inspection view. Allow a gap for material lost to each cut.
+`01:18–01:30` · 12 s · 13 words · **Locks** `01:19 M` → `01:28 C`
 
-### 01.07　A mirror
+Take two successive bites out of the copper surface until repeating centers and soft outer clouds fill the screen.
 
-`01:11–01:23`　12 s　·　**Locks** 01:13 W → 01:21 M　·　**Palette** Si T
+> Zoom in far enough and you find the tiny building blocks called atoms.
 
-Follow one disc out of the stack in 31. Lap both faces, rinse after etch, sweep a polishing pad aside and reveal the unbroken stripe. Draw a diameter caliper. **Time jump** · Finishing / abrasive lap to polishing pad. Display the small clock marker “later” throughout the change.
+**Try** · Rotate the cutaway to separate overlapping centers.
 
-> Sawing leaves damage. Lapping evens the faces, etching removes damaged material, and polishing leaves a mirror. This wafer measures three hundred millimeters across.
+**Accuracy** · The clouds depict possible locations and the centers are enlarged.
 
-**Accuracy**　Clean and inspect after polishing. The blank has no die pattern. Pass into the reflection with a “crystal structure” caption.
+### 02.03 · A movable charge
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+`01:30–01:41` · 11 s · 10 words · **Locks** `01:31 C` → `01:39 X`
 
-## 02 One switch
+Keep a positive center still and tag one negative speck in the cloud. Two matching signs repel and opposite signs pull together.
 
-**What has to move for a switch with no moving parts to turn on?**
+> An electron carries a tiny amount of negative electric charge.
 
-**Visual study**　[09](refs/09_03m25s.jpg) · [12](refs/12_04m30s.jpg) · [13](refs/13_04m48s.jpg) · [cpu_14](refs/cpu_14.jpg)
+**Try** · Bring a positive marker closer and see the direction of the pull.
 
-**Sources panel**　[MIT 6.012 · junctions, transport and MOS](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/pages/lecture-notes/) · [Hu et al. · US 6,413,802 B1, double gate](https://patentimages.storage.googleapis.com/pdfs/US6413802.pdf) · [Intel · 22 nm Tri-Gate introduction](https://www.intel.com/content/dam/www/public/us/en/documents/backgrounders/standards-22nm-3d-tri-gate-transistors-presentation.pdf) · [Loubet et al. · stacked nanosheets, VLSI 2017](https://research.ibm.com/publications/stacked-nanosheet-gate-all-around-transistor-to-enable-scaling-beyond-finfet) · [IBM · 2 nm research device](https://research.ibm.com/blog/2-nm-chip)
+**Accuracy** · Force arrows are qualitative. Avoid planetary orbits.
 
-### 02.01　Beneath the reflection
+### 02.04 · Two materials
 
-`01:23–01:35`　12 s　·　**Locks** 01:25 M → 01:33 C　·　**Palette** Si
+`01:41–01:53` · 12 s · 12 words · **Locks** `01:42 X` → `01:51 H`
 
-Dolly through the blank surface. Resolve a diamond cubic lattice. Orbit one silicon site until all four neighboring bonds separate in projection.
+Set a penny-colored strip beside clear glass and apply the same push to both. Cyan specks drift across many copper sites while glass clouds shift locally.
 
-> Each silicon atom shares electrons with four neighbors. The repeating arrangement we saw growing from the seed reaches all the way down here.
+> Copper lets charge move through it much more easily than glass does.
 
-**Accuracy**　Bond rods mark shared states. Surface termination and vibrations suppressed. Show the bulk below the native oxide.
+**Try** · Swap either sample into the lamp gap.
 
-### 02.02　One different atom
+**Accuracy** · Metal electrons occupy shared states. Glass polarizes and normally leaks very little.
 
-`01:35–01:47`　12 s　·　**Locks** 01:37 C → 01:45 X　·　**Palette** Si E
+### 02.05 · Give the flow a reason
 
-Slide to substitution sites in two adjacent samples. Replace a silicon atom with phosphorus, then boron. Let a sphere and a hollow ring separate.
+`01:53–02:05` · 12 s · 13 words · **Locks** `01:54 H` → `02:03 F`
 
-> Phosphorus can supply an extra electron. Boron can leave an empty state we call a hole. Neighboring electrons can move that hole along.
+Open a cutaway pump and a clear pipe beside the battery and wire. Full pipes and populated wires stay still until the pump starts.
 
-**Accuracy**　At ordinary operating temperatures in the example. The dopant stays fixed in the lattice. A hole is a missing electron state.
+> A pump makes a pressure difference that can push water around a loop.
 
-### 02.03　Across the boundary
+**Try** · Drag the pump control from zero.
 
-`01:47–01:58`　11 s　·　**Locks** 01:49 X → 01:56 F　·　**Palette** Si E
+**Accuracy** · The pipe is an analogy with its own units and an unbroken return.
 
-Widen to a continuous doped crystal. Let carriers diffuse and recombine near the boundary. Reveal fixed charges and an electric-field arrow.
+### 02.06 · Voltage
 
-> At the junction, electrons and holes spread across the boundary. They leave charged dopants behind. The resulting field opposes more diffusion.
+`02:05–02:15` · 10 s · 9 words · **Locks** `02:06 F` → `02:13 F`
 
-**Accuracy**　Show positive ions on the n side, negative on p, field from n to p. Depletion reduces mobile charge. Net current vanishes at equilibrium.
+Align two pressure gauges with the two battery ends. Raise their difference and draw a bracket across the ends.
 
-### 02.04　The field effect
+> The electrical push between two points is called voltage.
 
-`01:58–02:09`　11 s　·　**Locks** 02:00 F → 02:07 X　·　**Palette** G F O E
+**Try** · Raise battery voltage and compare both gauge pairs.
 
-Hinge a section through a planar nMOS. Hold the source at ground and raise the gate. Sweep holes back and gather electrons under the insulator.
+**Accuracy** · Voltage measures energy per unit charge. Only differences matter here.
 
-> A thin insulator separates the gate from silicon. With enough positive gate voltage, electrons collect underneath and form a conducting channel.
+### 02.07 · Current
 
-**Accuracy**　Enhancement nMOS on p-type body. Voltage relative to source, body tied to source. Show inversion separately from current.
+`02:15–02:27` · 12 s · 12 words · **Locks** `02:16 F` → `02:25 F`
 
-### 02.05　A path for charge
+Keep one line across each loop and count how much water and charge pass that line in one second.
 
-`02:09–02:20`　11 s　·　**Locks** 02:11 X → 02:18 C　·　**Palette** G F E
+> The amount of charge passing a point each second is called current.
 
-Track along that sheet as drain bias rises. Overlay opposing electron and conventional-current arrows. Lower the gate and fade the channel.
+**Try** · Double the push with the same wire and compare the counter.
 
-> Give the drain a higher voltage and electrons drift toward it. Lower the gate voltage and the channel thins away.
+**Accuracy** · Count net charge. Positive current and electron drift in metal point opposite ways.
 
-**Accuracy**　Small positive drain bias for this view. Leakage remains. Motion is slowed, with random motion superposed on drift.
+### 02.08 · Resistance
 
-### 02.06　Wrap the gate
+`02:27–02:38` · 11 s · 11 words · **Locks** `02:28 F` → `02:36 X`
 
-`02:20–02:32`　12 s　·　**Locks** 02:22 M → 02:30 W　·　**Palette** G F O
+Narrow a pipe and increase resistance in the matching branch. Both counters fall while the gauge difference stays fixed.
 
-Follow the gate outline through side-by-side historical sections. Lift one fin out of the array like 09 and turn it to the angle in 12.
+> Resistance tells us how hard it is for current to flow.
 
-> A flat gate controls the channel from above. Raise the silicon into a fin and the gate can reach around three sides.
+**Try** · Drag the constriction and then restore the earlier flow by raising voltage.
 
-**Accuracy**　Compare Intel 32 nm planar and 22 nm Tri-Gate generations. Node names are generation labels. The Hu double-gate patent illustrates a separate earlier geometry.
+**Accuracy** · Use the linear comparison I = V/R at fixed temperature. Pipe width and wire resistance have different laws.
 
-### 02.07　Release the sheets
+### 02.09 · A fast push
 
-`02:32–02:46`　14 s　·　**Locks** 02:34 W → 02:44 X　·　**Palette** G F O
+`02:38–02:49` · 11 s · 10 words · **Locks** `02:39 X` → `02:47 W`
 
-Slice perpendicular to current. Separate a second device into stacked channels with gate material below, above and beside each. Rotate to the current axis for a length bracket.
+Race a white disturbance along an already full wire while a tracked cyan speck barely moves past one neighbor. The bulb brightens.
 
-> The gate surrounds each sheet. In IBM’s two nanometer research device, the gate itself was twelve nanometers long.
+> The push spreads quickly even though each electron drifts slowly.
 
-**Accuracy**　Use the IBM 2 nm research example. Distinguish longitudinal gate length from transverse sheet width. Line up the published microscopy inset only when reuse is cleared.
+**Try** · Freeze both traces and compare distance traveled.
 
-### 02.08　A change of scale
+**Accuracy** · Separate field propagation from drift. Time magnification is labeled and the lamp response is idealized.
 
-`02:46–02:58`　12 s　·　**Locks** 02:48 X → 02:56 F　·　**Palette** G F
+### 02.10 · Break the loop
 
-Rack back across a virus, a cutaway mitochondrion, dust and a strand of hair. Keep the device pinned under a magnifier, then return to its gate outline.
+`02:49–03:00` · 11 s · 11 words · **Locks** `02:50 W` → `02:58 F`
 
-> Even a speck of dust can dwarf the features on a chip. How do engineers choose the positions of so many tiny switches?
+Return to the lamp, break the return wire and stop sustained motion on both halves. Bridge the break with a lever.
 
-**Accuracy**　Use separate labeled magnifications for variable specimens. Avoid implied size ranking of viruses and whole transistors. The gate outline becomes a schematic symbol.
+> A circuit needs a complete path for current to keep flowing.
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+**Try** · Cut either wire or close the lever and watch both loops and meters.
 
-## 03 Drawing a chip
+**Accuracy** · After a brief transient the open circuit carries negligible steady current. Energy comes from the battery.
 
-**Who decided where that gate belongs?**
+## 03 Bits
 
-**Visual study**　[02](refs/02_00m14s.jpg) · [06](refs/06_02m40s.jpg) · [cpu_06](refs/cpu_06.jpg) · [gpu_05](refs/gpu_05.jpg)
+**Open with** “How can the same lamp stand for a number, a letter or a picture?”
 
-**Sources panel**　[OpenROAD · RTL to GDS](https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html) · [KLayout · layout versus schematic](https://www.klayout.de/doc/manual/lvs_overview.html) · [ASML · EUV and NXE optical path](https://www.asml.com/en/products/euv-lithography-systems)
+**Ladder** · Sand
 
-[See the worked example · The four-bit ALU](#the-four-bit-alu)
+**Camera route** · bulb → switch bank → character → pixel
 
-### 03.01　Specify the result
+**References** · [Sebastian Lague](https://www.youtube.com/watch?v=QZwneRb-zqA) · [ASCII table](https://www.rfc-editor.org/rfc/rfc20) · [UTF-8](https://www.rfc-editor.org/rfc/rfc3629) · CPU 08
 
-`02:58–03:11`　13 s　·　**Locks** 03:00 F → 03:09 P　·　**Palette** D H
+**Explain it back** · How many patterns can three switches make, and how would you light five or spell A?
 
-Pull the symbol onto a four-lane input diagram. Slide 0101 and 0011 onto the ports. Rotate to reveal the operation selector.
+### 03.01 · Agree on two states
 
-> Our small arithmetic unit has four choices. It can add, AND, OR or XOR two four-bit inputs. We keep four bits of the answer.
+`03:00–03:18` · 18 s · 27 words (14 opening + 13 line) · **Locks** `03:01 W` → `03:16 F`
 
-**Accuracy**　Unsigned modulo 16. This is a teaching block. The later CPU uses a full 32-bit datapath.
+The lever settles into two detents, and two pictures of the bulb appear with an unlit and a lit outline.
 
-### 03.02　Write the behavior
+> We can use the two states of a switch to send a message.
 
-`03:11–03:24`　13 s　·　**Locks** 03:13 P → 03:22 F　·　**Palette** D I
+**Try** · Click the physical lever and see its matching picture rise.
 
-Lift the four Verilog cases beside the diagram. Follow the selector to the addition line and keep the two inputs visible.
+**Accuracy** · Choose this particular convention explicitly.
 
-> Verilog describes a circuit. Here the selector determines which result reaches the output. Changing an input can change that result without waiting for a clock.
+### 03.02 · Name one choice
 
-**Accuracy**　Combinational RTL. The Verilog specifies behavior without fixing the physical gates.
+`03:18–03:28` · 10 s · 9 words · **Locks** `03:19 F` → `03:26 F`
 
-### 03.03　Check the waveforms
+Place a grey 0 below the dark bulb and an orange 1 below the bright one. The pair folds into one slot.
 
-`03:24–03:35`　11 s　·　**Locks** 03:26 F → 03:33 H　·　**Palette** D H
+> One choice between zero and one is a bit.
 
-Track a cursor across four simulation intervals. Hold inputs steady, switch 00 → 01 → 10 → 11, and reveal 8, 1, 7, 6 in sequence.
+**Try** · Tap the numeral or the bulb to change the same bit.
 
-> Five plus three gives eight. With the same inputs, AND gives one. A testbench checks every combination against the specification.
+**Accuracy** · The lamp displays a bit. A bare lamp cannot remember it.
 
-**Accuracy**　All 1,024 binary cases checked. The cursor marks observation times. Functional simulation omits physical propagation delay.
+### 03.03 · Double the patterns
 
-### 03.04　Synthesize
+`03:28–03:39` · 11 s · 11 words · **Locks** `03:29 F` → `03:37 H`
 
-`03:35–03:45`　10 s　·　**Locks** 03:37 H → 03:43 P　·　**Palette** H Cu
+Clone the switch and make two copies of each existing tile with a different new bit. Repeat to make eight tiles.
 
-Follow the plus sign into a network of gates. Highlight one wire from an adder to the output selector and dim the rest.
+> Each extra bit doubles the number of patterns we can make.
 
-> Synthesis turns behavior into connected logic cells. A netlist records which pins share a connection.
+**Try** · Drag from one to three switches and watch the selected pattern stay outlined.
 
-**Accuracy**　Show a possible mapping. Optimizers can share logic or choose a different adder. No claim of an extracted commercial netlist.
+**Accuracy** · Enumerate every state, including all off.
 
-### 03.05　Find room
+### 03.04 · Count by place
 
-`03:45–03:57`　12 s　·　**Locks** 03:47 P → 03:55 W　·　**Palette** Si Cu
+`03:39–03:51` · 12 s · 12 words · **Locks** `03:40 H` → `03:49 F`
 
-Crane over the die boundary. Reserve memory, I/O and power corridors, then lower small standard cells into legal rows.
+Three hanging weights marked 4, 2 and 1 descend under the bulbs. Turn on the outer pair and collect five dots.
 
-> First we reserve room for large blocks and power. Placement packs the smaller cells into rows while trying to keep related gates close.
+> In binary each place is worth twice the one to its right.
 
-**Accuracy**　Show the ALU in a larger host design. Fixed macros and movable cells have different constraints.
+**Try** · Set a target from zero to seven and build it with bulbs.
 
-### 03.06　Route and time
+**Accuracy** · Unsigned positional notation, largest place on the left.
 
-`03:57–04:08`　11 s　·　**Locks** 03:59 W → 04:06 M　·　**Palette** Cu K D
+### 03.05 · Cross a boundary
 
-Descend along a clock branch. Grow routes and vias. A late data edge misses a register window. Shorten the route, then replay the check.
+`03:51–04:02` · 11 s · 10 words · **Locks** `03:52 F` → `04:00 F`
 
-> A wire takes time to charge. A result must arrive before the receiving register samples it and remain stable briefly afterward.
+Tick through 000 to 111 and slow down at 011 as two bulbs go dark and the fours lamp lights.
 
-**Accuracy**　Setup and hold are distinct checks across corners. Recheck both after a change. The ALU itself remains combinational.
+> Going from three to four resets the two smaller places.
 
-### 03.07　Two checks
+**Try** · Scrub the counter through the change in both directions.
 
-`04:08–04:19`　11 s　·　**Locks** 04:10 M → 04:17 P　·　**Palette** Cu H
+**Accuracy** · Only display settled counts here. Section 8 opens the carry.
 
-Track the repaired path to a narrow gap. Flash a spacer gauge, then overlay extracted connections on the intended netlist.
+### 03.06 · Enough for a letter
 
-> A spacing check asks whether these lines can be made. A separate comparison asks whether the layout connects the intended devices.
+`04:02–04:14` · 12 s · 13 words · **Locks** `04:03 F` → `04:12 P`
 
-**Accuracy**　DRC covers many geometric rules. LVS compares extracted devices and connectivity. Neither proves the original specification.
+Grow the tile grid through 16, 32, 64 and 128 to a sixteen-by-sixteen field. Hinge eight bulbs underneath.
 
-### 03.08　Write the masks
+> Eight bits make a byte with 256 possible patterns.
 
-`04:19–04:32`　13 s　·　**Locks** 04:21 P → 04:30 X　·　**Palette** Si T U
+**Try** · Drag the bit count from one to eight.
 
-Zoom into one polygon in the GDSII stream. Carry its corner through pattern correction to a writer tracing an absorber on a reflective reticle. **Time jump** · Mask writing / corrected file to reticle. Display the small clock marker “later” throughout the change.
+**Accuracy** · The values run from 0 through 255 inclusive.
 
-> The finished layout goes to the mask shop. A writer turns corrected shapes into patterns on a physical mask. Follow this corner into the scanner.
+### 03.07 · Give a pattern meaning
 
-**Accuracy**　Illustrative GDSII handoff. Mask preparation can split layers. Reticle writing and wafer exposure are separate operations. Mark the next shift back to wafer preparation.
+`04:14–04:25` · 11 s · 11 words · **Locks** `04:15 P` → `04:23 F`
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+Slide a strip of letters beside a number line. Stop at A, light 64 and 1 and reveal 1000001 before adding a leading zero.
 
-## 04 Inside the fab
+> The ASCII code gives the letter A the number 65.
 
-**How can a flat pattern become a three-dimensional circuit?**
+**Try** · Type a name and light every byte below its character.
 
-**Visual study**　[04](refs/04_02m05s.jpg) · [05](refs/05_02m25s.jpg) · [14](refs/14_05m55s.jpg) · [15](refs/15_06m00s.jpg) · [16](refs/16_06m15s.jpg) · [17](refs/17_06m25s.jpg) · [18](refs/18_06m35s.jpg) · [19](refs/19_07m10s.jpg) · [20](refs/20_07m30s.jpg) · [21](refs/21_08m25s.jpg) · [22](refs/22_10m40s.jpg) · [23](refs/23_12m00s.jpg) · [24](refs/24_12m45s.jpg) · [25](refs/25_13m55s.jpg) · [26](refs/26_15m40s.jpg) · [27](refs/27_16m10s.jpg) · [28](refs/28_18m20s.jpg) · [29](refs/29_20m05s.jpg) · [10](refs/10_03m55s.jpg) · [11](refs/11_04m10s.jpg)
+**Accuracy** · ASCII uses seven bits. The byte is 01000001. Use real UTF-8 bytes for other text and bracket multi-byte characters.
 
-**Sources panel**　[Intel · Sand to Silicon, slides 3–17](https://download.intel.com/newsroom/kits/chipmaking/pdfs/Sand-to-Silicon_32nm-Version.pdf) · [ASML · layer count and overlay](https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made) · [ASML · EUV and NXE optical path](https://www.asml.com/en/products/euv-lithography-systems) · [ASML · light and lasers](https://www.asml.com/en/technology/lithography-principles/light-and-lasers)
+### 03.08 · Draw with bits
 
-### 04.01　A wafer in transit
+`04:25–04:39` · 14 s · 18 words · **Locks** `04:26 F` → `04:37 P`
 
-`04:32–04:44`　12 s　·　**Locks** 04:34 W → 04:42 F　·　**Palette** T Si
+Fold sixteen switches into a four-by-four lamp picture. Let one dark corner become a white pixel while the bit rail remains orange and grey.
 
-Withdraw from the reticle into a bright aisle. Follow an amber carrier overhead. Split the frame as in 05, wafer history at left and current tool at right. **Time jump** · Wafer transfer / ceiling carrier to load port. Display the small clock marker “later” throughout the change.
+> The same pattern can mean a number, text or a picture if we agree how to read it.
 
-> The mask waits in the scanner. Our wafer has work to do first. A sealed carrier moves it between tools in the cleanroom.
+**Try** · Paint four pixels and switch interpretations.
 
-**Accuracy**　FOUP carries wafers. Show a separate reticle handler. Time-compressed route, with no literal connection between the two carriers.
+**Accuracy** · Monochrome bitmap with a stated scan order. Encoding gives the pattern meaning.
 
-### 04.02　Grow a film
+### 03.09 · Run out of room
 
-`04:44–04:55`　11 s　·　**Locks** 04:46 F → 04:53 X　·　**Palette** Si O T
+`04:39–04:51` · 12 s · 13 words · **Locks** `04:40 P` → `04:49 W`
 
-Match a round load port to the wafer. Tilt through a window as an off-white layer grows at the silicon interface. Arc the first hex badge above it. **Time jump** · Oxidation / bare surface to oxide. Display the small clock marker “later” throughout the change.
+Tile a phone display with mechanical switches until the bank spills past the phone outline. Push toward one glassy grain on the workbench.
 
-> Heating silicon in oxygen can grow a layer of silicon dioxide. Some of the original silicon becomes part of that layer.
+> To fit so many choices inside a phone, we need much smaller switches.
 
-**Accuracy**　Thermal oxidation consumes silicon. Deposited oxide has a separate badge. This is one example process module.
+**Try** · Scale the bank until one switch fits inside one pixel.
 
-### 04.03　Coat
+**Accuracy** · Visual size comparison only. No one-switch-per-pixel claim.
 
-`04:55–05:05`　10 s　·　**Locks** 04:57 W → 05:03 P　·　**Palette** R Si T
+## 04 Sand to wafer
 
-Swing out along the dispense arm in 22. Follow a green drop outward as the wafer spins. A small section beneath shows the film thinning. **Time jump** · Bake / spin chuck to hotplate. Display the small clock marker “later” throughout the change.
+**Open with** “How can a rough rock give us a surface for tiny, repeatable switches?”
 
-> Liquid photoresist spreads over the spinning surface. A bake drives off solvent and leaves a light-sensitive film.
+**Ladder** · Sand → Silicon
 
-**Accuracy**　Coat the round wafer, then enlarge one window. Keep the rectangular cutaway stationary. Resist is false-colored.
+**Camera route** · grain → bonds → furnace → single crystal → 300 mm wafer
 
-### 04.04　Make EUV
+**References** · [Refining silicon](https://www.pveducation.org/pvcdrom/manufacturing-si-cells/refining-silicon) · [SUMCO](https://www.sumcosi.com/english/products/process/) · [Intel purity example](https://download.intel.com/newsroom/kits/chipmaking/pdfs/Sand-to-Silicon_32nm-Version.pdf) · [wafer film](https://www.youtube.com/watch?v=sIRfWyyOFPg) · 30, 31, 06
 
-`05:05–05:19`　14 s　·　**Locks** 05:07 W → 05:17 X　·　**Palette** T U
+**Explain it back** · Why must the material be both very pure and one crystal, and what is missing from a blank wafer?
 
-Glide through frosted panels of an ASML NXE-style scanner. Freeze a tin droplet between a prepulse and main pulse, then pick up the collector reflection.
+### 04.01 · Pick one grain
 
-> A laser hits a tiny drop of tin twice. The hot plasma emits extreme ultraviolet light. The scanner collects light at thirteen and a half nanometers.
+`04:51–05:07` · 16 s · 23 words (13 opening + 10 line) · **Locks** `04:52 M` → `05:05 C`
 
-**Accuracy**　Source pulses are slowed. False-color EUV in high vacuum. Wavelength differs from printed linewidth and node name.
+Retrieve the opening grain and peel a facet into a repeating silicon and oxygen network. Different sand grains stay dim.
 
-### 04.05　Reflect a pattern
+> This grain is quartz, where silicon is joined to oxygen.
 
-`05:19–05:33`　14 s　·　**Locks** 05:21 X → 05:31 F　·　**Palette** U T R
+**Try** · Orbit and count the shared oxygen sites.
 
-Lean into the folded beam in 24. Trace the illuminator to the reticle and the reflected beam through projection mirrors to the scanning wafer.
+**Accuracy** · SiO₂ is a network with two oxygens per silicon overall. Feedstock is selected quartz or quartzite.
 
-> Air absorbs this light, so the beam travels in a vacuum. Mirrors carry the pattern from the reflective mask to the wafer at a quarter of its width.
+### 04.02 · Remove oxygen
 
-**Accuracy**　NXE reduction of four per linear dimension. Mirror count and ray envelope schematic. Frame 23 supplies housing detail only. No transmissive EUV mask or lens.
+`05:07–05:18` · 11 s · 10 words · **Locks** `05:08 C` → `05:16 X`
 
-### 04.06　Develop
+Match the grain to furnace chunks with carbon. Lower electrodes, open the wall and follow oxygen into escaping carbon monoxide as hot liquid collects.
 
-`05:33–05:44`　11 s　·　**Locks** 05:35 F → 05:42 M　·　**Palette** R O U
+> Carbon helps remove the oxygen so we can collect silicon.
 
-Dive into the illuminated strip. Darken the exposed resist, pass a bake marker, then let developer clear those stripes. Track the original corner. **Time jump** · Development / hotplate to developer nozzle. Display the small clock marker “later” throughout the change.
+**Try** · Drag the cutaway over the gas and molten outlet.
 
-> Exposure changes the resist chemistry. After baking, developer washes away the exposed parts of this positive resist. Open windows remain.
+**Accuracy** · Net reaction SiO₂ + 2C → Si + 2CO with intermediate reactions omitted. Clock reads Furnace · later.
 
-**Accuracy**　Positive-tone example. The resist pattern on the wafer and the reticle are different objects.
+### 04.03 · Separate impurities
 
-### 04.07　Etch
+`05:18–05:31` · 13 s · 16 words · **Locks** `05:19 X` → `05:29 W`
 
-`05:44–05:56`　12 s　·　**Locks** 05:46 M → 05:54 X　·　**Palette** R O X
+Cool the tapped silicon, crush the solid and move it into a chemical vessel feeding a tall column. Follow one easily boiled liquid through vapor, cooling and collection.
 
-Turn to the section in 16. Orange streaks descend through the windows. Stop on the underlying layer, strip the remaining mask and rinse. **Time jump** · Etch → strip / plasma head to rinse. Display the small clock marker “later” throughout the change.
+> We turn the silicon into a compound we can purify by boiling and collecting it again.
 
-> A plasma removes the uncovered material. The remaining resist protects other regions. Once the pattern is transferred we can strip it away.
+**Try** · Follow the clean stream or the residue.
 
-**Accuracy**　Illustrative directional etch. Include finite selectivity. Streaks encode trajectories rather than flames.
+**Accuracy** · Conversion → distillation · later. Trichlorosilane example with multiple real separation cuts.
 
-### 04.08　Change the silicon
+### 04.04 · Recover silicon
 
-`05:56–06:07`　11 s　·　**Locks** 05:58 X → 06:05 W　·　**Palette** J F R
+`05:31–05:43` · 12 s · 12 words · **Locks** `05:32 W` → `05:41 X`
 
-Advance the badge rail to a separate implant step. Align a new mask over silicon, follow purple phosphorus tracks, then clear the mask for annealing. **Time jump** · Anneal / ion beam to heater. Display the small clock marker “later” throughout the change.
+The clean liquid evaporates again. Add hydrogen and watch a thin hot rod thicken in the silver chamber.
 
-> Another mask selects where ions enter silicon. A later heat treatment repairs much of the damage and makes dopants electrically active.
+> The purified gas reacts on hot rods and leaves solid silicon behind.
 
-**Accuracy**　Separate implant module with finite depth and lateral spread. Dopant type depends on region. Avoid implanting through finished copper.
+**Try** · Slide time forward to compare rod diameters.
 
-### 04.09　Build the switch
+**Accuracy** · Deposition · hours later, illustrative. Siemens route with by-products omitted.
 
-`06:07–06:21`　14 s　·　**Locks** 06:09 W → 06:19 C　·　**Palette** G F O T
+### 04.05 · One in a billion
 
-Replay patterned isolation, fin definition, a temporary gate, spacers and source and drain formation. Section the replacement gate and light the contacts. **Time jump** · Gate replacement / temporary gate to metal gate. Display the small clock marker “later” throughout the change.
+`05:43–05:59` · 16 s · 22 words · **Locks** `05:44 X` → `05:57 P`
 
-> Several patterns cooperate to make one switch. In this example a temporary gate marks the channel while neighboring regions take shape. A final gate replaces it.
+Open nested grids of 1,000 cubes three times until one foreign site fills the locator. Unroll nine nines beside it.
 
-**Accuracy**　Illustrative gate-last fin process. Show insulating liner around the fin and contact separation. Integration order varies by foundry.
+> At 99.9999999% purity, just one part in a billion is something else.
 
-### 04.10　Cut trenches and vias
+**Try** · Drag through each thousandfold enlargement.
 
-`06:21–06:34`　13 s　·　**Locks** 06:23 C → 06:32 M　·　**Palette** O Cu X
+**Accuracy** · One foreign atom per billion illustrates atomic fraction. Commercial purity may use a different basis. Locations are illustrative.
 
-Climb from a contact to a patterned dielectric. Clear a short vertical opening and a long trench. Pin the contact at the bottom of both views. **Time jump** · Pattern transfer / solid film to open trench. Display the small clock marker “later” throughout the change.
+### 04.06 · Too many seams
 
-> A transistor needs connections above it. The trench sets the path across this layer. A via carries the connection down to the one below.
+`05:59–06:11` · 12 s · 12 words · **Locks** `06:00 P` → `06:09 X`
 
-**Accuracy**　Simplified dual damascene. Omit intermediate masks and stop layers. Local contacts can use different metals.
+Crack a cooled rod and reveal patches with different orientations. Try to trace the same orderly row across their boundaries.
 
-### 04.11　Seed and fill
+> Even pure silicon can contain many crystals whose boundaries disturb moving charge.
 
-`06:34–06:48`　14 s　·　**Locks** 06:36 M → 06:46 X　·　**Palette** Cu T O
+**Try** · Rotate a patch to line up neighboring dots.
 
-Open the chamber in 25. A barrier lines the recess, then golden particles form a thin seed. Match to a plating bath as copper fills the recess. **Time jump** · Plating / sputter target to bath. Display the small clock marker “later” throughout the change.
+**Accuracy** · Cooled rod · later. This is an orientation comparison. Alignment by hand cannot repair the material.
 
-> A thin barrier helps keep copper out of the surrounding material. A conductive seed gives electroplating a place to start. Copper grows until it covers the surface.
+### 04.07 · Grow one crystal
 
-**Accuracy**　Sputter particles depict the seed only. Distinguish electrochemical bulk fill. The deposition method depends on aspect ratio.
+`06:11–06:22` · 11 s · 11 words · **Locks** `06:12 X` → `06:20 W`
 
-### 04.12　Level the surface
+Remelt rod pieces in a rotating crucible, touch a seed to the surface and pull a narrow neck into a mirror-sided cylinder.
 
-`06:48–06:59`　11 s　·　**Locks** 06:50 X → 06:57 W　·　**Palette** Cu O T
+> As the seed rises, fresh silicon freezes into the same pattern.
 
-Pass from excess metal to the rotating carrier and wet pad in 26. Show a synchronized upright cutaway as the high spots vanish. **Time jump** · Polishing / rough to planar copper. Display the small clock marker “later” throughout the change.
+**Try** · Drag pull speed at fixed heat and watch the shoulder respond.
 
-> A polishing pad and slurry remove the excess copper. Separate wires remain in the trenches, level with the surrounding surface.
+**Accuracy** · Crystal growth · hours pass. Label Czochralski after the action. Diameter control is schematic.
 
-**Accuracy**　CMP uses chemistry and abrasion. Mark the inset as reoriented relative to the face-down wafer. Exaggerate height for inspection.
+### 04.08 · Slice the ingot
 
-### 04.13　Check alignment
+`06:22–06:34` · 12 s · 13 words · **Locks** `06:23 W` → `06:32 M`
 
-`06:59–07:10`　11 s　·　**Locks** 07:01 W → 07:08 P　·　**Palette** T Si Cu
+Follow the rotating cylinder to a grinder and then a taut moving web of wires. Keep a visible kerf between the discs.
 
-Carry the rinsed wafer beneath an inspection head. Lock two registration marks together while cleaning and inspection badges orbit into view. **Time jump** · Inspection / rinse head to optics. Display the small clock marker “later” throughout the change.
+> A wire saw slices the long crystal, called an ingot, into thin discs.
 
-> The next pattern has to land in the right place. Measurements on the wafer guide corrections for later exposures.
+**Try** · Separate the slices with a spacing slider.
 
-**Accuracy**　Overlay metrology differs from defect inspection. Cleaning and sampling frequency vary. Show both as branches off the repeated loop.
+**Accuracy** · Shaping → sawing · later. Thickness and gaps enlarged. Show both cut ends.
 
-### 04.14　Seventy and counting
+### 04.09 · Repair the cut
 
-`07:10–07:34`　24 s　·　**Locks** 07:12 P → 07:32 F　·　**Palette** Cu O T
+`06:34–06:46` · 12 s · 14 words · **Locks** `06:35 M` → `06:44 X`
 
-At +0 s show one full loop. At +7 s pause the wheel for two seconds with the first layer isolated. At +9 s resume and accelerate. Show one loop at normal presentation speed before increasing the rate. Wrap the badges around the section in 19. Fire the blue burst in 28, accelerate past 70, then unfold fine local lines into broad upper routes like 10. **Time jump** · Repeated patterning / growing layer counter and shifting tool icons. Display the small clock marker “later” throughout the change.
+Flatten the faces between plates, dip into an etch bath and rinse before a wet rotating pad sweeps away damage.
 
-> Now repeat, with a different pattern each time. A complex chip can have scores of patterned layers. The finest wiring sits closest to the switches.
+> We remove the damaged surface and polish the disc until it reflects light evenly.
 
-**Accuracy**　Illustrative 70+ total patterned layers within ASML’s up-to-100 example. No claim of 70 copper levels. Separate M0–M3, upper routing and vias. Mark elapsed fab time as compressed.
+**Try** · Wipe between rough and polished halves.
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+**Accuracy** · Lapping → etch → rinse → polish · later on each tool change. Hold each tool long enough to read.
 
-## 05 From die to motherboard
+### 04.10 · A blank mirror
 
-**How does a signal leave the die?**
+`06:46–06:58` · 12 s · 14 words · **Locks** `06:47 X` → `06:56 W`
 
-**Visual study**　[01](refs/01_00m05s.jpg) · [32](refs/32_24m10s.jpg) · [cpu_02](refs/cpu_02.jpg) · [cpu_07](refs/cpu_07.jpg) · [cpu_13](refs/cpu_13.jpg) · [gpu_04](refs/gpu_04.jpg) · [gpu_06](refs/gpu_06.jpg)
+Verify a straight reflection across the cleaned disc, bracket the diameter and pass into one quiet patch of the surface.
 
-**Sources panel**　[Intel · Sand to Silicon, slides 3–17](https://download.intel.com/newsroom/kits/chipmaking/pdfs/Sand-to-Silicon_32nm-Version.pdf) · [TI SPRU811A · flip chip, placement and reflow](https://www.ti.com/lit/an/spru811/spru811.pdf) · [KiCad · stackup, vias and routing](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html) · [TSMC · CoWoS interposers](https://www.tsmc.com/english/dedicatedFoundry/technology/cowos)
+> This polished silicon disc is called a wafer, and it still has no switches.
 
-### 05.01　Probe the wafer
+**Try** · Orbit the reflection and inspect the diameter.
 
-`07:34–07:44`　10 s　·　**Locks** 07:36 F → 07:42 W　·　**Palette** Si T H
+**Accuracy** · Inspection · later. Use a 300 mm example and distinguish it from the later IHP project.
 
-Fold the accordion shut. Pull out through a die boundary until probe tips touch pads. Toggle a wafer test map, then hide it before dicing. **Time jump** · Probe / tips advance to next site. Display the small clock marker “later” throughout the change.
+## 05 Semiconductors
 
-> Tiny probes put electrical test patterns into each die. The wafer map records which dies passed the checks.
+**Open with** “How can we choose where charge will move inside one crystal?”
 
-**Accuracy**　Map symbols are test results, with position retained after singulation. Pass at probe does not guarantee final yield.
+**Ladder** · Silicon
 
-### 05.02　Separate the dies
+**Camera route** · wafer → four neighbors → two doped regions
 
-`07:44–07:54`　10 s　·　**Locks** 07:46 W → 07:52 P　·　**Palette** Si T
+**References** · [MIT 6.012 notes](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/pages/lecture-notes/) · 27, 12, CPU 14
 
-Track a blade along a scribe street on dicing tape. Lift one passing die straight from the map. Show the neighboring kerf. **Time jump** · Dicing / saw to pickup tool. Display the small clock marker “later” throughout the change.
+**Explain it back** · What changes when one silicon atom is replaced, and what actually moves when a hole moves?
 
-> The saw follows empty lanes between dies. A pickup tool lifts a passing die for assembly.
+### 05.01 · Find the repeating shape
 
-**Accuracy**　Representative blade process. Keep the active region intact. Test sorting and later performance binning are distinct.
+`06:58–07:14` · 16 s · 22 words (11 opening + 11 line) · **Locks** `06:59 W` → `07:12 C`
 
-### 05.03　Turn it over
+Drop through the mirror and rotate until the four neighboring sites around a selected atom separate in depth.
 
-`07:54–08:05`　11 s　·　**Locks** 07:56 P → 08:03 M　·　**Palette** Si Cu B
+> A silicon atom shares electrons with four neighbors in this crystal.
 
-Roll with the bumped die to face the substrate. Align the corner markers. Close the gap in 32 and replace blue guides with real joints. **Time jump** · Bonding / open to joined bumps. Display the small clock marker “later” throughout the change.
+**Try** · Orbit the ball-and-stick lattice and trace each shared pair.
 
-> The die turns face down. Tiny bumps join its pads to a substrate that spreads the connections farther apart.
+**Accuracy** · Bulk diamond cubic structure. The rods mark bonds, with motion suppressed.
 
-**Accuracy**　Flip-chip example with bumps formed earlier. Draw underfill and separate larger board-side solder balls. Alignment guides carry no current.
+### 05.02 · Few free carriers
 
-### 05.04　Remove heat and test
+`07:14–07:27` · 13 s · 16 words · **Locks** `07:15 C` → `07:25 X`
 
-`08:05–08:19`　14 s　·　**Locks** 08:07 M → 08:17 X　·　**Palette** T Si B
+Keep shared pairs bright and let a rare pair separate as a temperature gauge rises.
 
-Rise through the back of the die to the interface material and lid. Close the package, attach a test socket and sweep operating points. **Time jump** · Final test / lid to test socket. Display the small clock marker “later” throughout the change.
+> Most electrons here are tied up in bonds, so pure silicon conducts poorly at room temperature.
 
-> A metal lid helps heat spread away from the die. Final tests check which operating conditions this package can meet. Those results help sort parts into bins.
+**Try** · Warm the patch and compare free charges with copper.
 
-**Accuracy**　Example lidded package. No invented speed grades. Product binning also depends on commercial decisions.
+**Accuracy** · Thermal generation creates an electron and a hole. Counts are exaggerated.
 
-### 05.05　Draw the board
+### 05.03 · Make a deliberate change
 
-`08:19–08:30`　11 s　·　**Locks** 08:21 X → 08:28 P　·　**Palette** B Cu
+`07:27–07:39` · 12 s · 12 words · **Locks** `07:28 X` → `07:37 C`
 
-Follow one package ball into a schematic net, then lay its two endpoint footprints on a green board. Fade in pad numbers before routing.
+Compare a perfectly matched site with a replacement that brings five outer electrons. Fit four bonds and leave a fifth speck faintly attached.
 
-> A schematic tells us what connects. The board layout gives each package a position and each connection a physical route.
+> Adding a few carefully chosen atoms to change conduction is called doping.
 
-**Accuracy**　Conceptual transition to the separate board design process. Distinguish die design rules from PCB clearances.
+**Try** · Drag phosphorus onto a marked site or select it with the keyboard.
 
-### 05.06　Inside a board
+**Accuracy** · This is substitution in a diagram. The actual process appears in 11.
 
-`08:30–08:43`　13 s　·　**Locks** 08:32 P → 08:41 X　·　**Palette** B Cu O
+### 05.04 · An extra electron
 
-Peel up the solder mask. Slice through a plated via and spread copper planes apart around it. Highlight an antipad and a nearby decoupling capacitor.
+`07:39–07:49` · 10 s · 9 words · **Locks** `07:40 C` → `07:47 H`
 
-> A plated hole can join copper layers. A clearance keeps it away from planes it must avoid. Nearby capacitors supply quick bursts of current.
+A weakly held speck escapes and drifts. Leave a fixed plus sign on the donor and tint the region teal.
 
-**Accuracy**　PCB core and prepreg are laminate. Use a weave to distinguish them from oxide. Highlight both power and return paths.
+> Phosphorus supplies mobile electrons, making this region N type.
 
-### 05.07　Reach memory
+**Try** · Vary donor count and inspect the fixed ions.
 
-`08:43–08:56`　13 s　·　**Locks** 08:45 X → 08:54 M　·　**Palette** B D A
+**Accuracy** · Assume typical ionization at room temperature. The whole sample stays nearly neutral.
 
-Fly beside a data trace from the controller to DRAM. Show the reference plane below it and a matched strobe pair alongside.
+### 05.05 · An empty place
 
-> The memory controller sends signals across the board. Trace geometry and the return path affect whether the receiver sees a clean signal on time.
+`07:49–08:01` · 12 s · 13 words · **Locks** `07:50 H` → `07:59 C`
 
-**Accuracy**　Example parallel memory bus with single-ended data and differential strobe. Length matching alone does not ensure timing.
+Return to the pure twin and replace silicon with boron. Only three outer electrons arrive. Ring the missing place.
 
-### 05.08　Populate the board
+> A missing electron in a bond leaves a place we call a hole.
 
-`08:56–09:09`　13 s　·　**Locks** 08:58 M → 09:07 W　·　**Palette** T B Cu
+**Try** · Drag boron into the twin or undo it.
 
-Ride up the placement nozzle. Follow stencil paste, pick and place, reflow and cooling. Orbit the finished motherboard and dive into a processor supply contact. **Time jump** · Assembly / nozzle to reflow oven. Display the small clock marker “later” throughout the change.
+**Accuracy** · Boron is an acceptor. A hole represents an unoccupied electronic state.
 
-> Machines place components on solder paste. Heat melts the solder, and cooling fixes the joints. Now we can follow power into a working circuit.
+### 05.06 · A hole travels
 
-**Accuracy**　Show a soldered BGA example. Install heat-sensitive extras afterward. Power remains off through assembly and inspection.
+`08:01–08:14` · 13 s · 15 words · **Locks** `08:02 C` → `08:12 X`
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+Advance three adjacent hops to the left while the hollow ring appears one site farther right each time. Shade the region rose.
 
-## 06 Logic and memory
+> In P type silicon, electrons filling gaps make holes appear to move the other way.
 
-**How do switches add numbers and remember the result?**
+**Try** · Step one hop at a time and reverse it.
 
-**Visual study**　[09](refs/09_03m25s.jpg) · [12](refs/12_04m30s.jpg) · [cpu_05](refs/cpu_05.jpg) · [cpu_06](refs/cpu_06.jpg) · [cpu_09](refs/cpu_09.jpg)
+**Accuracy** · Fixed acceptors become negative. The hole carries effective positive charge.
 
-**Sources panel**　[Computation Structures · CMOS](https://computationstructures.org/lectures/cmos/cmos.html) · [Computation Structures · carry paths](https://computationstructures.org/lectures/tradeoffs/tradeoffs.html) · [Computation Structures · state](https://computationstructures.org/lectures/sequential/sequential.html) · [Computation Structures · memory hierarchy](https://computationstructures.org/lectures/caches/caches.html)
+### 05.07 · Meet at a boundary
 
-[See the worked example · The four-bit ALU](#the-four-bit-alu)
+`08:14–08:25` · 11 s · 11 words · **Locks** `08:15 X` → `08:23 H`
 
-### 06.01　Invert a voltage
+Join the two regions, let nearby carriers spread and recombine, and expose fixed opposite charges in a narrow strip.
 
-`09:09–09:22`　13 s　·　**Locks** 09:11 W → 09:20 C　·　**Palette** G F H E
+> The charges left near the boundary push back against further spreading.
 
-Descend from power rails to a pMOS above an nMOS. Raise the shared input and watch the charged output fall. Reverse the input to recharge it.
+**Try** · Slide between first contact and balance.
 
-> When the input rises, the lower switch conducts and pulls the output low. Lower the input and the upper switch pulls the output high.
+**Accuracy** · One PN junction at equilibrium. The field points from N to P and net current vanishes.
 
-**Accuracy**　Static CMOS inverter with load capacitance. Electrons move from ground toward the discharging output. Indicate pMOS hole motion separately.
+### 05.08 · A path we can control
 
-### 06.02　Series and parallel
+`08:25–08:37` · 12 s · 13 words · **Locks** `08:26 H` → `08:35 X`
 
-`09:22–09:35`　13 s　·　**Locks** 09:24 C → 09:33 F　·　**Palette** G H
+Pull out to two teal islands in rose silicon. Drop a test lead onto each, leaving a visible gap in the path.
 
-Orbit two nMOS devices into series under parallel pMOS devices. Highlight both-high. Exchange the arrangements to reveal NOR.
+> Silicon is a semiconductor because we can change how easily it carries charge.
 
-> In a NAND gate, both lower switches must conduct to pull the output down. In a NOR gate, either lower switch can do it.
+**Try** · Move a probe from a teal patch across the gap.
 
-**Accuracy**　Use complementary networks. Hold 00, 01, 10, 11 in order. NAND gives 1110 and NOR gives 1000.
+**Accuracy** · This is the starting geometry of the next device. No direct metal bridge between the islands.
 
-### 06.03　Build with NAND
+## 06 The transistor
 
-`09:35–09:48`　13 s　·　**Locks** 09:37 F → 09:46 P　·　**Palette** H Cu
+**Open with** “How can one electrical signal control another without moving a lever?”
 
-Fold each four-device cluster into a NAND symbol. Tie inputs together, then tile copies into AND, OR, NOR, XOR and XNOR networks.
+**Ladder** · Silicon → Transistor
 
-> Tie a NAND gate’s inputs together and it becomes an inverter. With copies of that trick we can build every Boolean function we need.
+**Camera route** · bench switch → channel cross-section → fin → size comparison
 
-**Accuracy**　Show two tied-input inverters feeding NAND for OR. Four NANDs form XOR. These are logical equivalents, with different area and delay.
+**References** · [Branch switch study](https://www.youtube.com/watch?v=_Pqfjer8-O4) · [MIT devices](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/pages/lecture-notes/) · [Intel Tri-Gate](https://www.intel.com/content/dam/www/public/us/en/documents/backgrounders/standards-22nm-3d-tri-gate-transistors-presentation.pdf) · [IBM nanosheets](https://research.ibm.com/blog/2-nm-chip) · 09, 12, 13
 
-### 06.04　Half an addition
+**Explain it back** · What does the gate change, what makes electrons drift and why does the insulating layer matter?
 
-`09:48–10:00`　12 s　·　**Locks** 09:50 P → 09:58 H　·　**Palette** D H
+### 06.01 · Remove the lever
 
-Move the two low bits of 5 and 3 onto XOR and AND. Lift their carry one column left. Pin the rightmost sum digit.
+`08:37–08:55` · 18 s · 26 words (11 opening + 15 line) · **Locks** `08:38 W` → `08:53 X`
 
-> One plus one in binary writes a zero here and carries a one. XOR supplies the sum bit. AND supplies the carry.
+Put the clunky lamp switch beside the two islands. Race its bouncing contacts against a smooth voltage trace.
 
-**Accuracy**　Half adder has no carry input. The screen orders bits most significant on the left.
+> Moving metal takes space and time, so we want electricity itself to control the path.
 
-### 06.05　Make room for carry
+**Try** · Slow the lever and inspect the bounce.
 
-`10:00–10:12`　12 s　·　**Locks** 10:02 H → 10:10 F　·　**Palette** D H
+**Accuracy** · Illustrative timing. Avoid universal speed ratios.
 
-Slide a third bit into the next column. Open two half adders and join the carry paths at an OR gate.
+### 06.02 · Name the two ends
 
-> The next column has three inputs because it can receive a carry. Two half adders and an OR gate handle that extra bit.
+`08:55–09:07` · 12 s · 14 words · **Locks** `08:56 X` → `09:05 C`
 
-**Accuracy**　With p = A XOR B, sum = p XOR Cin and Cout = AB OR (p AND Cin). Boolean products mean AND.
+Attach two contacts to the islands and follow the left lead to the battery return. The gap stays dark.
 
-### 06.06　The ripple
+> In our switch electrons can enter through the source and leave through the drain.
 
-`10:12–10:25`　13 s　·　**Locks** 10:14 F → 10:23 W　·　**Palette** Cu D H
+**Try** · Touch each lead and trace its connection.
 
-Pull back to four cells. Start at the right and light the carry between columns until 0101 + 0011 settles to 1000.
+**Accuracy** · Enhancement nMOS with N+ ends in a P body tied to source. Positive drain bias in operation.
 
-> Four plus three gives seven. Change four to five, and the carry travels all the way to the eights column. Every result bit flips.
+### 06.03 · Control across a gap
 
-**Accuracy**　For 5 + 3 the carries out from bit zero upward are 1, 1, 1, 0. Show the previous example 4 + 3 = 7 first. Real CPUs often shorten this path.
+`09:07–09:19` · 12 s · 13 words · **Locks** `09:08 C` → `09:17 X`
 
-### 06.07　Hold a state
+Lay an ivory film across the middle, then lower a terracotta plate. Move a positive marker above the film and watch negative charges respond below.
 
-`10:25–10:36`　11 s　·　**Locks** 10:27 W → 10:34 P　·　**Palette** H Cu
+> An insulated plate called the gate can pull on electrons without touching them.
 
-Bend two NOR outputs back into the opposite inputs. Pulse set and release it. Let the held state outlast the pulse, then reset.
+**Try** · Slide the plate into place and inspect the film edge.
 
-> Feedback can keep a value after the input pulse ends. This latch has separate inputs to set it and clear it.
+**Accuracy** · Electric field across the dielectric. Show no electron crossing the film.
 
-**Accuracy**　Active-high NOR SR latch. S = R = 0 holds. Mark 11 forbidden for normal operation and avoid a deterministic simultaneous release.
+### 06.04 · Form a channel
 
-### 06.08　Sample an edge
+`09:19–09:30` · 11 s · 11 words · **Locks** `09:20 X` → `09:28 C`
 
-`10:36–10:49`　13 s　·　**Locks** 10:38 P → 10:47 H　·　**Palette** D H K
+Raise gate voltage with both ends at equal voltage. Push holes back and gather cyan carriers beneath the gate.
 
-Unroll two opposite-phase latches beside a timing strip. Pass one data transition through the pair on a rising edge. Replicate the pair into a word.
+> Enough positive gate voltage creates a conducting path called a channel.
 
-> A flip-flop captures a bit at a clock edge. A register collects several bits on the same edge and holds the word between updates.
+**Try** · Sweep the gate slider across the onset of conduction.
 
-**Accuracy**　Positive-edge example. Show setup and hold bands plus clock-to-Q delay. No ideal zero-time output change.
+**Accuracy** · The induced layer is electron-rich. The underlying body is P type. No net drift at equal end voltages.
 
-### 06.09　Six switches per bit
+### 06.05 · Make current flow
 
-`10:49–11:01`　12 s　·　**Locks** 10:51 H → 10:59 M　·　**Palette** G H D
+`09:30–09:42` · 12 s · 13 words · **Locks** `09:31 C` → `09:40 X`
 
-Turn the register diagram into a neighboring cache array. Lift a single SRAM cell and line up its schematic with the layout.
+Hold the channel in place and raise the drain. A short cyan trail drifts toward it while a white current arrow points back.
 
-> Two inverters hold opposite values by feeding each other. Two more switches connect them to the bit lines when the row is selected.
+> A voltage difference between the two ends makes electrons drift along the channel.
 
-**Accuracy**　Conventional 6T SRAM cell with four inverter transistors and two access devices. Retains state while powered. The CPU register need not use this cell.
+**Try** · Adjust the drain and then lower the gate until the trail fades.
 
-### 06.10　A leaking store
+**Accuracy** · Small positive drain bias. Show leakage at a magnified scale and label slowed drift.
 
-`11:01–11:13`　12 s　·　**Locks** 11:03 M → 11:11 X　·　**Palette** G D K
+### 06.06 · Flip by electricity
 
-Ride the bit line into a separate DRAM cutaway. Close the access transistor, plot falling charge, then pulse a sense and restore cycle. **Time jump** · Retention / falling capacitor level to refresh. Display the small clock marker “later” throughout the change.
+`09:42–09:54` · 12 s · 13 words · **Locks** `09:43 X` → `09:52 H`
 
-> A DRAM cell keeps charge on a capacitor behind one switch. Charge leaks away. Refresh reads and restores the stored value in time.
+Connect the gate to an input wire and put a lamp in the drain circuit. Replace the bulky lever silhouette with the finished part.
 
-**Accuracy**　1T1C example. Read shares charge with a precharged bit line and requires restoration. Compress the time before returning up the memory bus.
+> We can use this device, called a transistor, as an electrically controlled switch.
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+**Try** · Toggle the input and inspect the path from the supply to the return.
 
-## 07 A working core
+**Accuracy** · Name this metal-oxide-semiconductor field-effect transistor, or MOSFET, in inspection. Simplified load.
 
-**What tells the adder when to run?**
+### 06.07 · The other kind
 
-**Visual study**　[cpu_01](refs/cpu_01.jpg) · [cpu_05](refs/cpu_05.jpg) · [cpu_08](refs/cpu_08.jpg) · [cpu_09](refs/cpu_09.jpg) · [cpu_11](refs/cpu_11.jpg)
+`09:54–10:06` · 12 s · 14 words · **Locks** `09:55 H` → `10:04 C`
 
-**Sources panel**　[Computation Structures · datapath](https://computationstructures.org/lectures/beta/beta.html) · [Computation Structures · pipeline](https://computationstructures.org/lectures/pbeta/pbeta.html) · [Computation Structures · memory hierarchy](https://computationstructures.org/lectures/caches/caches.html) · [RISC-V · RV32I](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html)
+Mirror the cutaway with opposite doping and the source on the high rail. A low input brings the hollow rings together.
 
-### 07.01　Find the core
+> A complementary switch turns on when its gate is low compared with its source.
 
-`11:13–11:25`　12 s　·　**Locks** 11:15 X → 11:23 P　·　**Palette** A D I Cu
+**Try** · Drive both inputs together and predict which conducts.
 
-Follow the bus into a functional floorplan. Raise the register file, ALU, control and program counter. Route one address under the transparent lid.
+**Accuracy** · P-channel MOSFET with appropriate body connection. Compare gate-to-source voltages.
 
-> The program counter holds an instruction address. The control unit directs traffic between registers and the arithmetic unit. A clock coordinates their updates.
+### 06.08 · Wrap the gate
 
-**Accuracy**　Teaching RV32I core. Smartphone references guide layout legibility only. Bus colors identify functions without claiming dedicated physical wires.
+`10:06–10:18` · 12 s · 14 words · **Locks** `10:07 C` → `10:16 X`
 
-### 07.02　Where bytes wait
+Stand a narrow ridge up from a flat model, wrap its top and sides and roll to show all three surfaces.
 
-`11:25–11:39`　14 s　·　**Locks** 11:27 P → 11:37 W　·　**Palette** A I B
+> Wrapping the gate around a fin gives it more control over a small channel.
 
-Pull out from a nearby cache to L2, shared L3 and external RAM. Return along a hot instruction line. Pin a tag beside its index.
+**Try** · Morph between the planar section and the FinFET, then rotate.
 
-> A small nearby cache can answer quickly. On a miss, a request can travel through larger caches and out to memory. A whole line comes back.
+**Accuracy** · Design comparison across generations, never a working device changing shape. Optional separate nanosheet section with gate all around.
 
-**Accuracy**　Example three-level hierarchy with separate L1 instruction and data caches. No fixed latency or universal inclusion policy.
+### 06.09 · How small is small?
 
-### 07.03　Fetch
+`10:18–10:28` · 10 s · 8 words · **Locks** `10:19 X` → `10:26 W`
 
-`11:39–11:50`　11 s　·　**Locks** 11:41 W → 11:48 M　·　**Palette** A I K
+Shrink a millimeter mark through a thousand equal steps twice. Compare hair, red blood cell, virus and a bracketed feature in separate magnifiers.
 
-Follow the program counter to the L1 instruction array. A matching tag opens a line. Lift four bytes while a second address advances by four.
+> A nanometer is a billionth of a meter.
 
-> The cache recognizes this address. Four bytes hold our instruction, and the next sequential address is four bytes farther along.
+**Try** · Drag the ruler to stack 1,000 eight-nanometer marks across an eight-micrometer cell.
 
-**Accuracy**　Aligned RV32I hit with no compressed instructions or redirect. The four-byte word is selected inside a larger cache line.
+**Accuracy** · Illustrative sizes vary. Count ruler intervals, never whole transistors. A process name alone gives no gate length or pitch.
 
-### 07.04　Decode and read
+## 07 Logic gates
 
-`11:50–12:01`　11 s　·　**Locks** 11:52 M → 11:59 P　·　**Palette** I D H
+**Open with** “How can switches test a condition and produce a reliable answer?”
 
-Separate the ADD word into funct7, rs2, rs1, funct3, rd, opcode. Sweep a single bracket over the three operation fields, then the two sources, then the destination.
+**Ladder** · Transistor → Gate
 
-> Six fields share this instruction. Three specify addition. Two select the registers to read, and one selects where to write.
+**Camera route** · device → circuit → symbol → truth table
 
-**Accuracy**　Select ADD using opcode, funct3 and funct7. Register numbers differ from the values in them.
+**References** · [Computation Structures · CMOS](https://computationstructures.org/lectures/cmos/cmos.html) · [NandGame](https://www.nandgame.com/) · 09, 12, CPU 09
 
-### 07.05　Execute and write
+**Explain it back** · Can you make the lamp light only when both switches close and explain why the same pair can pull a wire low?
 
-`12:01–12:14`　13 s　·　**Locks** 12:03 P → 12:12 H　·　**Palette** D K H
+### 07.01 · From a device to a symbol
 
-Open the low four columns of the adder beneath the read ports. Label the columns 8, 4, 2, 1. Send the settled result to the destination on the clock edge.
+`10:28–10:45` · 17 s · 25 words (11 opening + 14 line) · **Locks** `10:29 C` → `10:43 F`
 
-> Here are the four lowest bits of the adder. Read from the right. Each column can pass a carry to its neighbor.
+Keep source, gate and drain fixed while the cutaway thins into three drawn connections. A lever icon remains beside it.
 
-**Accuracy**　At writeback select the ALU result. Keep load and store enables low. Clocked state update follows combinational settling.
+> We need a quick way to draw many switches and predict which paths conduct.
 
-### 07.06　Overlap the work
+**Try** · Blend the real cross-section into its symbol.
 
-`12:14–12:27`　13 s　·　**Locks** 12:16 H → 12:25 F　·　**Palette** I K D
+**Accuracy** · The drawn lever models conduction. It never moves inside the transistor.
 
-Widen the timing diagram to five stages. Introduce three instructions on successive edges. Pause a dependent consumer and dive into its instruction word.
+### 07.02 · Both required
 
-> Different instructions can occupy different stages at once. A consumer may have to wait for an earlier result. Some paths can forward that result sooner.
+`10:45–10:56` · 11 s · 11 words · **Locks** `10:46 F` → `10:54 F`
 
-**Accuracy**　Illustrative in-order pipeline. Use a load-use dependency for the stall. Throughput and single-instruction latency are separate quantities.
+Place two controlled switches in one lamp path. Try all four input pairs and stamp the lamp result into the matching row.
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+> An AND rule lights the lamp only when both switches close.
 
-## 08 Software takes the controls
+**Try** · Toggle A and B to fill the four rows.
 
-**How does an expression become bytes the core can fetch?**
+**Accuracy** · Series path to a lamp. The table records lamp state. A pull-down node has a different voltage rule.
 
-**Visual study**　[cpu_08](refs/cpu_08.jpg) · [cpu_12](refs/cpu_12.jpg) · [cpu_13](refs/cpu_13.jpg) · [gpu_02](refs/gpu_02.jpg)
+### 07.03 · Either is enough
 
-**Sources panel**　[Clang · toolchain stages](https://clang.llvm.org/docs/Toolchain.html) · [MIT · xv6, chapters 2–5 and 7](https://pdos.csail.mit.edu/6.1810/2024/xv6/book-riscv-rev4.pdf) · [RISC-V · RV32I](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html)
+`10:56–11:08` · 12 s · 14 words · **Locks** `10:57 F` → `11:06 F`
 
-[See the worked example · From source to a channel](#from-source-to-a-channel)
+Fork the lamp path into two branches, keeping the same four input rows beside it.
 
-### 08.01　Read the bits
+> An OR rule lights the lamp when either switch closes, including when both close.
 
-`12:27–12:39`　12 s　·　**Locks** 12:29 F → 12:37 P　·　**Palette** I D
+**Try** · Leave A open and test B in each arrangement.
 
-Assemble the bytes into the six fields from 07.04. Read x11 and x10, outline the destination x10 and dock the four-column table below the C expression.
+**Accuracy** · Ideal conduction model. Label the growing input and output grid a truth table after the fourth result.
 
-> The fields select registers eleven and ten. Register ten will also receive the answer. The four columns below show the low bits.
+### 07.04 · Light becomes voltage
 
-**Accuracy**　Disassembly alone cannot recover source. Use compiler debug locations from the known example.
+`11:08–11:21` · 13 s · 15 words · **Locks** `11:09 F` → `11:19 X`
 
-### 08.02　Preprocess and parse
+Replace the lamp with a voltage probe between a high-side and low-side switch. Link their gates to one input.
 
-`12:39–12:50`　11 s　·　**Locks** 12:41 P → 12:48 F　·　**Palette** I H
+> Circuits pass decisions along by driving a wire high for one or low for zero.
 
-Back up to the complete function. Move a cursor over the tokens and spread a syntax tree beneath the plus sign.
+**Try** · Slide the probe between rails and the output point.
 
-> The preprocessor handles directives and macros. The parser then recognizes an assignment whose right side adds two unsigned numbers.
+**Accuracy** · Display the high and low ranges with an uncertain band between them. Avoid floating inputs.
 
-**Accuracy**　The sample contains no macros. Show an unchanged preprocessing result. Semantic analysis resolves types.
+### 07.05 · Turn the answer around
 
-### 08.03　An intermediate form
+`11:21–11:33` · 12 s · 12 words · **Locks** `11:22 X` → `11:31 F`
 
-`12:50–13:01`　11 s　·　**Locks** 12:52 F → 12:59 H　·　**Palette** I D
+At input zero light the upper P path. At one light the lower N path. Collapse the pair into a triangle with a small circle.
 
-Collapse the tree into typed operations. Fade redundant temporary storage while the single i32 addition remains linked to both parameters.
+> A NOT gate gives the opposite bit from the one it receives.
 
-> The compiler translates the expression into a simpler internal language. After optimization the sum can go straight to the return value.
+**Try** · Toggle the shared input and trace the output back to its rail.
 
-**Accuracy**　Show the checked optimized LLVM IR excerpt. Earlier memory operations illustrate an unoptimized lowering. No signed overflow assumption.
+**Accuracy** · Complementary inverter, steady states. A logic gate is a whole circuit, distinct from the gate electrode.
 
-### 08.04　Generate and assemble
+### 07.06 · Both pull down
 
-`13:01–13:13`　12 s　·　**Locks** 13:03 H → 13:11 P　·　**Palette** I A
+`11:33–11:44` · 11 s · 11 words · **Locks** `11:34 F` → `11:42 X`
 
-Match rs1 to a1 and rs2 to a0. Beneath the assembly, step across the four columns from right to left, naming the carry links C1, C2 and C3. Put RET on its own line.
+Keep the probe in place, put two N devices in series below it and two P devices in parallel above. Let the probe fall only on 11.
 
-> The assembler packs the instruction into four bytes. In our adder, the first three carries are called C1, C2 and C3.
+> This NAND gate gives zero only when both inputs are one.
 
-**Accuracy**　Inspected Clang output for RV32I. The reversed source operand order is valid because addition commutes. RET is a separate instruction.
+**Try** · Toggle all four cases and switch between symbol and transistors.
 
-### 08.05　Link and load
+**Accuracy** · Static CMOS. Add an inverter to obtain AND. Order 00, 01, 10, 11 gives 1110.
 
-`13:13–13:25`　12 s　·　**Locks** 13:15 P → 13:23 W　·　**Palette** A I
+### 07.07 · Either pulls down
 
-Pull the object into a strip of code sections. A caller’s reference settles on sum. Open a memory map beside the combined executable.
+`11:44–11:55` · 11 s · 11 words · **Locks** `11:45 X` → `11:53 F`
 
-> The linker resolves the caller’s reference to our function. A loader maps the program into a process so its instructions can run.
+Trade the two networks for parallel N and series P. Fold the result into NOR, then add an inverter.
 
-**Accuracy**　Conceptual statically linked example. The verified artifact is a relocatable object. Loading may use demand paging.
+> Flipping the result of NOR gives us OR on a wire.
 
-### 08.06　Translate an address
+**Try** · Compare the voltage table with the parallel lamp example.
 
-`13:25–13:38`　13 s　·　**Locks** 13:27 W → 13:36 M　·　**Palette** A D
+**Accuracy** · NOR yields 1000 in the same order. OR yields 0111.
 
-Enter one virtual page, hold the offset steady and exchange the page number through a page-table entry. Return over a cached translation.
+### 07.08 · Build a gate from one kind
 
-> A process uses virtual addresses. A page table tells the hardware where a page lives and what access is allowed. Recent translations can be cached.
+`11:55–12:08` · 13 s · 16 words · **Locks** `11:56 F` → `12:06 F`
 
-**Accuracy**　Illustrative paged system. Distinguish a TLB miss from a page fault. Base RV32I alone specifies no operating system.
+Slide two inputs of one NAND onto the same wire, then attach it to a second NAND. Highlight matching rows in the target table.
 
-### 08.07　Ask the kernel
+> With NAND alone we can build NOT, AND and OR, enough for any rule on bits.
 
-`13:38–13:50`　12 s　·　**Locks** 13:40 M → 13:48 F　·　**Palette** I A H
+**Try** · Wire a NOT and then an AND. A ghost wire hints on request and scrolling demonstrates both.
 
-Trace a service request across the privilege boundary. Leave a return address suspended, then return to the user lane.
+**Accuracy** · Check all input rows. For OR invert both inputs before NAND. No combinational loops.
 
-> A program can ask the kernel to perform a service. A system call transfers control to a handler, which checks the request.
+### 07.09 · Exactly one
 
-**Accuracy**　Use a separate RISC-V ECALL example. The sum function makes no system call. Distinguish traps from ordinary function calls.
+`12:08–12:20` · 12 s · 14 words · **Locks** `12:09 F` → `12:18 H`
 
-### 08.08　Share time
+Arrange four NAND symbols into a diamond and highlight only the two rows where the inputs differ.
 
-`13:50–14:02`　12 s　·　**Locks** 13:52 F → 14:00 H　·　**Palette** K I D
+> The rule called XOR gives one when exactly one of two inputs is one.
 
-Mark a timer interrupt on the running lane. Save one process context, resume another, then restore the first with its cursor on the addition.
+**Try** · Try 11 beside OR and compare the bulbs.
 
-> A timer can interrupt a running task. The scheduler may choose another. Saved state lets the first task resume where it left off.
+**Accuracy** · Use the four-NAND construction in the worked examples. Carry both truth tables onto paper.
 
-**Accuracy**　A switch is optional. Timer ticks are distinct from processor clock edges. xv6 illustrates OS concepts on RV64, separate from the RV32I object.
+## 08 Adders
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+**Open with** “How do switches add numbers too large for a single bulb?”
 
-## 09 The full trace
+**Ladder** · Gate → Adder
 
-**What actually changes when this one line runs?**
+**Camera route** · paper → half adder → four columns → one carry wire
 
-**Visual study**　[06](refs/06_02m40s.jpg) · [07](refs/07_03m05s.jpg) · [08](refs/08_03m15s.jpg) · [09](refs/09_03m25s.jpg) · [10](refs/10_03m55s.jpg) · [12](refs/12_04m30s.jpg) · [32](refs/32_24m10s.jpg) · [cpu_06](refs/cpu_06.jpg) · [cpu_07](refs/cpu_07.jpg) · [cpu_09](refs/cpu_09.jpg) · [gpu_05](refs/gpu_05.jpg)
+**References** · [Ben Eater ALU](https://eater.net/8bit/alu) · [Computation Structures · carry](https://computationstructures.org/lectures/tradeoffs/tradeoffs.html) · CPU 05, 09
 
-**Sources panel**　[RISC-V · RV32I](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html) · [RISC-V · ADD field encoding](https://raw.githubusercontent.com/riscv/riscv-opcodes/master/extensions/rv_i) · [Computation Structures · CMOS](https://computationstructures.org/lectures/cmos/cmos.html) · [Computation Structures · carry paths](https://computationstructures.org/lectures/tradeoffs/tradeoffs.html) · [MIT 6.012 · junctions, transport and MOS](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/pages/lecture-notes/)
+**Explain it back** · Can you point to the wire that makes the eights lamp light when five meets three?
 
-[See the worked example · From source to a channel](#from-source-to-a-channel)
+### 08.01 · A job for the switches
 
-**Clarity target ≥ 9.** From 09.04 through writeback, keep this locator pinned at the bottom. Reveal carries and sum cells only as they settle. The top bit here is the eights column of the visible nibble. Unsettled cells show a dash. Numbers run right to left. Never add the instruction fields to this view.
+`12:20–12:37` · 17 s · 25 words (11 opening + 14 line) · **Locks** `12:21 W` → `12:35 F`
 
-| Low four bits | 8 | 4 | 2 | 1 |
-| --- | --- | --- | --- | --- |
-| A | 0 | 0 | 1 | 1 |
-| B | 0 | 1 | 0 | 0 → 1 |
-| Incoming carry | C3 | C2 | C1 | 0 |
-| Final sum | 1 | 0 | 0 | 0 |
+Drop five counters into tray a and three into b. Slide them together over empty tray x and write `x = a + b`.
 
-### 09.01　One line
+> We want the machine to put the sum of a and b into x.
 
-`14:02–14:17`　15 s　·　**Locks** 14:04 F → 14:09 C → 14:15 P　·　**Palette** D I
+**Try** · Edit either tray from 0 to 15 and see its binary bulbs.
 
-Leave every other line at quarter contrast. Glide under the plus sign in `x = a + b`. Fix a = 5 and b = 3 in the margin. The cursor becomes a register bracket.
+**Accuracy** · Use the default 5 and 3 for inspection. The equals sign assigns the result here.
 
-> What physically changes when this line runs? Let a be five and b be three. Keep your eye on the last bit of five.
+### 08.02 · Why carry?
 
-**Accuracy**　One execution of the unsigned function. Both operands already reside in registers. Display the low four bits with a zero-extension marker.
+`12:37–12:49` · 12 s · 12 words · **Locks** `12:38 F` → `12:47 F`
 
-### 09.02　From plus to bytes
+Group two single counters and move the pair into the twos place, leaving an empty ones box. Write 1 + 1 under it.
 
-`14:17–14:32`　15 s　·　**Locks** 14:19 P → 14:24 C → 14:30 H　·　**Palette** I A
+> In binary one plus one leaves zero ones and carries one pair.
 
-Push the bracket through the compiled ADD. Hinge the instruction into little-endian memory order. Keep a faint source line at the top.
+**Try** · Drag two counters across the fold.
 
-> The compiler put the result in the same register that held five. Before that can happen, the machine has to fetch these four bytes.
+**Accuracy** · 10 means two in base two. Keep place names visible.
 
-**Accuracy**　Show 33 85 A5 00 at increasing addresses. The word reads 0x00A58533. A destination field names a future write.
+### 08.03 · Find the rules
 
-### 09.03　Find the word
+`12:49–13:00` · 11 s · 11 words · **Locks** `12:50 F` → `12:58 F`
 
-`14:32–14:45`　13 s　·　**Locks** 14:34 H → 14:38 C → 14:43 M　·　**Palette** A I K
+Fill four possible input rows with counters. Slide the ones answers over XOR and the twos answers over AND.
 
-Travel with the program counter along a single address route. Peel back the cache line to a selected word. Let the instruction fill the frame at the fetch boundary.
+> XOR makes the sum bit and AND makes the carry bit.
 
-> The address picks out a cache set. A matching tag identifies the line. The selected instruction enters the pipeline.
+**Try** · Cover either answer column and predict it with toggles.
 
-**Accuracy**　Warm, valid L1 hit and valid translation. No speculative path, fault, memory refill or invented cache dimensions.
+**Accuracy** · Inputs 00, 01, 10, 11 give sum 0110 and carry 0001.
 
-### 09.04　Read before writing
+### 08.04 · Half an adder
 
-`14:45–15:06`　21 s　·　**Locks** 14:47 M → 14:55 C → 15:04 P　·　**Palette** I D H
+`13:00–13:14` · 14 s · 18 words · **Locks** `13:01 F` → `13:12 H`
 
-Slide from the two read ports to the table. Set A to 0011. Hold the previous B bus value at 0100 until the next beat. Keep the destination outline empty. **Pinned** · four-column locator.
+Split the two input wires to both symbols and dock their outputs under the paper columns.
 
-> Three is already at the adder. The second input is about to change. Watch the square at the far right.
+> This pair of gates is called a half adder because it has no place for an incoming carry.
 
-**Accuracy**　The six field names stay in chapters 7 and 8. This is the previous ALU bus state before the second input arrives.
+**Try** · Change one bit and follow both routes.
 
-### 09.05　Choose the changing bit
+**Accuracy** · Junction dots distinguish a connected branch from a crossing.
 
-`15:06–15:27`　21 s　·　**Locks** 15:08 P → 15:16 C → 15:25 W　·　**Palette** D H Cu
+### 08.05 · A third input
 
-Only the units cell of B changes from 0 to 1. Follow its outline into the brightening wire. **Pinned** · four-column locator.
+`13:14–13:25` · 11 s · 10 words · **Locks** `13:15 H` → `13:23 F`
 
-> Five arrives in place of four. Only one wire has changed. Its voltage rises.
+Drop a carry from the previous column into a second half adder. Join both outgoing carry wires at OR.
 
-**Accuracy**　Explicit initial condition on the ALU input bus. The register holding five did not change to create this transition. Cin at bit zero is tied low.
+> A full adder also adds the carry from its neighbor.
 
-### 09.06　Open the carry gate
+**Try** · Use the third toggle and try three ones.
 
-`15:27–15:48`　21 s　·　**Locks** 15:29 W → 15:37 C → 15:46 M　·　**Palette** G F H
+**Accuracy** · Two ones or more produce carry. Three ones also set the sum. Confirm all eight cases.
 
-Follow that wire to the units carry gate. Open the NAND and its inverter one at a time. Keep the units cell outlined. **Pinned** · four-column locator.
+### 08.06 · Four columns
 
-> Both inputs are high. To start the carry, this first gate has to pull its output low.
+`13:25–13:36` · 11 s · 11 words · **Locks** `13:26 F` → `13:34 P`
 
-**Accuracy**　Chosen static CMOS carry circuit for bit zero. Separate XOR sum network fades to grey. This topology is exact for the illustrated branch.
+Stamp four full adders under the paper, rightmost first. Connect carry out to the next carry in, leaving the locator above.
 
-### 09.07　Which switches move
+> Each column sends its extra pair one place to the left.
 
-`15:48–16:09`　21 s　·　**Locks** 15:50 M → 15:58 C → 16:07 X　·　**Palette** G F O H
+**Try** · Separate the blocks and point to each short link.
 
-Keep the lower path lit. First dim the upper supply switch, then follow the newly conducting path to ground. Use one callout at a time. **Pinned** · four-column locator.
+**Accuracy** · Low input carry is zero. Keep the fifth output visible as overflow for unsigned four-bit examples.
 
-> The rising voltage turns off the path to the supply. It also opens a path to ground through two switches.
+### 08.07 · One change starts it
 
-**Accuracy**　Bottom nMOS A on, pMOS A off. Top nMOS B connects output to the internal node. Parallel pMOS pull-ups end off. Show switching overlap as a short interval.
+`13:36–13:47` · 11 s · 11 words · **Locks** `13:37 P` → `13:45 F`
 
-### 09.08　Inside one channel
+Preview 4 + 3 = 7, then close just the units switch to put five on the input. Old outputs fade to dashes.
 
-`16:09–16:30`　21 s　·　**Locks** 16:11 X → 16:19 M → 16:28 C　·　**Palette** G F O E
+> Changing four to five changes only the input wire worth one.
 
-Enter the selected fin under the gate. Show one short electron drift arrow. Let the output voltage trace replace the arrow. **Pinned** · four-column locator.
+**Try** · Type 5 and 3 or flip that one wire.
 
-> Electrons gather under the gate. They drift toward the charged output, bringing its voltage down.
+**Accuracy** · Before and after are two input states. The equation remains pinned to x.
 
-**Accuracy**　Discharge of a capacitive node through two series devices. Individual paths are illustrative. No ballistic flight down the entire wire or electron crossing the gate oxide.
+### 08.08 · Follow the carry
 
-### 09.09　Carry reaches eight
+`13:47–14:09` · 22 s · 15 words · **Locks** `13:48 F` → `13:58 H` → `14:07 C`
 
-`16:30–16:53`　23 s　·　**Locks** 16:32 C → 16:41 M → 16:51 W　·　**Palette** Cu D K H
+On the default path light C1 at +3 s, C2 at +7, C3 at +11 and the eights bit at +15. Hold the table through the landing.
 
-As the inverter output rises, reveal this sentence one clause at a time on screen. **C1 sets, then C2, then C3, then the top sum bit settles.** At +3, +7, +11 and +15 seconds light the corresponding table cells. Finish at 1000. **Pinned** · four-column locator.
+> C1 sets, then C2, then C3, then the top sum bit settles.
 
-> The inverter starts the carry. C1 sets, then C2, then C3, then the top sum bit settles. That gives us eight.
+**Try** · Scrub the ripple or replay it slowly with a delay slider.
 
-**Accuracy**　C1, C2 and C3 are high. C4 is low. Show propagation before the write edge. No fixed nanosecond claim.
+**Accuracy** · C4 stays zero. Use a data-dependent caption for edited operands. Times show order, far slower than hardware.
 
-### 09.10　Return to the line
+### 08.09 · Where did eight go?
 
-`16:53–17:14`　21 s　·　**Locks** 16:55 W → 17:03 C → 17:12 F　·　**Palette** D I K
+`14:09–14:21` · 12 s · 12 words · **Locks** `14:10 C` → `14:19 F`
 
-Keep 1000 steady during the pullback. Follow it through the ALU to the outlined register. Fill x10 on the write edge, then replace the table with x = 8. **Pinned** · four-column locator.
+Show 1000 over the four stable bulbs, then lift one input and let the answer change while an outline of eight stays behind.
 
-> The clock edge arrives. Register ten stores eight. Now the result is available to the next instruction.
+> The adder keeps showing the answer only while its inputs stay put.
 
-**Accuracy**　The source overlay is a debugger view. Retracing the camera does not reverse charge flow or architectural time. Follow the expression into an array of independent tasks.
+**Try** · Remove and restore the five.
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+**Accuracy** · The outline is a comparison in the viewer. The circuit has no stored history.
 
-## 10 Parallel arithmetic
+## 09 Memory
 
-**What changes when we need a million answers?**
+**Open with** “How can we keep eight after the inputs have gone away?”
 
-**Visual study**　[gpu_03](refs/gpu_03.jpg) · [gpu_04](refs/gpu_04.jpg) · [gpu_05](refs/gpu_05.jpg) · [gpu_06](refs/gpu_06.jpg) · [gpu_08](refs/gpu_08.jpg) · [gpu_11](refs/gpu_11.jpg) · [gpu_12](refs/gpu_12.jpg)
+**Ladder** · Adder → Memory
 
-**Sources panel**　[NVIDIA · GH100 architecture](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/) · [NVIDIA · H100 SXM specifications](https://www.nvidia.com/en-us/data-center/h100/) · [CUDA guide · SIMT and matrix operations](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html) · [TSMC · CoWoS interposers](https://www.tsmc.com/english/dedicatedFoundry/technology/cowos) · [Triton · tiled matrix multiply](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)
+**Camera route** · feedback loop → register → addressed array
 
-[See the worked example · From a tile to a token](#from-a-tile-to-a-token)
+**References** · [Ben Eater register](https://www.youtube.com/watch?v=CiMaWbz_6E8) · [Branch memory](https://www.youtube.com/watch?v=TfhL5kBiQVI) · [sequential logic](https://computationstructures.org/lectures/sequential/sequential.html) · [cache](https://computationstructures.org/lectures/caches/caches.html)
 
-### 10.01　Independent work
+**Explain it back** · What keeps a bit after release, when does a new value replace it and how does the machine find the right group?
 
-`17:14–17:29`　15 s　·　**Locks** 17:16 F → 17:27 W　·　**Palette** D V
+### 09.01 · Hold one lamp
 
-Fan the array into identical rows. Keep a serial dependency chain beside it while the camera enters the parallel rows.
+`14:21–14:38` · 17 s · 25 words (11 opening + 14 line) · **Locks** `14:22 F` → `14:36 F`
 
-> One calculation may need the answer to the previous one. Many other calculations can start together. A GPU devotes much of its silicon to that second kind of work.
+Keep `x = a + b` and the eights output visible. Bend two NOR outputs back toward the opposite inputs.
 
-**Accuracy**　Show work with equal operations. CPU vector units and multicore parallelism exist too. No universal speedup.
+> To keep a result, we can feed a circuit’s own answer back into it.
 
-### 10.02　Find the lanes
+**Try** · Trace each return wire independently.
 
-`17:29–17:41`　12 s　·　**Locks** 17:31 W → 17:39 P　·　**Palette** Si T B
+**Accuracy** · Cross-coupled active-high NOR pair. Label Q and its opposite at the outputs.
 
-Raise the cooler as in gpu_06. Match the package silhouette to a labeled accelerator example. Lift one streaming multiprocessor from the die map.
+### 09.02 · Set and release
 
-> The H100 has eighty billion transistors. Its arithmetic lanes work in groups called streaming multiprocessors.
+`14:38–14:49` · 11 s · 10 words · **Locks** `14:39 F` → `14:47 H`
 
-**Accuracy**　GH100, 814 mm². SXM5 configuration has 132 SMs and 16,896 FP32 CUDA cores. Do not depict the consumer reference card as an H100 or equate a CUDA core to a CPU.
+Pulse Set, illuminate the stable opposite outputs, release the button and keep the routes highlighted. Send a short tracer around the loop.
 
-### 10.03　SIMD and SIMT
+> This latch remembers one bit after we release the button.
 
-`17:41–17:53`　12 s　·　**Locks** 17:43 P → 17:51 F　·　**Palette** D I H
+**Try** · Press Set, wait, then press Reset.
 
-Sweep across a vector operation, then pull back to a warp of 32 numbered thread tiles. Raise an active mask as lanes take different branches.
+**Accuracy** · Feedback is stable while powered. The tracer follows dependence and never suggests a circulating clock. Block simultaneous Set and Reset.
 
-> A vector instruction works on several values. NVIDIA groups individual threads into warps of thirty-two. Different paths can leave some lanes waiting.
+### 09.03 · Choose when to listen
 
-**Accuracy**　Distinguish SIMD vector lanes from SIMT threads. Show a divergent branch with masked execution. Warp width does not guarantee one-cycle completion.
+`14:49–15:00` · 11 s · 10 words · **Locks** `14:50 H` → `14:58 F`
 
-### 10.04　One matrix tile
+Replace separate buttons with a data wire and its inverse, then open an enable gate. The output follows data only in the lit interval.
 
-`17:53–18:08`　15 s　·　**Locks** 17:55 F → 18:06 H　·　**Palette** V D
+> An enable signal tells a latch when it may change.
 
-Turn a row toward a column. Lift their four products, reduce them into a single cell and add the existing entry. Expand to all sixteen outputs together.
+**Try** · Drag data across the shaded open interval.
 
-> A tensor core accelerates a multiply and accumulate on matrices. Each answer here starts with a row meeting a column. Add the old value and the tile is updated.
+**Accuracy** · Level-sensitive D latch. Suppress transition hazards in the sketch.
 
-**Accuracy**　4 × 4 teaching tile for D = AB + C. MMA shapes depend on type and architecture. One mathematical operation need not retire in one clock.
+### 09.04 · Keep a beat
 
-### 10.05　Where the numbers live
+`15:00–15:12` · 12 s · 13 words · **Locks** `15:01 F` → `15:10 F`
 
-`18:08–18:22`　14 s　·　**Locks** 18:10 H → 18:20 W　·　**Palette** Si Cu B D
+A metronome swings above a repeating square wave, leaving a tick at each rising edge.
 
-Travel backward along a tile load. Section an interposer and lift one HBM stack beside the compute die. Follow vertical connections through the stack.
+> A repeating signal called a clock gives the circuit regular moments to act.
 
-> Stacked memory sits beside the processor. This version of the H100 can move up to 3.35 terabytes per second.
+**Try** · Change the tempo and compare one full cycle with its rising edge.
 
-**Accuracy**　80 GB SXM specification, peak memory bandwidth. HBM dies stack above one another beside the GPU. Do not substitute the NVL bandwidth.
+**Accuracy** · No claim that a clock distributes instantly.
 
-### 10.06　Waiting for data
+### 09.05 · Catch an edge
 
-`18:22–18:35`　13 s　·　**Locks** 18:24 W → 18:33 M　·　**Palette** D V K
+`15:12–15:24` · 12 s · 13 words · **Locks** `15:13 F` → `15:22 X`
 
-Track a weight tile from HBM to on-chip storage. Pause an empty arithmetic lane, then replay with one loaded tile feeding several output rows. Enter a row of text.
+Connect two latches open on opposite phases. The first closes as the second opens and the held bit passes through.
 
-> Arithmetic units can run out of work while they wait for bytes. Reusing a tile on chip gives each transfer more useful work to do.
+> This flip-flop captures a bit on the rising edge of the clock.
 
-**Accuracy**　Compare the same workload. Small-batch decode can be bandwidth-bound. Large batches and other kernels may be compute-bound. No fabricated utilization meter.
+**Try** · Move a data change from well before to well after the edge.
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+**Accuracy** · Show setup and hold windows, possible uncertainty inside them and a small output delay.
 
-## 11 The next token
+### 09.06 · Store the result
 
-**How can repeated arithmetic put a word on screen?**
+`15:24–15:36` · 12 s · 14 words · **Locks** `15:25 X` → `15:34 P`
 
-**Visual study**　[gpu_01](refs/gpu_01.jpg) · [gpu_10](refs/gpu_10.jpg) · [gpu_11](refs/gpu_11.jpg) · [gpu_12](refs/gpu_12.jpg) · [gpu_14](refs/gpu_14.jpg) · [cpu_12](refs/cpu_12.jpg) · [31](refs/31_22m35s.jpg) · [30](refs/30_22m32s.jpg)
+Bring eight flip-flops under one clock. Zero-extend the four bulbs, capture 00001000 and unplug the adder.
 
-**Sources panel**　[Hugging Face · tokenizers](https://huggingface.co/docs/transformers/en/tokenizer_summary) · [Vaswani et al. · attention and feed-forward layers](https://arxiv.org/pdf/1706.03762) · [Dao et al. · FlashAttention and memory traffic](https://arxiv.org/pdf/2205.14135) · [Hugging Face · KV caching](https://huggingface.co/docs/transformers/en/cache_explanation) · [Hugging Face · sampling](https://huggingface.co/docs/transformers/en/generation_strategies)
+> A register is a row of bits that can capture a whole number together.
 
-[See the worked example · From a tile to a token](#from-a-tile-to-a-token)
+**Try** · Pulse Write with and without the enable.
 
-### 11.01　Turn text into IDs
+**Accuracy** · Eight bits here. A typical edge-triggered bit can use two latches.
 
-`18:35–18:46`　11 s　·　**Locks** 18:37 M → 18:44 F　·　**Palette** I V
+### 09.07 · Which mailbox?
 
-Resolve the text “A grain of” above three indexed tiles. Show leading spaces with visible boundary marks. Match the final ID to a highlighted table row.
+`15:36–15:47` · 11 s · 10 words · **Locks** `15:37 P` → `15:45 H`
 
-> A tokenizer breaks text into pieces and gives each piece a number. A space can be part of the next piece.
+Grow several rows below the register. Put a street number by each row and select one using two address bits.
 
-**Accuracy**　Small explicit vocabulary in the worked examples. Token IDs are indices. Exact splits depend on the tokenizer.
+> An address tells memory which row to read or change.
 
-### 11.02　Give each piece a vector
+**Try** · Write eight to row 2, change rows and read it back.
 
-`18:46–18:58`　12 s　·　**Locks** 18:48 F → 18:56 P　·　**Palette** V D
+**Accuracy** · Four teaching addresses 00–11. Highlight only one decoded row.
 
-Lift embedding rows into a point cloud. Let the position marker move independently of token identity. Return each point to a row of cells.
+### 09.08 · Jump to a row
 
-> Each number selects a learned list of values called an embedding. The model also needs information about the order of the pieces.
+`15:47–16:00` · 13 s · 16 words · **Locks** `15:48 F` → `15:58 F`
 
-**Accuracy**　Projection to three dimensions loses information. Add sinusoidal position vectors as in the original Transformer. Distances in the projection are qualitative.
+Request rows three, zero and two in that order, lighting only the selected row each time. Slide a RAM label onto the grid.
 
-### 11.03　Three projections
+> Random access memory, or RAM, lets us pick a location without reading through all the others.
 
-`18:58–19:14`　16 s　·　**Locks** 19:00 P → 19:12 H　·　**Palette** V D
+**Try** · Choose two addresses and compare the paths to them.
 
-Carry the three rows through weight tiles marked Q, K and V. Separate the final query from the earlier keys, leaving values underneath. **Persistent tag** · `toy example`.
+**Accuracy** · Random describes access order. Different requests can take different times.
 
-> From each row the model computes a query, a key and a value. The last query compares with the available keys to decide how much information to draw from each position.
+### 09.09 · Use less space
 
-**Accuracy**　One causal self-attention head. Show learned projections of hidden states and scaled dot products. No access to future positions.
+`16:00–16:12` · 12 s · 12 words · **Locks** `16:01 H` → `16:10 X`
 
-### 11.04　Mix the values
+Dive from the row into two cross-linked inverters and two access switches. Connect the shared read wires for one row.
 
-`19:14–19:26`　12 s　·　**Locks** 19:16 H → 19:24 F　·　**Palette** V H
+> A compact memory cell can keep a bit while power stays on.
 
-Draw the causal triangle. Convert the last row of scores into three widths. Move a weighted copy of each value into one new vector. **Persistent tag** · `toy example`.
+**Try** · Raise the selected row and sense the wire pair.
 
-> Softmax turns the scores into weights that sum to one. Those weights control how much of each value goes into the mixture.
+**Accuracy** · Six-transistor static RAM example. Random access means choosing an address directly. Real arrays include column selection.
 
-**Accuracy**　Show ¼, ½, ¼ from illustrative scaled scores 0, ln 2, 0. Attention weight alone does not explain a prediction.
+### 09.10 · Pack in more
 
-### 11.05　A block and its neighbors
+`16:12–16:23` · 11 s · 10 words · **Locks** `16:13 X` → `16:21 F`
 
-`19:26–19:38`　12 s　·　**Locks** 19:28 F → 19:36 W　·　**Palette** V Cu
+Pull a separate cell into view with a tiny charge store and one switch. Let its level fall before restoring it.
 
-Follow the mixture through head concatenation and output projection. Add the skip path. Bend a second path through a widening and narrowing MLP. Stack the blocks. **Persistent tag** · `toy example`.
+> Dynamic memory saves space by storing charge that needs refreshing.
 
-> Attention moves information between positions. A feed-forward network then transforms each position separately. A shortcut adds the update back to the running representation.
+**Try** · Pause refresh and see the read become unreliable.
 
-**Accuracy**　Pre-normalized decoder example. Show normalization before each sublayer, activation between linear maps and both residual adds. Block count is illustrative.
+**Accuracy** · A capacitor holds charge. DRAM read and restore are simplified. Retention · later, with a compressed clock.
 
-### 11.06　How weights change
+### 09.11 · Find a value quickly
 
-`19:38–19:50`　12 s　·　**Locks** 19:40 W → 19:48 P　·　**Palette** V K
+`16:23–16:35` · 12 s · 12 words · **Locks** `16:24 F` → `16:33 W`
 
-Orbit backward to a training example with the known next token uncovered. Trace prediction error through one weight. Show a noisy loss curve over many updates. **Time jump** · Training / step counter and changing weights. Display the small clock marker “later” throughout the change. **Persistent tag** · `toy example`.
+Pull back past the address grid to a small nearby shelf of recently used rows. Compare a hit with a trip to distant memory.
 
-> During training we know which token came next. A loss measures how surprising it was. Gradients guide small changes to the weights.
+> A cache keeps nearby copies so the next request can finish sooner.
 
-**Accuracy**　Next-token cross-entropy and an optimizer step. Average loss can fall while individual steps rise. Exit training mode visibly and freeze weights for inference.
+**Try** · Ask for the same address twice, then choose a missing one.
 
-### 11.07　A forward pass
+**Accuracy** · Example hierarchy with L1, L2, shared L3 and RAM on inspection. No universal timings.
 
-`19:50–20:03`　13 s　·　**Locks** 19:52 P → 20:01 M　·　**Palette** V D Si
+## 10 The CPU
 
-Slide through the last prompt row into a matrix product. Show HBM weights arriving beside activations. Follow a tile through tensor cores and back to a residual stream. **Persistent tag** · `toy example`.
+**Open with** “Who chooses the inputs and decides when the answer is safe to save?”
 
-> During generation the learned weights stay fixed. Matrix operations turn the prompt into new hidden states. The final state helps predict what comes next.
+**Ladder** · Memory → CPU
 
-**Accuracy**　Illustrate prefill followed by decode. Tiled operations may fuse. Normalization, softmax and sampling use other work as well. No claim all weights cross HBM per operation.
+**Camera route** · clock → working core → ADD → register
 
-### 11.08　Reuse the past
+**References** · [Ben Eater](https://eater.net/8bit/) · [Lague](https://www.youtube.com/watch?v=QZwneRb-zqA) · [RV32I](https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html) · [datapaths](https://computationstructures.org/lectures/beta/beta.html) · CPU 01, 05, 08, 09, 11
 
-`20:03–20:15`　12 s　·　**Locks** 20:05 M → 20:13 X　·　**Palette** V A
+**Explain it back** · Can you trace an instruction without confusing a register number, a value and an address?
 
-Move beside a stack of per-layer key and value rows. Append the current position, then illuminate its query reading the retained rows. **Persistent tag** · `toy example`.
+### 10.01 · Give the machine a job
 
-> For each layer we can keep earlier keys and values. When another token enters, its query can use those rows without rebuilding them.
+`16:35–16:54` · 19 s · 30 words (13 opening + 17 line) · **Locks** `16:36 W` → `16:52 H`
 
-**Accuracy**　Causal inference with an expanding cache. No future keys. Distinguish cached activations from model parameters and CPU cache lines.
+Pull the register, adder and memory onto a shared angled workbench. Leave three dashed paths to `x = a + b`.
 
-### 11.09　A distribution
+> A central processing unit, or CPU, follows instructions that tell these parts what to do.
 
-`20:15–20:27`　12 s　·　**Locks** 20:17 X → 20:25 F　·　**Palette** V D
+**Try** · Connect the read and write paths.
 
-Rise through final normalization into the vocabulary projection. Squeeze the example logits into a probability strip. Keep the sentence directly above it. **Persistent tag** · `toy example`.
+**Accuracy** · Teaching core with 32-bit registers. Zero-pad the previous example.
 
-> The model gives each possible next token a score. A second use of softmax turns those scores into probabilities over the vocabulary.
+### 10.02 · A common rhythm
 
-**Accuracy**　Full four-token toy distribution, temperature one. These are worked numbers, separate from the attention weights and from any real model output.
+`16:54–17:06` · 12 s · 12 words · **Locks** `16:55 H` → `17:04 F`
 
-### 11.10　The next token
+Lift the clock strip from memory and line up four rising edges under the workbench.
 
-`20:27–20:40`　13 s　·　**Locks** 20:29 F → 20:38 H　·　**Palette** V H
+> A CPU can take billions of clock steps each second.
 
-Place the cursor at 0.625 and raise “ sand” into the phrase. Keep the tag until the pullback begins. **Persistent tag** · `toy example`.
+**Try** · Switch between one tick, slow repeat and a blurred fast preview.
 
-> This distribution is illustrative, not a real model’s prediction. Our draw selects sand. The phrase reads “A grain of sand.”
+**Accuracy** · Illustrative gigahertz processor. A tick and an instruction are different units.
 
-**Accuracy**　A reproducible categorical draw in the worked example. Append the sampled ID to the input for the next pass. Do not add it to the KV cache before evaluation.
+### 10.03 · Choose a job
 
-### 11.11　Back to the grain
+`17:06–17:18` · 12 s · 14 words · **Locks** `17:07 F` → `17:16 H`
 
-`20:40–21:01`　21 s　·　**Locks** 20:42 H → 20:59 M　·　**Palette** V D Cu Si
+Slide an adder, AND and XOR behind one result selector. Trace a control wire into the selector and a wider data bundle out.
 
-Pull through token, vector, block, GPU, program, instruction, core, logic, fin, metal, die, wafer and ingot. The white highlight lands on the opening grain. Settle on the original pile. **Time jump** · Recap / die to ingot to sand. Display the small clock marker “later” throughout the change.
+> The arithmetic and logic unit, or ALU, chooses which calculation to return.
 
-> The last word names the material where we started. Under that word are numbers, switching voltages and a crystal we learned how to shape.
+**Try** · Change the operation on 5 and 3.
 
-**Accuracy**　A visual recap across abstraction levels and earlier manufacturing stages. Use the stored path in reverse with time moving forward. Leave the final reflection breathing for three seconds.
+**Accuracy** · AND gives 1 and XOR gives 6. A bundle of wires carrying bits together is labeled bus after it moves.
 
-[Back to chapter list](#from-sand-to-silicon)　·　[Palette](#palette-used-in-the-beat-list)　·　[View key](#repeatable-camera-views)
+### 10.04 · Point to the next job
+
+`17:18–17:29` · 11 s · 10 words · **Locks** `17:19 H` → `17:27 P`
+
+Keep a small register beside a numbered strip of instruction bytes, then stretch its pointer to the chosen address.
+
+> The program counter remembers where to find the next instruction.
+
+**Try** · Drag the address by four bytes and see the selected group change.
+
+**Accuracy** · Aligned RV32I example without compressed instructions. The address is a byte address.
+
+### 10.05 · Fetch
+
+`17:29–17:40` · 11 s · 10 words · **Locks** `17:30 P` → `17:38 H`
+
+At tick one let the address select a cached row. Four bytes slide onto the instruction bus and dock in a holding register.
+
+> Fetching brings the instruction bits into the CPU.
+
+**Try** · Step the clock or replay a cache miss.
+
+**Accuracy** · Show a hit for the default. PC advances by four in this example. Stall on a miss.
+
+### 10.06 · Decode the job
+
+`17:40–17:53` · 13 s · 15 words · **Locks** `17:41 H` → `17:51 F`
+
+Fan the four bytes into 32 bits. Isolate the three operation fields before revealing two read ports and one write port.
+
+> The control unit decodes the pattern to choose an operation and the registers it needs.
+
+**Try** · Focus each field and see only its matching wires light.
+
+**Accuracy** · Tick two, ADD word 0x00A58533. Exact fields below. No new arithmetic during decode.
+
+### 10.07 · Read before writing
+
+`17:53–18:05` · 12 s · 14 words · **Locks** `17:54 F` → `18:03 H`
+
+Draw three from register 11 and five from register 10 into two holding slots. Outline the future destination without filling it.
+
+> The numbers on the doors tell us where to look for the values inside.
+
+**Try** · Swap the two values and compare the door numbers.
+
+**Accuracy** · Read during the decode phase. Register 10 is both source and later destination.
+
+### 10.08 · Execute
+
+`18:05–18:19` · 14 s · 13 words · **Locks** `18:06 H` → `18:12 C` → `18:17 F`
+
+On tick three bring back the four-column locator, light the ADD selector and trace the low carry until the result bus reads eight.
+
+> The ALU adds the two values while the destination register waits.
+
+**Try** · Slow the ripple with the same control as section 8.
+
+**Accuracy** · Show the upper 28 zero bits collapsed. The carry path is one teaching circuit.
+
+### 10.09 · Write back
+
+`18:19–18:30` · 11 s · 10 words · **Locks** `18:20 F` → `18:28 H`
+
+At the fourth tick route the result past an idle memory branch. Raise the write-enable wire just before the capture edge.
+
+> Writeback puts eight in register ten, replacing the old five.
+
+**Try** · Disable the write and predict what survives.
+
+**Accuracy** · Control trace includes operand selection, ALU operation, write enable, memory and branch enables. No data-memory store.
+
+### 10.10 · Fill the line
+
+`18:30–18:43` · 13 s · 15 words · **Locks** `18:31 H` → `18:41 P`
+
+Layer three later jobs on adjacent timing lanes. Stop a dependent read while an older operation finishes.
+
+> A pipeline lets different instructions use different parts of the CPU at once.
+
+**Try** · Insert a dependency and inspect the waiting lane.
+
+**Accuracy** · Separate pipeline illustration. The four phases above are one valid schedule for a teaching core. They do not time TinyQV.
+
+### 10.11 · Locate the hardware
+
+`18:43–18:54` · 11 s · 10 words · **Locks** `18:44 P` → `18:52 C`
+
+Flatten the working diagram until the highlighted carry has no obvious place to go on a blank piece of silicon.
+
+> Who decides where all those switches and wires will fit?
+
+**Try** · Drag the magnifier over the missing footprint.
+
+**Accuracy** · Move from execution back to design with a visible change of clock.
+
+## 11 Making the chip
+
+**Open with** “How do we turn a working diagram into physical switches and wires?”
+
+**Ladder** · CPU → Chip
+
+**Camera route** · design → real layout → fab → package → board
+
+**References** · [Tiny Tapeout project 13](https://www.tinytapeout.com/chips/ttihp26a/tt_um_tt_tinyQV) · [pinned layout and Verilog](#the-real-chip) · [OpenROAD](https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html) · [KLayout LVS](https://www.klayout.de/doc/manual/lvs_overview.html) · [ASML](https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made) · [EUV](https://www.asml.com/en/products/euv-lithography-systems) · [fab film](https://www.youtube.com/watch?v=MiUHjLxm3V0) · [PCB](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html) · Rohan Nuttall layout move · 01–08, 10–11, 14–32, CPU 02, 07, 13
+
+**Explain it back** · Can you trace one design rule to a fabricated shape and then to a connection on the board?
+
+### 11.01 · Specify a result
+
+`18:54–19:11` · 17 s · 24 words (12 opening + 12 line) · **Locks** `18:55 C` → `19:09 F`
+
+Keep `x = a + b` over a pair of four-bit ports. Point to a carry entering a small unit in the actual Borg source.
+
+> To build a circuit, engineers first describe the result it must produce.
+
+**Try** · Drag a, b and the incoming bit to see the five-bit total.
+
+**Accuracy** · Design view · before fabrication. TinyQV is a RISC-V CPU inside Borg. The four-bit slice is part of a wider calculation.
+
+### 11.02 · Write and check
+
+`19:11–19:23` · 12 s · 14 words · **Locks** `19:12 F` → `19:21 F`
+
+Open the actual addition line in Alu.scala. Sweep inputs under it and compare the predicted low bits and carry with test waveforms.
+
+> A hardware description tells us how the outputs should respond when the inputs change.
+
+**Try** · Freeze the 5 + 3 case and vary only carry in.
+
+**Accuracy** · Chisel source emits hardware descriptions. Label the generated SystemVerilog stage. Distinguish a software statement from a connected circuit.
+
+### 11.03 · Turn rules into gates
+
+`19:23–19:35` · 12 s · 12 words · **Locks** `19:24 F` → `19:33 H`
+
+Keep the source at left, grow equivalent gates in the middle and reveal a small excerpt of the submitted Verilog with its named wires.
+
+> Synthesis turns a description of behavior into a network of connected gates.
+
+**Try** · Point to the highlighted NAND line and light A, B and Y.
+
+**Accuracy** · Use the real CPU control example below, explicitly identified separately from the addition. The displayed sum decomposition is illustrative.
+
+### 11.04 · Find room
+
+`19:35–19:45` · 10 s · 9 words · **Locks** `19:36 H` → `19:43 P`
+
+Fold the Verilog into the left panel and settle the middle symbols into legal rows inside a measured rectangle at right.
+
+> Placement chooses a physical home for each small circuit.
+
+**Try** · Move a sample cell and see overlap and wire lengths respond.
+
+**Accuracy** · Free edits in a copy labeled sandbox. Restore the submitted placement before entering its geometry.
+
+### 11.05 · Join the pins
+
+`19:45–19:57` · 12 s · 13 words · **Locks** `19:46 P` → `19:55 X`
+
+Route a wire around an occupied row, step up through a vertical link, and compare arrival time with the next clock edge.
+
+> Routing connects the pins while leaving enough time for the answer to arrive.
+
+**Try** · Select a detour to see relative length change.
+
+**Accuracy** · Illustrative timing check, including setup and hold. Avoid invented delay for a real net.
+
+### 11.06 · Check and hand off
+
+`19:57–20:08` · 11 s · 10 words · **Locks** `19:58 X` → `20:06 P`
+
+Run a spacing gauge between two shapes, compare extracted connections with the intended circuit and roll the shapes into a layered drawing.
+
+> A layout file records the shapes that will guide manufacturing.
+
+**Try** · Reveal one spacing failure and one wrong connection in the sandbox.
+
+**Accuracy** · DRC and LVS test different things. GDSII and OASIS are layout formats. This project ships OASIS.
+
+### 11.07 · A real zoom
+
+`20:08–20:22` · 14 s · 14 words · **Locks** `20:09 P` → `20:15 X` → `20:20 C`
+
+Frame the full Borg rectangle, pin a locator at the verified NAND cell, then descend to its actual active regions, contacts and metal edges.
+
+> Here is a real NAND cell inside the chip layout submitted to Tiny Tapeout.
+
+**Try** · Orbit, drag the section plane and toggle individual layers.
+
+**Accuracy** · Use measured in-plane geometry from the pinned file. One verified cell type, with no unsupported instance or net correspondence.
+
+### 11.08 · Lift the layers
+
+`20:22–20:34` · 12 s · 13 words · **Locks** `20:23 C` → `20:32 X`
+
+Separate the mapped metal planes like an accordion, stretching the visible connecting posts. Close the stack on the chosen corner.
+
+> A vertical connection called a via lets one wire cross to another level.
+
+**Try** · Drag the spacing control from true plan to exploded view.
+
+**Accuracy** · Height exaggerated. Use the six observed routing layer names below. The 72-layer study stays separate.
+
+### 11.09 · From file to factory
+
+`20:34–20:48` · 14 s · 17 words · **Locks** `20:35 X` → `20:46 W`
+
+Carry a corner into a mask writer, then match the round field to an amber wafer carrier traveling down a bright aisle.
+
+> A factory called a fab uses patterns from the layout to shape many chips on a wafer.
+
+**Try** · Slide the shell from opaque to frosted and follow the carrier.
+
+**Accuracy** · Mask preparation → cleanroom · later. Switch to a generic process, independent of the IHP example.
+
+### 11.10 · Lay down a film
+
+`20:48–21:00` · 12 s · 14 words · **Locks** `20:49 W` → `20:58 M`
+
+Heat a clean wafer to grow an oxide. Follow a green drop over the spinning surface and lift it to a hot plate.
+
+> A light-sensitive coating called resist lets us copy a pattern onto the wafer.
+
+**Try** · Adjust the spin preview and inspect a cross-section.
+
+**Accuracy** · Oxidation → coat → bake · later. Oxidation consumes silicon. Film thickness enlarged.
+
+### 11.11 · Print a pattern
+
+`21:00–21:10` · 10 s · 9 words · **Locks** `21:01 M` → `21:08 X`
+
+Align a patterned mask above the wafer. Project light through a clear opening and mark only the lit stripe.
+
+> Using light to copy a pattern is called photolithography.
+
+**Try** · Drag the stencil to see the stripe follow.
+
+**Accuracy** · Separate transmissive optical example, simplified projection and positive resist. No claim about IHP exposure tools.
+
+### 11.12 · A different way to focus
+
+`21:10–21:21` · 11 s · 10 words · **Locks** `21:11 X` → `21:19 W`
+
+Turn to a second tool, slow two laser pulses on a tin droplet and follow violet light from the collector to a patterned mirror and the wafer.
+
+> Extreme ultraviolet light needs mirrors because ordinary lenses absorb it.
+
+**Try** · Follow one reflection at a time in the cutaway.
+
+**Accuracy** · Advanced ASML NXE comparison, 13.5 nm wavelength in vacuum, reflective reticle, fourfold linear reduction. No transmissive EUV lens.
+
+### 11.13 · Reveal the openings
+
+`21:21–21:31` · 10 s · 9 words · **Locks** `21:22 W` → `21:29 X`
+
+After baking, develop the exposed stripe. Cut through the resist and stop at the oxide below.
+
+> Developer washes away the exposed parts of this coating.
+
+**Try** · Wipe between exposed and developed views.
+
+**Accuracy** · Exposure → bake → develop · later. Positive-tone example.
+
+### 11.14 · Remove material
+
+`21:31–21:41` · 10 s · 9 words · **Locks** `21:32 X` → `21:39 X`
+
+Lower a plasma head, send directional streaks through the openings and strip the surviving resist.
+
+> Etching removes material where the pattern leaves it uncovered.
+
+**Try** · Scrub depth and check the protected surface.
+
+**Accuracy** · Etch → strip · later. Finite selectivity. The streaks are a process diagram.
+
+### 11.15 · Choose the conducting areas
+
+`21:41–21:53` · 12 s · 13 words · **Locks** `21:42 X` → `21:51 C`
+
+Use a new mask and follow incoming dopant ions into silicon. Replace the beam with a heater and rediscover the two colors from section 5.
+
+> By adding selected atoms in the openings we choose where charge moves easily.
+
+**Try** · Slide the mask and compare the two regions.
+
+**Accuracy** · Implant → anneal · later. Show a spread of depths. This happens before the finished metal stack.
+
+### 11.16 · Make a switch
+
+`21:53–22:03` · 10 s · 9 words · **Locks** `21:54 C` → `22:01 X`
+
+Cycle several patterns through isolation, channel region, insulated gate and contacts. Relight the gate slider from section 6.
+
+> Several patterns must line up to make one transistor.
+
+**Try** · Nudge a registration mark to see which features miss.
+
+**Accuracy** · Generic process · later. Separate planar and advanced fin examples with different integration sequences.
+
+### 11.17 · Connect many switches
+
+`22:03–22:15` · 12 s · 14 words · **Locks** `22:04 X` → `22:13 H`
+
+Open trenches and vertical holes in insulation. Line them, add a seed film, plate copper, then sweep a wet polishing pad across the excess.
+
+> Metal left inside the grooves joins the switches while the insulation keeps paths apart.
+
+**Try** · Drag a cutaway and inspect the connection after polishing.
+
+**Accuracy** · Trench → barrier → seed → plating → polish · later. Generic copper example. Distinguish seed deposition from bulk fill.
+
+### 11.18 · Read the wheel
+
+`22:15–22:41` · 26 s · 12 words · **Locks** `22:16 H` → `22:39 F`
+
+Bend the labeled hex badges around the chip. Take one slow lap, pause on one layer for two seconds, then accelerate over a blue radial burst.
+
+> The fab repeats these operations with new patterns to build many layers.
+
+**Try** · Scrub the wheel, explode the generic stack and isolate one layer.
+
+**Accuracy** · Repeat · weeks compressed, variable route. An advanced example can have 70+ patterned layers. Neither 70 wires nor 70 metal levels. Keep alignment and inspection visible.
+
+### 11.19 · Test and cut
+
+`22:41–22:53` · 12 s · 13 words · **Locks** `22:42 F` → `22:51 P`
+
+Collapse the layers, pull out to a wafer map and touch probe needles to each site. Dicing saw follows empty streets on tape.
+
+> Testing helps us choose which individual chips, called dies, to keep after cutting.
+
+**Try** · Select a passing die and lift it.
+
+**Accuracy** · Probe → dicing · later. Use sample test results and visible material lost to the blade.
+
+### 11.20 · Get a connection out
+
+`22:53–23:05` · 12 s · 13 words · **Locks** `22:54 P` → `23:03 C`
+
+Attach a die to a lead frame and arc fine wire from a pad to a package lead. In a separate inset flip a bumped chip onto its substrate.
+
+> The package protects a fragile die and gives its tiny contacts larger connections.
+
+**Try** · Trace a pin or compare wire bonds with bumps.
+
+**Accuracy** · Assembly · later. Distinct packaging options. No claim this die is the whole Borg shuttle or an H100.
+
+### 11.21 · Reach the board
+
+`23:05–23:17` · 12 s · 13 words · **Locks** `23:06 C` → `23:15 W`
+
+Follow a lead onto solder paste, place the package and heat then cool the joint. Peel a corner of green board into copper planes and plated holes.
+
+> A printed circuit board connects the chip to power, memory and other parts.
+
+**Try** · Follow an outgoing trace and its return path.
+
+**Accuracy** · Placement → reflow → test · later. Leave the board unpowered until assembly is complete. Show an inspection inset for power and cooling.
+
+## 12 Software
+
+**Open with** “How does a line someone writes cause a particular wire to change?”
+
+**Ladder** · Chip → Software
+
+**Camera route** · board → source → instruction → charge → app
+
+**References** · [Clang stages](https://clang.llvm.org/docs/Toolchain.html) · [instruction fields](https://github.com/riscv/riscv-opcodes/blob/master/extensions/rv_i) · [MIT xv6](https://pdos.csail.mit.edu/6.1810/2024/xv6/book-riscv-rev4.pdf) · CPU 08, 09, 12, GPU 02
+
+**Explain it back** · Can you follow the plus sign to a changing wire and explain what the operating system contributes?
+
+### 12.01 · Hard to read
+
+`23:17–23:33` · 16 s · 22 words (12 opening + 10 line) · **Locks** `23:18 W` → `23:31 F`
+
+Re-enter the working board through the instruction strip. Replace one mistyped field and see the destination change.
+
+> Writing long patterns of bits by hand makes mistakes easy.
+
+**Try** · Edit the destination and restore register ten.
+
+**Accuracy** · Execution view. Use the same verified ADD as section 10.
+
+### 12.02 · Give bits names
+
+`23:33–23:44` · 11 s · 10 words · **Locks** `23:34 F` → `23:42 F`
+
+Fold the six fields into `add a0, a1, a0` and color-match each name to a register port.
+
+> Assembly gives short names to instructions that a processor understands.
+
+**Try** · Select a name to show its bits and numeric register.
+
+**Accuracy** · RISC-V names a0 and a1 refer to registers 10 and 11. The assembler encodes the instruction.
+
+### 12.03 · Four ways to read plus
+
+`23:44–23:54` · 10 s · 8 words · **Locks** `23:45 F` → `23:52 F`
+
+Stack a Python example, an unsigned C example, assembly and binary. Light only the C-to-machine route as the Python example sits alongside.
+
+> Different programming languages can express the same addition.
+
+**Try** · Hover the plus sign and follow the lines that carry its meaning.
+
+**Accuracy** · Two parallel source examples. Python integers and C unsigned arithmetic differ. No Python-to-C translation claimed.
+
+### 12.04 · Compile one function
+
+`23:54–24:06` · 12 s · 13 words · **Locks** `23:55 F` → `24:04 H`
+
+From `x = a + b` draw a small tree under plus. Fold it into a typed addition, remove the unused temporary and select ADD.
+
+> A compiler turns the instructions we write into operations for a particular machine.
+
+**Try** · Reveal the intermediate form one line at a time.
+
+**Accuracy** · Preprocess, parse, optimize and generate for the checked RV32I function. The result may stay in a register.
+
+### 12.05 · Make it runnable
+
+`24:06–24:19` · 13 s · 15 words · **Locks** `24:07 H` → `24:17 P`
+
+Pack assembly into bytes, connect a caller to the function and map the resulting program into memory.
+
+> A linker joins pieces of a program and a loader makes them available to run.
+
+**Try** · Follow the call to the first four bytes.
+
+**Accuracy** · Show RET separately. Linking and loading are conceptual extensions of the inspected object.
+
+### 12.06 · Replay the exact line
+
+`24:19–24:39` · 20 s · 14 words · **Locks** `24:20 P` → `24:29 H` → `24:37 C`
+
+Keep x visible and fly through the known address, cached bytes and read ports to the 8, 4, 2, 1 locator. Hold three while the other bus changes from four to five.
+
+> Only the wire worth one changes when five replaces four on the second input.
+
+**Try** · Lock to the bit or pull back to the instruction.
+
+**Accuracy** · The prior bus value is staged. Register ten already contained five. No new instruction fields appear.
+
+### 12.07 · Enter the carry transistor
+
+`24:39–24:59` · 20 s · 14 words · **Locks** `24:40 C` → `24:49 X` → `24:57 F`
+
+Unfold the units AND into NAND and NOT. Enter the top N switch, show electrons drifting toward the output, then pull back as the inverter drives C1 high.
+
+> As the lower path conducts, one wire falls low and the next rises high.
+
+**Try** · Vary gate voltage and see the charged node discharge.
+
+**Accuracy** · Exact chosen teaching topology in the appendix. The CPU instruction specifies a result, with many valid physical implementations.
+
+### 12.08 · Return to x
+
+`24:59–25:21` · 22 s · 12 words · **Locks** `25:00 F` → `25:10 H` → `25:19 W`
+
+Follow C1, C2 and C3 into the eights lamp, then return through the result selector to the clocked write. The line resolves to x = 8.
+
+> The circuit settles first and the clock lets the register keep eight.
+
+**Try** · Stop just before the edge and test whether x has changed.
+
+**Accuracy** · The four-bit locator persists until writeback. The camera reverses direction while simulated time keeps moving forward.
+
+### 12.09 · Share the computer
+
+`25:21–25:33` · 12 s · 12 words · **Locks** `25:22 W` → `25:31 H`
+
+Pull back from one task into chat, music and map lanes. A timeline alternates colored slices and keeps a bookmark on each task.
+
+> An operating system shares processor time so several apps can make progress.
+
+**Try** · Drag a time slice and watch the waiting lanes.
+
+**Accuracy** · Single-core scheduling illustration. Multicore execution can also be simultaneous. Timer interrupts differ from clock edges.
+
+### 12.10 · Keep work separate
+
+`25:33–25:44` · 11 s · 11 words · **Locks** `25:34 H` → `25:42 P`
+
+Give two apps the same numbered address on different transparent maps. Line them up with two different rows in physical memory.
+
+> The operating system gives each app a private view of memory.
+
+**Try** · Select a page and try reaching a protected row.
+
+**Accuracy** · Page table and permission checks in a separate general-purpose system. No assumption that Borg runs this OS.
+
+### 12.11 · Send the message
+
+`25:44–25:58` · 14 s · 17 words · **Locks** `25:45 P` → `25:56 W`
+
+Restore the frozen chat dot, trace a request through the system to the network interface and follow the bytes into a buffer.
+
+> Even a chat app runs many instructions to move your words from the keyboard toward the network.
+
+**Try** · Show a system call and the completion signal.
+
+**Accuracy** · Drivers, buffering and permissions simplified. The little sum function itself performs no network operation.
+
+## 13 Text as numbers
+
+**Open with** “How should a computer break our question into pieces it can reuse?”
+
+**Ladder** · Software → Tokens
+
+**Camera route** · keyboard → bytes → pieces → IDs
+
+**References** · [OpenAI tokenizer](https://platform.openai.com/tokenizer) · [tiktoken](https://github.com/openai/tiktoken) · [tokenization guide](https://huggingface.co/docs/transformers/en/tokenizer_summary) · [Karpathy](https://www.youtube.com/watch?v=zduSFxRajkE) · [Tiktokenizer](https://tiktokenizer.vercel.app/)
+
+**Explain it back** · Why can two similar-looking strings get different IDs, and what can you tell about meaning from an ID alone?
+
+### 13.01 · Bring back the question
+
+`25:58–26:15` · 17 s · 25 words (12 opening + 13 line) · **Locks** `25:59 W` → `26:13 F`
+
+Unfreeze just the question bubble. Pick up W from **What is the capital of France?** and drop it into the eight bulbs from section 3.
+
+> The question travels as bytes, just like the name we lit up earlier.
+
+**Try** · Tap W, a space and the question mark.
+
+**Accuracy** · W = 87 = 01010111. Question text only. Analysis jumps to the receiving service, with transport replayed in 17.
+
+### 13.02 · Try two extremes
+
+`26:15–26:27` · 12 s · 14 words · **Locks** `26:16 F` → `26:25 P`
+
+One tray cuts every letter apart and another gives every whole word a separate slot. Feed a new spelling into both.
+
+> Letters make long lists, but a fixed word list can miss a new spelling.
+
+**Try** · Type a made-up word and compare counts.
+
+**Accuracy** · Whole-word and character methods can work. This is a tradeoff.
+
+### 13.03 · Learn reusable pieces
+
+`26:27–26:40` · 13 s · 15 words · **Locks** `26:28 P` → `26:38 F`
+
+Put a few repeated letter pairs in a tiny practice text, count adjacent pairs, merge a frequent pair and count again.
+
+> A computer can learn common chunks of text by joining pieces that often appear together.
+
+**Try** · Choose a pair and see how much shorter the list becomes.
+
+**Accuracy** · Miniature byte-pair encoding lesson. The actual tokenizer uses an existing merge ranking with its own splitting rules.
+
+### 13.04 · Use the real splitter
+
+`26:40–26:50` · 10 s · 9 words · **Locks** `26:41 F` → `26:48 F`
+
+Restore the exact sentence. Let boundaries settle around seven pieces, keeping the leading spaces visible as small dots.
+
+> Each piece from this splitter is called a token.
+
+**Try** · Edit the question to Germany or restore France and compare the changed piece.
+
+**Accuracy** · Use the verified o200k_base encoding in the worked example. Display the exact original bytes on inspection.
+
+### 13.05 · Numbers on drawers
+
+`26:50–27:01` · 11 s · 11 words · **Locks** `26:51 F` → `26:59 P`
+
+Lower each colored piece onto a numbered slot. Scramble the drawer positions and keep the piece and label paired.
+
+> A token ID tells us which piece to look up.
+
+**Try** · Select any of the seven IDs to light its exact text.
+
+**Accuracy** · IDs are table keys. A bigger ID says nothing about meaning or importance. Reuse the same shape at every occurrence.
+
+### 13.06 · A space changes the key
+
+`27:01–27:12` · 11 s · 10 words · **Locks** `27:02 P` → `27:10 F`
+
+Pull a space away from France and show 10128 changing to 56501. Add it back and snap the strip into the original order.
+
+> Even a space can change which piece the tokenizer finds.
+
+**Try** · Toggle the space and round-trip the bytes.
+
+**Accuracy** · Test the pieces in isolation. Re-encode the entire sentence when editing because neighboring boundaries can change.
+
+### 13.07 · What is missing?
+
+`27:12–27:24` · 12 s · 14 words · **Locks** `27:13 F` → `27:22 H`
+
+Lay the question’s seven numbered keys in order. Slide two unrelated keys beside each other and try to compare them with a ruler.
+
+> A number can name a piece without telling us how two pieces are related.
+
+**Try** · Drag the keys into numerical order and restore the sentence.
+
+**Accuracy** · This is the need for useful coordinates. Keep the actual seven IDs visible for the next handoff.
+
+## 14 Vectors, matrices and GPUs
+
+**Open with** “How can we compare many clues at once?”
+
+**Ladder** · Tokens → GPU
+
+**Camera route** · number line → arrows → grid → accelerator → tile
+
+**References** · [3Blue1Brown vectors](https://www.3blue1brown.com/lessons/vectors) · [matrix multiplication](https://www.3blue1brown.com/lessons/matrix-multiplication) · [Triton](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html) · [Hopper](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/) · [H100](https://www.nvidia.com/en-us/data-center/h100/) · [CUDA guide](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html) · GPU 03–06, 10–12
+
+**Explain it back** · Can you produce one output square yourself, then explain which work can happen together and what still has to wait?
+
+### 14.01 · Two clues
+
+`27:24–27:38` · 14 s · 18 words (8 opening + 10 line) · **Locks** `27:25 H` → `27:36 F`
+
+Replace the failed ID ruler with two independent dials for how red and how bright a sample is. Place a dot at their intersection beside the waiting France key.
+
+> Two measurements can describe things that a single label cannot.
+
+**Try** · Drag either dial and predict which way the dot moves.
+
+**Accuracy** · Handpicked features to teach coordinates. The model learns different features.
+
+### 14.02 · Draw an arrow
+
+`27:38–27:51` · 13 s · 16 words · **Locks** `27:39 F` → `27:49 F`
+
+Walk one grid square right and two up, then draw an arrow from the origin and lay the steps beside it as [1, 2].
+
+> A vector is a list of numbers we can draw as an arrow in two dimensions.
+
+**Try** · Drag the tip through zero into negative coordinates.
+
+**Accuracy** · Ordered components, same scale on both axes. Higher-dimensional lists need other views.
+
+### 14.03 · Compare directions
+
+`27:51–28:03` · 12 s · 12 words · **Locks** `27:52 F` → `28:01 F`
+
+Overlay arrows with equal lengths. Rotate one toward its neighbor and then turn it away. Restore the lengths independently.
+
+> When the coordinates describe useful features, similar directions can reveal similar patterns.
+
+**Try** · Rotate one arrow or change only its length.
+
+**Accuracy** · This interpretation depends on the features. No universal similarity rule for arbitrary vectors.
+
+### 14.04 · Make a product with the adder
+
+`28:03–28:14` · 11 s · 11 words · **Locks** `28:04 F` → `28:12 F`
+
+Place three copies of two counters on the paper. Feed two plus two, then four plus two through the same sum box. Fold the row to 3 × 2.
+
+> Multiplying by three gives the same total as adding three copies.
+
+**Try** · Drag the copy count and watch the partial sums.
+
+**Accuracy** · Whole numbers first. Real multipliers can add shifted partial products in parallel. Fractions and signed quantities need an appropriate representation.
+
+### 14.05 · Multiply and add
+
+`28:14–28:26` · 12 s · 14 words · **Locks** `28:15 F` → `28:24 H`
+
+Flatten two arrows into matching slots. Move 1 × 3 and 2 × 1 onto the page, then add the products using the earlier sum box.
+
+> Multiplying matching entries and adding the results gives a comparison called a dot product.
+
+**Try** · Slide one component through zero to negative and watch the total change.
+
+**Accuracy** · Default dot product 5. Length also matters. Negative numbers reverse direction.
+
+### 14.06 · From one row to a table
+
+`28:26–28:36` · 10 s · 8 words · **Locks** `28:27 H` → `28:34 P`
+
+Stack [1, 2] above [3, 0] and turn two comparison lists into columns in a second grid.
+
+> A matrix is a rectangular table of numbers.
+
+**Try** · Select any row and a compatible column.
+
+**Accuracy** · The shared dimension must match. Keep row and column indices outside the arithmetic.
+
+### 14.07 · Make one answer square
+
+`28:36–28:48` · 12 s · 13 words · **Locks** `28:37 P` → `28:46 F`
+
+Move a transparent copy of row one across column one. Flash the two product squares and drop their sum into the upper-left cell.
+
+> Each square of a matrix product comes from one row meeting one column.
+
+**Try** · Drag a row over a column to predict the next answer.
+
+**Accuracy** · Use the exact 2 × 2 example below. Never overwrite either input.
+
+### 14.08 · Multiply the whole table
+
+`28:48–29:00` · 12 s · 13 words · **Locks** `28:49 F` → `28:58 H`
+
+Keep one result outlined while the other three pairs travel at once. Zoom back to the long waiting question strip.
+
+> Many rows can go through the same calculation without waiting for one another.
+
+**Try** · Edit an input and observe just the affected output row or column.
+
+**Accuracy** · Show a dependency if the next table uses this result. The question still has IDs at this point.
+
+### 14.09 · Race the same work
+
+`29:00–29:15` · 15 s · 19 words · **Locks** `29:01 H` → `29:13 W`
+
+Give one worker a paint grid and then release a stadium of workers with the same stencil. The two finished images align.
+
+> A graphics processing unit, or GPU, can spread a large batch of similar calculations across many workers.
+
+**Try** · Vary the batch size or make one task depend on the previous one.
+
+**Accuracy** · One serial worker is a baseline. CPUs also have multiple cores and vector instructions. Use operation counts, never invented fps.
+
+### 14.10 · Inside the package
+
+`29:15–29:27` · 12 s · 12 words · **Locks** `29:16 W` → `29:25 C`
+
+Lift a cooler, separate the compute die from nearby stacks of memory and magnify one repeated group of arithmetic lanes.
+
+> Thousands of arithmetic lanes can work together on a GPU.
+
+**Try** · Select a group and dim all the others.
+
+**Accuracy** · Example H100 SXM, 80 billion transistors, 132 active streaming multiprocessors and 16,896 FP32 CUDA cores. A lane differs from a full CPU core.
+
+### 14.11 · Keep a group busy
+
+`29:27–29:39` · 12 s · 13 words · **Locks** `29:28 C` → `29:37 H`
+
+Split a 32-lane group into two decisions. Mask lanes on the first path, then show the complementary mask.
+
+> When workers in a group take different paths, some may have to wait.
+
+**Try** · Change the split and see the active count.
+
+**Accuracy** · NVIDIA warp of 32 threads. Distinguish SIMT threads from SIMD data on inspection. No guaranteed one-tick completion.
+
+### 14.12 · Take a tile
+
+`29:39–29:51` · 12 s · 14 words · **Locks** `29:40 H` → `29:49 P`
+
+Pull four neighboring rows and columns into a small specialist block. Raise all sixteen answers and add an old tile beneath them.
+
+> A tensor core handles a block of multiplications and additions as one coordinated operation.
+
+**Try** · Single-step the highlighted cell then replay the whole block.
+
+**Accuracy** · Four-by-four teaching tile for D = AB + C. Hardware shapes and latency vary. Floating-point units differ from our four-bit adder.
+
+### 14.13 · Feed the workers
+
+`29:51–30:02` · 11 s · 11 words · **Locks** `29:52 P` → `30:00 X`
+
+Follow a tile back to the memory stack, label it high-bandwidth memory (HBM), then replay the move with several rows reusing it on the chip. Waiting lanes brighten.
+
+> Even fast arithmetic can stall while the numbers travel from memory.
+
+**Try** · Change reuse and compare the number of trips.
+
+**Accuracy** · H100 SXM 80 GB, peak memory bandwidth 3.35 TB/s. Distinguish measured from peak. The tile becomes the next pair of inputs.
+
+## 15 Neural networks
+
+**Open with** “Who chooses the numbers a useful calculation needs?”
+
+**Ladder** · GPU → Model
+
+**Camera route** · one point → adjustable calculation → training → layers
+
+**References** · [3Blue1Brown · networks](https://www.3blue1brown.com/lessons/neural-networks) · [gradient descent](https://www.3blue1brown.com/lessons/gradient-descent) · [TensorFlow Playground](https://playground.tensorflow.org/) · GPU 10, 12
+
+**Explain it back** · Can you explain one useful weight change and why the same machine can make a guess without changing its weights?
+
+### 15.01 · Guess a color
+
+`30:02–30:19` · 17 s · 24 words (8 opening + 16 line) · **Locks** `30:03 X` → `30:17 F`
+
+Open the tile into a plane of red triangles and blue circles. Cover the label of one dot and keep the question in a quiet corner.
+
+> We need a rule that can guess the color of a point it has never seen.
+
+**Try** · Place a new point and predict its class.
+
+**Accuracy** · Invented two-feature training task. Shape and color encode class together.
+
+### 15.02 · Give a clue more say
+
+`30:19–30:31` · 12 s · 12 words · **Locks** `30:20 F` → `30:29 F`
+
+Feed the point’s two coordinates into the previous multiply-and-add animation. Turn one dial and thicken only its line.
+
+> A weight is a number that changes how much an input contributes.
+
+**Try** · Drag each weight through negative, zero and positive.
+
+**Accuracy** · Sign and magnitude are independent. Keep a signed product beside each line.
+
+### 15.03 · Move the cutoff
+
+`30:31–30:43` · 12 s · 13 words · **Locks** `30:32 F` → `30:41 F`
+
+Add one constant after the two products. Sweep a straight boundary across the point cloud without turning it.
+
+> A bias shifts where the answer changes from one side to the other.
+
+**Try** · Slide the bias and watch the same test point cross the line.
+
+**Accuracy** · Draw the zero-score line and handle zero weights without dividing by zero.
+
+### 15.04 · Make a soft decision
+
+`30:43–30:57` · 14 s · 18 words · **Locks** `30:44 F` → `30:55 H`
+
+Bend a long score axis into a smooth S and carry a marker from a negative score through zero into the upper bend.
+
+> A neuron combines its inputs and applies a rule that can squeeze the result between zero and one.
+
+**Try** · Scrub the score and read the output.
+
+**Accuracy** · Sigmoid example, zero maps to one half. Other neurons use other rules.
+
+### 15.05 · Measure a mistake
+
+`30:57–31:09` · 12 s · 12 words · **Locks** `30:58 H` → `31:07 F`
+
+Reveal a known blue target beside the guess. Draw the gap and build a square with that gap as its side.
+
+> A loss is a number that grows when the guess gets worse.
+
+**Try** · Move the prediction closer and watch the square shrink.
+
+**Accuracy** · Use squared error on this task with blue = 1 and red = 0. Model output stays a continuous score.
+
+### 15.06 · Which way should the dial move?
+
+`31:09–31:21` · 12 s · 12 words · **Locks** `31:10 F` → `31:19 F`
+
+Clone the current weight setting twice, try one small step on either side and place all three loss markers on a curve.
+
+> A tiny trial change tells us which direction can reduce the loss.
+
+**Try** · Predict the direction, then nudge the dial.
+
+**Accuracy** · Finite differences illustrate slope. The actual trainer uses derivatives. A flat slope offers little guidance.
+
+### 15.07 · Practice repeatedly
+
+`31:21–31:32` · 11 s · 11 words · **Locks** `31:22 F` → `31:30 H`
+
+Update one dial across several labeled dots. Pull the camera to a graph of average loss with a distinct test set.
+
+> Training means adjusting weights using mistakes on examples with known answers.
+
+**Try** · Step, run, pause, change the learning rate or reset the same seeded data.
+
+**Accuracy** · Plot computed loss. It may rise. Test points never update weights.
+
+### 15.08 · Why bend the line?
+
+`31:32–31:42` · 10 s · 9 words · **Locks** `31:33 F` → `31:40 F`
+
+Send a number through two straight scaling rules, first double it and then triple it. Replace the pair with one sixfold stretch and align the results.
+
+> Stacking straight rules still gives us a straight rule.
+
+**Try** · Change both slopes, then bend the middle step and try matching it again.
+
+**Accuracy** · Affine layers without nonlinear activation collapse into one affine map. A bend allows more varied boundaries.
+
+### 15.09 · Find the limit
+
+`31:42–31:54` · 12 s · 12 words · **Locks** `31:43 H` → `31:52 F`
+
+Move the classes into a center and outer ring. Rotate the single straight boundary until one side always includes mistakes.
+
+> One straight boundary cannot separate this center from the ring around it.
+
+**Try** · Try any two weights and bias.
+
+**Accuracy** · The class threshold of one sigmoid neuron is linear.
+
+### 15.10 · Combine partial answers
+
+`31:54–32:06` · 12 s · 12 words · **Locks** `31:55 F` → `32:04 H`
+
+Fan the same point to several neurons. Show each soft boundary separately, then let their outputs feed another neuron. Train until the combined contour bends.
+
+> A neural network combines many small decisions into a more flexible one.
+
+**Try** · Choose one or several hidden units and compare the learned contours.
+
+**Accuracy** · One hidden layer of eight sigmoid units as a starting configuration. No promise of perfect separation.
+
+### 15.11 · Turn the network into tables
+
+`32:06–32:19` · 13 s · 15 words · **Locks** `32:07 H` → `32:17 P`
+
+Align each neuron’s weights in a row and make a whole layer run as a matrix product followed by bias and a bend.
+
+> A layer applies the same kind of calculation to many sets of weights at once.
+
+**Try** · Peel the matrix apart into the original dials.
+
+**Accuracy** · Without the nonlinear step, stacked affine maps collapse to one affine map.
+
+### 15.12 · Freeze the dials
+
+`32:19–32:31` · 12 s · 14 words · **Locks** `32:20 P` → `32:29 F`
+
+Lock the weights and drop in an unseen dot. Its signal moves forward while the loss and adjustment arrows disappear.
+
+> Using what a network has learned to make a new prediction is called inference.
+
+**Try** · Toggle practice and prediction, then try a held-out point.
+
+**Accuracy** · Show a frozen parameter checksum. This color classifier is a bridge to the language task.
+
+## 16 Language models
+
+**Open with** “How can a network use earlier text to predict the next piece?”
+
+**Ladder** · Model
+
+**Camera route** · training examples → lookup table → context → blocks → vocabulary
+
+**References** · [Transformer paper](https://arxiv.org/abs/1706.03762) · [3Blue1Brown transformers](https://www.youtube.com/watch?v=wjZofJX0v4M) · [attention](https://www.3blue1brown.com/lessons/attention) · [attention film](https://www.youtube.com/watch?v=eMlx5fFNoYc) · [Bycroft](https://bbycroft.net/llm) · [Alammar](https://jalammar.github.io/illustrated-transformer/) · [cache](https://huggingface.co/docs/transformers/en/cache_explanation) · [generation](https://huggingface.co/docs/transformers/en/generation_strategies)
+
+**Explain it back** · Can you distinguish a token ID from its learned row, explain who can look back at whom and predict what changes if we replace France?
+
+### 16.01 · Replace colored dots with text
+
+`32:31–32:47` · 16 s · 23 words (12 opening + 11 line) · **Locks** `32:32 F` → `32:45 F`
+
+Slide labeled practice sentences across the screen. Cover the next piece and leave the earlier pieces visible.
+
+> A language model practices guessing which piece of text comes next.
+
+**Try** · Cover a different ending and choose between three possible pieces.
+
+**Accuracy** · Persistent **Toy example · illustrative probabilities** from this scene through the model recap. Practice data can include licensed, public and created text.
+
+### 16.02 · Many possible answers
+
+`32:47–32:58` · 11 s · 11 words · **Locks** `32:48 F` → `32:56 P`
+
+Fan candidate pieces into a numbered shelf. Give each a bar and move a marker to the piece that actually followed in the example.
+
+> The model needs one score for each piece it could choose.
+
+**Try** · Add a candidate and see the output table grow.
+
+**Accuracy** · Introduce the vocabulary as the list of choices. Use a reduced vocabulary with explicit stop symbol below.
+
+### 16.03 · Turn scores into shares
+
+`32:58–33:12` · 14 s · 17 words · **Locks** `32:59 P` → `33:10 F`
+
+Start all scores at zero and place one counter below each. Raise one score through 1 and 2 and show repeated multiplication by about 2.718.
+
+> Every extra point on this scale gives a choice about 2.7 times as many counters.
+
+**Try** · Move a score below zero and see a fraction of a share remain.
+
+**Accuracy** · Use e to full precision. Pause at zero for one share and at one for about 2.72. A negative score gives a reciprocal.
+
+### 16.04 · A fair comparison
+
+`33:12–33:23` · 11 s · 10 words · **Locks** `33:13 F` → `33:21 F`
+
+Pool all shares, divide each pile by the total and fit the results into one strip marked 100%.
+
+> This way of turning scores into chances is called softmax.
+
+**Try** · Raise all scores together or just one and compare the sizes.
+
+**Accuracy** · Equal offsets leave the distribution unchanged. All probabilities use the same denominator.
+
+### 16.05 · Practice a prediction
+
+`33:23–33:36` · 13 s · 15 words · **Locks** `33:24 F` → `33:34 F`
+
+Reveal the hidden training token and stretch a loss bar when its probability shrinks. Send adjustment arrows backward, then replay with new numbers.
+
+> Training rewards the model for giving more chance to the piece that really came next.
+
+**Try** · Adjust the target probability and compare the correction.
+
+**Accuracy** · Next-token loss is negative log probability. Updates combine many examples. Do not present squared classifier loss as the language objective.
+
+### 16.06 · Train long before Send
+
+`33:36–33:48` · 12 s · 13 words · **Locks** `33:37 F` → `33:46 H`
+
+Loop many snippets through the trainer. Flip a calendar marked Earlier, show the step count grow and freeze the learned settings beside our question.
+
+> A large model can practice billions of predictions before you ever use it.
+
+**Try** · Freeze a training step and separate temporary guesses from lasting settings.
+
+**Accuracy** · Time compressed · training, then inference. Data and counts vary. Fine-tuning and alignment are summarized in notes.
+
+### 16.07 · Why a lookup table?
+
+`33:48–34:01` · 13 s · 15 words · **Locks** `33:49 H` → `33:59 P`
+
+Restore the real seven IDs. Let a huge key and a small key select equally sized empty drawers, then line up familiar adjustable dials inside.
+
+> An ID can find a drawer, but the model needs useful numbers inside it.
+
+**Try** · Tap two keys and exchange their physical drawer positions while preserving the lookup.
+
+**Accuracy** · IDs are discrete indexes. The teaching table uses a compact mapping from the actual IDs.
+
+### 16.08 · How a row learns
+
+`34:01–34:15` · 14 s · 18 words · **Locks** `34:02 P` → `34:13 F`
+
+Use a practice example where the same piece occurs in several sentences. Trace a loss correction back to a selected row and move one dial there.
+
+> The numbers in a token’s row can improve through practice just like the weights in our color game.
+
+**Try** · Nudge the selected coordinate and see the practice score change.
+
+**Accuracy** · Separate training sandbox. Real updates can affect many rows, especially with shared output weights. The frozen replay is untouched.
+
+### 16.09 · Name the row
+
+`34:15–34:27` · 12 s · 13 words · **Locks** `34:16 F` → `34:25 H`
+
+Slide the France drawer into the grid, stand its numbers into the arrow from section 14 and repeat for Germany.
+
+> The learned vector we look up for a token is called its embedding.
+
+**Try** · Select a dot to recover its ID and row, then swivel the view.
+
+**Accuracy** · Use a labeled illustration of learned structure. Our tiny table is hand-set so every calculation is checkable.
+
+### 16.10 · Where countries land
+
+`34:27–34:39` · 12 s · 12 words · **Locks** `34:28 H` → `34:37 C`
+
+Lift the grid into a star field. Move from France to Paris and slide a copy of that arrow from Germany toward Berlin.
+
+> Some relationships can appear as similar directions in a map of embeddings.
+
+**Try** · Drag the two arrows onto one another and rotate the projection.
+
+**Accuracy** · Hand-placed analogy in three display dimensions. Distances distort high-dimensional space and the arrow does not retrieve the answer.
+
+### 16.11 · Remember order
+
+`34:39–34:51` · 12 s · 13 words · **Locks** `34:40 C` → `34:49 P`
+
+Swap France and capital while keeping their drawers fixed. Number the seats under all seven pieces and attach a separate position signal.
+
+> The model also needs to know where each piece sits in the sentence.
+
+**Try** · Drag a piece to another seat and compare content and position.
+
+**Accuracy** · Show added position features as one design. Other models rotate queries and keys. Keep the causal mask separate.
+
+### 16.12 · When a word changes meaning
+
+`34:51–35:06` · 15 s · 19 words · **Locks** `34:52 P` → `35:04 F`
+
+Place **capital city** beside **capital letter**. Keep the same starting row for capital, then draw the different nearby clues into a second row.
+
+> A token starts with the same lookup each time, but its surroundings can change how the model uses it.
+
+**Try** · Reveal only the words seen so far.
+
+**Accuracy** · Use a readout after each phrase. The earlier capital state cannot use later words in a causal decoder.
+
+### 16.13 · Keep the right clues
+
+`35:06–35:18` · 12 s · 14 words · **Locks** `35:07 F` → `35:16 F`
+
+Bring the question mark forward over earlier pieces. Try handing it every earlier row in equal portions, then give the place and the kind of fact more room.
+
+> We need a way to combine clues without giving every piece the same say.
+
+**Try** · Hand out ten counters and compare two mixtures.
+
+**Accuracy** · Hand-adjusted example to motivate learned weights. Reset before the calculated run.
+
+### 16.14 · Choose a row with multiplication
+
+`35:18–35:31` · 13 s · 16 words · **Locks** `35:19 F` → `35:29 P`
+
+Light a single slot on a strip of fourteen numbers. Multiply by the first table and watch all but one row fade as its multiplier becomes zero.
+
+> A row of zeros with one lit slot can pick out a whole row of numbers.
+
+**Try** · Move the one from France to Germany and compare the two outputs.
+
+**Accuracy** · The replay uses indicator vectors for inspection. A direct lookup can skip the zero products.
+
+### 16.15 · Three jobs
+
+`35:31–35:44` · 13 s · 15 words · **Locks** `35:32 F` → `35:42 F`
+
+Take one token row and make three copies. Give each a different table. Keep the same source visible over three empty outlines for a question, a match and a contribution.
+
+> The same piece needs a way to ask for clues, be found and offer information.
+
+**Try** · Route one row through the three tables in turn.
+
+**Accuracy** · Three learned projections in a transformer. The small example uses fixed tables. Name each output after showing what it does.
+
+### 16.16 · Ask for a clue
+
+`35:44–35:57` · 13 s · 15 words · **Locks** `35:45 F` → `35:55 H`
+
+Turn a row through a small weight table. A short arrow leaves the current position and tries to line up with earlier arrows.
+
+> A query is a list of numbers describing what the current position is looking for.
+
+**Try** · Drag the query tip and watch its comparisons change.
+
+**Accuracy** · One head shown. The search metaphor describes multiplication with learned weights.
+
+### 16.17 · Make a match
+
+`35:57–36:08` · 11 s · 11 words · **Locks** `35:58 H` → `36:06 P`
+
+Turn an earlier row through a second weight table. Repeat the dot product from section 14 on a pair of arrows.
+
+> A key is the list of numbers the query compares against.
+
+**Try** · Rotate a key and watch its matching score rise or fall.
+
+**Accuracy** · Use a scaled dot product. The worked head has one component so its scale factor is one.
+
+### 16.18 · Close the future
+
+`36:08–36:20` · 12 s · 13 words · **Locks** `36:09 P` → `36:18 F`
+
+Grow a triangle of available positions. Try to draw a line from the question’s capital to France and stop at the shaded boundary.
+
+> A position can use itself and earlier pieces, but it cannot peek ahead.
+
+**Try** · Move the active cursor between positions four and seven.
+
+**Accuracy** · Apply the causal mask before softmax. The last question position can see both pieces.
+
+### 16.19 · Divide attention
+
+`36:20–36:31` · 11 s · 10 words · **Locks** `36:21 F` → `36:29 H`
+
+At the final question mark, line up seven scores, reuse the positive shares animation and turn the resulting fractions into line widths.
+
+> Attention gives stronger matches a larger share of the mixture.
+
+**Try** · Change one match and watch all seven shares rebalance.
+
+**Accuracy** · Use positions 1–7 with a visible denominator. Attention weights are separate from next-token chances.
+
+### 16.20 · Bring back the useful part
+
+`36:31–36:43` · 12 s · 12 words · **Locks** `36:32 H` → `36:41 F`
+
+Open a third table under each source and send a fractional copy along its line. Add the copies one coordinate at a time.
+
+> A value is the information each source contributes according to its share.
+
+**Try** · Hide one contribution and inspect what the sum loses.
+
+**Accuracy** · The three weight tables produce query, key and value from the same input rows. Distinguish masking and renormalizing from subtracting a term.
+
+### 16.21 · Let the answer look back
+
+`36:43–36:55` · 12 s · 14 words · **Locks** `36:44 F` → `36:53 H`
+
+Replay the first two generated pieces slowly. From the answer’s capital at seat nine, draw a strong backward arc to the France at seat six.
+
+> When the answer reaches “capital,” it can look back at “France” in the question.
+
+**Try** · Compare the two capital seats and challenge the forbidden forward link.
+
+**Accuracy** · Use a clearly marked preview computed by the same decoder below. A thick line alone does not prove causation.
+
+### 16.22 · Several views at once
+
+`36:55–37:06` · 11 s · 11 words · **Locks** `36:56 H` → `37:04 P`
+
+Separate parallel groups of differently colored links and join their mixtures into a wider row. Keep the original row moving beside them.
+
+> Different attention heads can collect different clues at the same time.
+
+**Try** · Solo one head or combine the results.
+
+**Accuracy** · General architecture view. The numeric miniature keeps one head. Do not label a head as a universal geography detector.
+
+### 16.23 · Change one row
+
+`37:06–37:18` · 12 s · 12 words · **Locks** `37:07 P` → `37:16 H`
+
+Hold the mixed row beside the old row, add an update, then push through a widening and narrowing bank of the familiar neurons.
+
+> A small network at each position transforms the clues that attention collected.
+
+**Try** · Toggle the shortcut to compare the starting row and its update.
+
+**Accuracy** · Show normalization as rescaling a row, residual addition, nonlinearity and a second residual. Broader decoder example with a pre-normalization convention.
+
+### 16.24 · Stack the blocks
+
+`37:18–37:30` · 12 s · 12 words · **Locks** `37:19 H` → `37:28 W`
+
+Pull into a Bycroft-style perspective view with one highlighted row passing through repeated blocks of attention and neurons.
+
+> A transformer repeats these blocks so later calculations can use earlier results.
+
+**Try** · Expand a block back into the three tables and the neuron bank.
+
+**Accuracy** · Block count is illustrative. Restore the tiny one-block calculation for all numbers.
+
+### 16.25 · Read one answer at a time
+
+`37:30–37:41` · 11 s · 10 words · **Locks** `37:31 W` → `37:39 P`
+
+Pass the last row through a matrix with one row per candidate, revealing the score bars and the same softmax strip.
+
+> The final scores for the next token are called logits.
+
+**Try** · Inspect one row and drag from scores to chances.
+
+**Accuracy** · Use every candidate in the toy vocabulary. Labels distinguish matching scores inside attention from output scores.
+
+### 16.26 · Use the choice again
+
+`37:41–37:54` · 13 s · 15 words · **Locks** `37:42 P` → `37:52 F`
+
+Raise **The** from the tallest bar, append its ID and move the cursor one seat. Predict **capital** next.
+
+> Once a piece is chosen it becomes part of the input for the next prediction.
+
+**Try** · Switch between the highest score and a seeded weighted draw, then reset.
+
+**Accuracy** · Canonical path always chooses the largest score. Only a sampled path uses a random draw. Show a stop limit for experiments.
+
+### 16.27 · Save earlier work
+
+`37:54–38:06` · 12 s · 12 words · **Locks** `37:55 F` → `38:04 X`
+
+Freeze a rack of key and value rows. Add the newest row and compare how many old rows need rebuilding with and without reuse.
+
+> Keeping earlier keys and values saves work when the next piece arrives.
+
+**Try** · Toggle reuse and compare the identical scores.
+
+**Accuracy** · KV cache stores per-layer state. A newly selected piece enters the cache when it is processed. Learned weights remain fixed.
+
+### 16.28 · Follow the copied country
+
+`38:06–38:27` · 21 s · 15 words · **Locks** `38:07 F` → `38:25 P`
+
+From the reply so far, **The capital of**, show the highlighted France value traveling from seat six through the mixture to a waiting row of scores. Append France, then is.
+
+> The country in the question helps the model fill in the country in the reply.
+
+**Try** · Replace France with Germany at seat six and predict the next lifted bar.
+
+**Accuracy** · The demonstration passes the country mixture into the country scores only after the piece `␠of`. The next linking word follows a fixed rule.
+
+### 16.29 · How the last row votes
+
+`38:27–38:46` · 19 s · 14 words · **Locks** `38:28 F` → `38:44 F`
+
+Lay the three clue totals in front of a table. Pass the capital clue to three city rows and the France clue to the Paris row. Show a side wire from the current piece opening these paths.
+
+> The last piece and the clues it collected work together to set the scores.
+
+**Try** · Hide either clue, then restore it to compare all three bars.
+
+**Accuracy** · Hand-wired readout for the piece `␠is`. Expose the exact weights in Check this step. Keep all fourteen candidates in the denominator.
+
+### 16.30 · Where Paris wins
+
+`38:46–39:06` · 20 s · 15 words · **Locks** `38:47 X` → `39:04 H`
+
+At **The capital of France is**, isolate two capital positions and two France positions. Add their scaled copies to [1, 2, 0], then lift Paris above Berlin and Rome.
+
+> In our toy example, the clues about France and capitals give “Paris” the highest score.
+
+**Try** · Replace France in the question and rerun from the beginning and watch Berlin win.
+
+**Accuracy** · All values come from the worked miniature. Display Toy example throughout. Show the period and stop as later decisions.
+
+## 17 The data center
+
+**Open with** “Where can all those numbers fit and how does the question reach them?”
+
+**Ladder** · Model → Data center
+
+**Camera route** · phone → radio → fiber → building → rack → server → GPU memory
+
+**References** · [Internet basics](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work) · [TLS](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security) · [Branch data centers](https://www.youtube.com/watch?v=cTwvUqLNQrM) · [facility views](https://www.google.com/about/datacenters/gallery/) · [DGX H100](https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html) · GPU 03, 06, 11
+
+**Explain it back** · What crosses the network, what already lives at the server and why does sharing a machine save work?
+
+### 17.01 · Run out of room
+
+`39:06–39:24` · 18 s · 28 words (13 opening + 15 line) · **Locks** `39:07 H` → `39:22 W`
+
+Pull back from one weight table, stack many more and try to fit them beside the frozen chat on the phone.
+
+> A large model may need more memory and computing power than a phone can provide.
+
+**Try** · Vary the count and bytes per weight to fill a capacity gauge.
+
+**Accuracy** · Some models run locally. Example 70 billion parameters × 2 bytes = 140 GB for weights alone, before temporary storage.
+
+### 17.02 · Leave the device
+
+`39:24–39:36` · 12 s · 13 words · **Locks** `39:25 W` → `39:34 F`
+
+Restart the Send event in replay. The question becomes bytes, an encrypted stream and small addressed packets, with the clear bubble retained only as a locator.
+
+> Your app scrambles the message for privacy and sends the data in packets.
+
+**Try** · Open a packet diagram and distinguish routing information from protected content.
+
+**Accuracy** · HTTPS example. Packaging, transport and encryption boundaries simplified. Do not show a readable question on the link.
+
+### 17.03 · Across the room
+
+`39:36–39:47` · 11 s · 11 words · **Locks** `39:37 F` → `39:45 C`
+
+Follow the network interface to an antenna. Modulated wavefronts reach a nearby access point and its receiver recovers bits.
+
+> Wi-Fi carries the bits across the room using radio waves.
+
+**Try** · Vary signal strength and show a retry on a failed transmission.
+
+**Accuracy** · Simplified radio symbols and error recovery. One visible crest does not equal one bit.
+
+### 17.04 · Across the network
+
+`39:47–40:00` · 13 s · 15 words · **Locks** `39:48 C` → `39:58 W`
+
+Trace the recovered data through a router, a light transmitter and a cutaway fiber. Lift the route onto a globe and show several handoffs.
+
+> Routers guide packets onward and optical fiber can carry their data as changes in light.
+
+**Try** · Choose another route and compare the path length.
+
+**Accuracy** · Illustrative geography and light pulses. No claimed OpenAI route, distance or latency. Signals are regenerated along the way.
+
+### 17.05 · Find the building
+
+`40:00–40:10` · 10 s · 9 words · **Locks** `40:01 W` → `40:08 W`
+
+Follow the fiber into a warehouse, drop through the roof and glide between rows of dark rack fronts under white strips.
+
+> A data center houses many connected computers called servers.
+
+**Try** · Slide the roof away and count racks in one marked aisle.
+
+**Accuracy** · Representative facility. Exterior, floor plan and rack dimensions are staged.
+
+### 17.06 · Keep it running
+
+`40:10–40:22` · 12 s · 14 words · **Locks** `40:11 W` → `40:20 H`
+
+Light a power path into a rack, follow cool intake air to a hot exhaust aisle and move heat to an exchanger.
+
+> Doing all this arithmetic uses electricity and creates heat that must leave the building.
+
+**Try** · Increase the workload and watch the qualitative heat and cooling arrows respond.
+
+**Accuracy** · Separate power and thermal routes. Air-cooled example. Do not label a training room as a known inference site.
+
+### 17.07 · Inside one server
+
+`40:22–40:35` · 13 s · 15 words · **Locks** `40:23 H` → `40:33 C`
+
+Pull a tray out and lift its cover. Pair the host CPU with eight accelerators and trace links through the central switches.
+
+> Fast links let eight GPUs in this example share work and exchange results.
+
+**Try** · Explode the tray and isolate an exchange between two GPUs.
+
+**Accuracy** · DGX H100 example with eight 80 GB GPUs, NVLink and NVSwitch. Their 640 GB aggregate is distributed. No claim every request uses all eight.
+
+### 17.08 · Bring work to the weights
+
+`40:35–40:48` · 13 s · 16 words · **Locks** `40:36 C` → `40:46 X`
+
+Keep resident weights lit in GPU memory. Let the service decrypt the message, prepare the token rows and assign work to a waiting machine.
+
+> The server can reuse the same model for many questions without loading it again each time.
+
+**Try** · Hide the weights and compare a cold start with a ready server.
+
+**Accuracy** · Example warmed service. TLS endpoint, tokenizer and inference workers may be separate. Memory copies and scheduling are schematic.
+
+### 17.09 · Share a batch
+
+`40:48–41:00` · 12 s · 13 words · **Locks** `40:49 X` → `40:58 H`
+
+Assemble rows from separate requests into one tiled product. Split their outputs back into separate queues and leave one France row outlined.
+
+> Many people can share the same computing work while their conversations stay separate.
+
+**Try** · Vary the batch and watch the work queue and waiting time change.
+
+**Accuracy** · Illustrative batching with separate context and masking. Thousands of users across a service is plausible. A fixed per-server count requires measurements.
+
+## 18 The finale
+
+**Open with** “Can you explain what happened when you pressed Enter?”
+
+**Ladder** · All thirteen levels, then Sand
+
+**Camera route** · frozen glass → network → chip → charge → Paris → glass
+
+**References** · Revisit 01, 06–12, 30–32, CPU 08–09, GPU 03, 05, 10–12 · [full numeric replay](#the-paris-replay) · [hardware route](#the-real-chip)
+
+**Explain it back** · Starting at Enter, explain why Paris appears, what had to be learned earlier and what physically changed while this answer was produced.
+
+### 18.01 · Resume the frozen question
+
+`41:00–41:14` · 14 s · 18 words (9 opening + 9 line) · **Locks** `41:01 W` → `41:12 F`
+
+Return along the outlined row to the exact frozen dot, framing **What is the capital of France?** with the opening camera and hand position.
+
+> Let’s follow this one question all the way through.
+
+**Try** · Hold the dot to see a translucent map of the route.
+
+**Accuracy** · Replay of the same request. The chapters did not occur during the wait. Keep Toy example visible over the calculation.
+
+### 18.02 · Out through the glass
+
+`41:14–41:26` · 12 s · 8 words · **Locks** `41:15 F` → `41:20 M` → `41:24 H`
+
+Push into the dot. Flash the byte bulbs for one second, then ride the encrypted packet from the phone through radio and light to the network entrance.
+
+> The question leaves your phone as protected data.
+
+**Try** · Scrub the wave into the fiber and back.
+
+**Accuracy** · The ladder lights Bits through its Sand foundation and Software by the phone. The scale label follows the active physical object.
+
+### 18.03 · Find the waiting machine
+
+`41:26–41:39` · 13 s · 11 words · **Locks** `41:27 W` → `41:32 H` → `41:37 C`
+
+Dive from the building down the cold aisle past the rack locator into the server. Restore clear text only at the receiving service and light its seven ID slots.
+
+> The service turns your question into seven pieces in this example.
+
+**Try** · Hold to compare the bytes and the token split.
+
+**Accuracy** · Seven tokens for message text in the specified encoding. Other instructions and chat formatting omitted.
+
+### 18.04 · From the server to a tile
+
+`41:39–41:53` · 14 s · 13 words · **Locks** `41:40 C` → `41:46 H` → `41:51 P`
+
+Follow real token rows from the lookup table into a tiny matrix window over GPU memory. Pass through the die to a tensor operation on a tile.
+
+> The GPU combines those rows with numbers the model learned earlier.
+
+**Try** · Trace one input value from memory to its product.
+
+**Accuracy** · Render the computed toy operands. Hardware cutaway is representative. State the execution backend separately.
+
+### 18.05 · Recall the switch
+
+`41:53–42:06` · 13 s · 11 words · **Locks** `41:54 P` → `41:59 C` → `42:04 X`
+
+Enter one multiply-and-add. A ghost of the four-column adder lasts two seconds. Peel back a logic gate, then expose the fin and the cyan channel.
+
+> Remember the adder that carried a one into the next column?
+
+**Try** · Slow the move and reopen the switch slider as a temporary inset.
+
+**Accuracy** · Same arithmetic principle. The teaching adder and TinyQV are not a recovered tensor-core netlist. Freeze the canonical replay while experimenting.
+
+### 18.06 · Return with a result
+
+`42:06–42:19` · 13 s · 11 words · **Locks** `42:07 X` → `42:12 C` → `42:17 H`
+
+Rise through the output wire, register, arithmetic lanes and completed matrix. A one-second memory inset holds a row as the other rows arrive.
+
+> The changing voltages leave a new pattern of bits in memory.
+
+**Try** · Compare the stored row before and after the multiply.
+
+**Accuracy** · Data dependence, with no suggestion that one electron travels through the machine. The outward camera move continues through the following scenes.
+
+### 18.07 · Read the question together
+
+`42:19–42:32` · 13 s · 11 words · **Locks** `42:20 H` → `42:25 P` → `42:30 F`
+
+Keep the seven question IDs visible. Rebuild the first attention mix at the question mark, highlight both clues and show the first output scores.
+
+> Our toy model starts every answer with the same piece, “The.”
+
+**Try** · Drag between the attention and output tables.
+
+**Accuracy** · One whole prompt pass before decoding. The question mark has access to both earlier words. Use the exact trace below.
+
+### 18.08 · One new piece at a time
+
+`42:32–42:58` · 26 s · 13 words · **Locks** `42:33 F` → `42:45 H` → `42:56 W`
+
+As the view recedes, append **The**, `␠capital`, `␠of`, `␠France`, `␠is` in five distinct passes. Keep the next query beside the growing cache.
+
+> Each new piece changes what the model can use for its next guess.
+
+**Try** · Drag a prefix slider and inspect the active seat and cached rows.
+
+**Accuracy** · Server and client lanes run in parallel. Each chosen piece travels back through the return link in order. Rendering may buffer chunks.
+
+### 18.09 · Why this city?
+
+`42:58–43:18` · 20 s · 16 words · **Locks** `42:59 H` → `43:08 C` → `43:16 F`
+
+Enlarge the two France contributions in the traveling inset while the physical camera keeps retreating. Sum them, light the result tile and rank all fourteen scores.
+
+> After “The capital of France is”, the highest score belongs to “Paris” in our toy model.
+
+**Try** · Replay from the question with Germany, then restore France.
+
+**Accuracy** · Seat twelve gives Paris 3 and Berlin and Rome 1 each. Keep the illustrative distribution tag. Recompute the whole alternate prefix.
+
+### 18.10 · Bring Paris home
+
+`43:18–43:32` · 14 s · 13 words · **Locks** `43:19 F` → `43:25 H` → `43:30 W`
+
+Send the selected ID through the reverse lookup. Carry the decoded text through the protected return path while the view widens over the racks and globe.
+
+> The service sends back text that your phone can draw on the screen.
+
+**Try** · Pause over the leading space in `␠Paris`.
+
+**Accuracy** · The service decodes text. Network packets can carry partial or multiple pieces. No raw token ID directly lights pixels.
+
+### 18.11 · Finish the sentence
+
+`43:32–43:48` · 16 s · 6 words · **Locks** `43:33 W` → `43:40 M` → `43:46 C`
+
+Follow the last decoded piece into the chat, draw the period after Paris and let the stop decision extinguish the dots. The camera clears the phone.
+
+> The capital of France is Paris.
+
+**Try** · Slide across the full answer to replay all seven visible arrivals.
+
+**Accuracy** · The stop signal produces no visible characters. The scroll displays each prefix exactly once during a continuous pullback.
+
+### 18.12 · Glass to sand
+
+`43:48–44:04` · 16 s · 15 words · **Locks** `43:49 C` → `43:56 M` → `44:01 W`
+
+Match the final period to its dark pixel, then to the opening glint. Glass dissolves into the same seeded grains as the camera reveals the hand. Let the last grain settle.
+
+> You started with a question and ended with an answer built from tiny electrical changes.
+
+**Try** · Hold the glint to trace the whole route backward without resetting scroll.
+
+**Accuracy** · Visual dissolve to the original sand. Glass and the silicon chip have different manufacturing paths. End with a three-second rest.
 
 ## Worked examples
 
-### The four-bit ALU
+These are the values behind the drawings. Reveal one calculation at a time as the viewer follows a wire, a row or a bar. Put the full arithmetic behind **Check this step**. Use the same functions for the explanation, interaction, tests and replay.
 
-Use this exact Verilog in chapter 3. The diagram in chapter 6 opens just the add path. The four-bit output discards a fifth carry.
+### One addition
 
-```verilog
-module alu4(input [3:0] a, b, input [1:0] op, output reg [3:0] y);
-  always @* begin
-    case (op)
-      2'b00: y = a + b;
-      2'b01: y = a & b;
-      2'b10: y = a | b;
-      2'b11: y = a ^ b;
-      default: y = 4'bxxxx;
-    endcase
-  end
-endmodule
-```
+**Can a circuit answer the right question?** For each pair, light the corresponding row. To test the puzzle, let `N(a,b)` mean NAND. Connect both pins to a for NOT. Invert `N(a,b)` for AND. Feed the two inverted inputs to NAND for OR. For XOR, share `d = N(a,b)` between two branches and join them as `N(N(a,d), N(b,d))`. The reward is four correct lamp states.
 
-For inputs 5 and 3 the traces show **8, 1, 7, 6** for operations 00 through 11. These are four separate tests. With both inputs ranging from 0 to 15, the complete binary sweep covers 16 × 16 × 4 = 1,024 cases.
+| a | b | NOT a | AND | OR | NAND | XOR |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 1 |
+| 1 | 1 | 0 | 1 | 1 | 0 | 0 |
 
-### From source to a channel
+**Keep the paper above the circuit.** At each place, let `p = A XOR B`. The sum is `p XOR incoming`. The carry is `(A AND B) OR (p AND incoming)`. Solve from the right. Each outgoing bit becomes the next incoming bit. The low four places stay pinned on the same side through every later replay.
 
-The expression below is the entire example in chapters 8 and 9. The 32-bit CPU has a separate implementation from the four-bit demonstration. Its bottom four columns perform the same arithmetic.
+| Locator | Eights | Fours | Twos | Ones |
+| --- | ---: | ---: | ---: | ---: |
+| Read port A, b = 3 | 0 | 0 | 1 | 1 |
+| Read port B, a = 4 → 5 | 0 | 1 | 0 | 0 → 1 |
+| Old answer | 0 | 1 | 1 | 1 |
+| Incoming, after the change | C3 = 1 | C2 = 1 | C1 = 1 | 0 |
+| Settled sum | 1 | 0 | 0 | 0 |
+| Outgoing | C4 = 0 | C3 = 1 | C2 = 1 | C1 = 1 |
+
+For the units carry the incoming bit is fixed at zero. Expand AND into a NAND followed by an inverter. A already holds the lower N switch on. B rises and closes the upper N switch while the last parallel P path turns off. The stored charge at Y changes through the lower path, Y falls and the inverter raises C1. Show **C1 sets, then C2, then C3, then the top sum bit settles** in sync with the four lights. The result is eight. Hardware has finite delays and can briefly show other patterns. Leave an unsettled cell dashed until its illustrated inputs are stable.
+
+**Follow the same plus sign.** Keep Python `x = a + b` beside this C function.
 
 ```c
 unsigned sum(unsigned a, unsigned b) {
@@ -1229,47 +2814,119 @@ unsigned sum(unsigned a, unsigned b) {
 }
 ```
 
-| Level | Pin to the image |
+Use the [checked RV32I compilation](PROGRESS.md) with Zig 0.13.0’s Clang driver and `-target riscv32-freestanding -mcpu=generic_rv32 -O2`. Start with a = 5 in x10 and b = 3 in x11. The compiler may exchange the two inputs because addition commutes. In `add a0, a1, a0` the destination comes first. The later `ret` is a separate instruction.
+
+| Bits | 31–25 | 24–20 | 19–15 | 14–12 | 11–7 | 6–0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Field | funct7 | rs2 | rs1 | funct3 | rd | opcode |
+| Pattern | 0000000 | 01010 | 01011 | 000 | 01010 | 0110011 |
+| Trace | ADD family | read x10 | read x11 | ADD family | write x10 | register operation |
+
+At an illustrative address `0x1000`, read `33 85 A5 00` in increasing address order. Reassemble these little-endian bytes as `0x00A58533`. Fetch advances the example pointer to `0x1004`. Decode selects both register ports. Execute selects ADD. Writeback enables x10 only after its new value settles. Branch, data read and data store stay off. The earlier four is the previous value of a demonstration wire. This instruction reads five. The design uses a four-phase teaching CPU to expose work a real implementation may overlap or split further.
+
+### The real chip
+
+The [linked Tiny Tapeout entry](https://www.tinytapeout.com/chips/ttihp26a/tt_um_tt_tinyQV) is **project 13, Borg Tiny GPU**, containing a TinyQV RV32EC CPU. Label the zoom **Inside Borg · TinyQV CPU example** when inspecting CPU source, then **Borg project area** over the layout. The later inference server uses a separate accelerator example.
+
+1. Start at the [shuttle submission](https://github.com/TinyTapeout/tinytapeout-ihp-26a/tree/e487f6be831aa2b1c80ae5f4b192f09f833de0e2/projects/tt_um_tt_tinyQV). Use its `commit_id.json` to follow the [four-bit arithmetic source](https://github.com/gonsolo/Borg/blob/2ad3ff34ae6eefb7cd9e9c06109d44c710315559/tinyqv/src/cpu/Alu.scala#L22-L25). The line `val sum = a_for_add + b_for_add + cy_in.asUInt` uses widened operands to preserve carry. Label Chisel → generated SystemVerilog → synthesized gates. Credit Michael Bell 2024 and the Chisel conversion by Andreas Wendleder 2026, Apache 2.0.
+2. Open the [submitted gate-level Verilog](https://github.com/TinyTapeout/tinytapeout-ihp-26a/blob/e487f6be831aa2b1c80ae5f4b192f09f833de0e2/projects/tt_um_tt_tinyQV/tt_um_tt_tinyQV.v#L14536-L14538). This actual NAND uses an ALU control signal. Move a new marker to **Control example** before displaying it.
+
+```verilog
+ sg13g2_nand2_1 _09803_ (.Y(_02410_),
+    .A(\i_tinyqv.cpu.alu_op[3] ),
+    .B(net2583));
+```
+
+3. Open [the paired physical layout](https://github.com/TinyTapeout/tinytapeout-ihp-26a/blob/e487f6be831aa2b1c80ae5f4b192f09f833de0e2/projects/tt_um_tt_tinyQV/tt_um_tt_tinyQV.oas). The submission provides **OASIS**, which carries the polygon layout required for the GDS zoom. Read it directly. If a tool requires GDSII, export a derivative and compare its geometry with the original. The top cell `tt_um_tt_tinyQV` spans **854.4 × 313.74 µm**. The file has 50 cell definitions, one micrometer per user unit and one nanometer database precision.
+4. Use the unrotated, unreflected `sg13g2_nand2_1` reference at **(88.8, 253.26) µm**, measured at its origin. Caption **Same gate type**. Matching the type alone cannot locate `_09803_`. Require a placement record or independently matched connectivity before naming a specific instance. Carry a corner locator from the full project through the cell and back.
+5. During implementation read the hierarchy offline, preserving arrays, transforms, holes, datatype and original coordinates. Use the [pinned IHP process layer map](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/cb7daaa8901016cf7c5d272dfa322c41f024931f/ihp-sg13g2/libs.tech/klayout/tech/sg13g2.lyp). Start with drawing pairs Activ 1/0, GatPoly 5/0 and Cont 6/0. In order, the six visible routing levels are Metal1 to Metal5 and TopMetal1 at 8/0, 10/0, 30/0, 50/0, 67/0 and 126/0. Connect them at Via1 through Via4 and TopVia1 at 19/0, 29/0, 49/0, 66/0 and 125/0. Keep labels, fill and auxiliary masks distinct.
+6. Triangulate footprints, extrude mapped materials, reuse repeated cells and tile the overview by zoom level. Preserve the plan scale throughout. Label heights schematic unless verified from the process cross-section. Check a plan overlay against KLayout at the project, cell and contact scales. Compare bounds, layer occupancy, vias and holes. Keep this planar process, the illustrative FinFET and the separate 72-layer performance scene visibly distinct.
+
+Pin the two SHA-256 digests before conversion.
+
+| Input | Digest |
 | --- | --- |
-| Optimized LLVM IR | `%3 = add i32 %1, %0` and `ret i32 %3` |
-| Assembly | `add a0, a1, a0` then `ret`. The ABI names a0 and a1 denote x10 and x11. |
-| Object bytes | `33 85 A5 00` followed by `67 80 00 00`. Only the first four bytes encode ADD. |
-| ADD fields, most significant first | `0000000 01010 01011 000 01010 0110011` = `0x00A58533`. Read as funct7, rs2, rs1, funct3, rd, opcode. |
-| Control at execute | ALU = ADD, operand B from register, branch = 0, memory read = 0, memory write = 0. Writeback selects ALU, destination x10, write enable = 1. |
-| Sample | x11 = 3, x10 = 5 at read. After writeback x10 = 8, x11 = 3. |
+| `tt_um_tt_tinyQV.oas` | `eb32d2405ecee7bc0059d9c2086608b2a828ed8b0ba6fa89870dedf8d7265268` |
+| `tt_um_tt_tinyQV.v` | `13cbe6c3e5e9931a88c7ccc3a19bfd44df28ee5e137296e131060e6761f1d2b8` |
 
-**The physical close-up.** Choose the bit-zero carry implementation C1 = AND(A₀,B₀) = NOT(NAND(A₀,B₀)). A₀ is already high. B₀ rises. Let Y be the internal NAND output and N the node between the series nMOS devices. Tie the pMOS bodies to supply and nMOS bodies to ground in the circuit diagram.
+### From one square to a trained rule
 
-| Device or node | Before | Settled |
+- **One square.** Row `[1, 2]` meets column `[3, 1]`. The products land on 3 and 2. The sum is 5. Fill `[[1,2],[3,0]] × [[3,1],[1,2]] = [[5,5],[9,3]]`. Let the serial worker and the stadium compute that same table before scaling the race up. Mark this as a scheduling analogy. CPUs also exploit parallelism.
+- **A tile.** In the separate four-by-four example pick one row `[1,2,0,1]` and column `[2,1,3,0]`. Their products sum to 4. Add the old cell 4 and show 8 at that position in `D = AB + C`. Keep the other fifteen calculations visible at lower contrast.
+- **One dial.** A point `(1,0)` is blue. Start at weights and bias zero. The weighted sum z is zero. The S curve `p = 1/(1 + exp(−z))` gives one half. Squared loss `(p − target)²` is 0.25. Hold the other dials still and raise the first weight to 0.2. The guess rises to 0.5498 and loss falls to 0.2026. Show both squares to scale.
+- **Many dials.** First animate the slope of average training loss with two trial steps. Then use derivatives to update each weight a small distance down that slope. Seed and separate training and test points. Plot the measured losses independently, including setbacks. Use a second task with a center and a ring, six hidden units and a nonlinear output. Give the single boundary a fair trial first. Freeze parameters while a held-out point or question travels forward.
+
+### The Paris replay
+
+**What is real here?** The text boundaries and identifiers use the public `o200k_base` encoding. The tiny decoder, maps, scores and probabilities are hand-designed to make every contribution inspectable. It can complete two prepared examples. It has no general knowledge of geography. The trained color classifier demonstrates learning separately. Show the probability label beside the first generated bars. Leave **Toy example · illustrative probabilities** on the calculation from the first bar to the final stop. The model, machine and network route are educational examples. We have no trace of a private ChatGPT request.
+
+**Read the drawers.** A `␠` shows a literal leading space. In the implementation compare the exact strings byte for byte with the decoded IDs. The prefix keeps the question and reply as separate turns joined in the demonstration without extra template tokens.
+
+| Text | Pieces in order | IDs in order |
 | --- | --- | --- |
-| pMOS A from supply to Y | off | off |
-| pMOS B from supply to Y | on | off |
-| nMOS B between Y and N | off | on |
-| nMOS A between N and ground | on | on |
-| Y, carrying output capacitance | high | low |
-| Inverter pMOS / nMOS | off / on | on / off |
-| C1 | low | high |
+| What is the capital of France? | `What` · `␠is` · `␠the` · `␠capital` · `␠of` · `␠France` · `?` | 4827, 382, 290, 9029, 328, 10128, 30 |
+| The capital of France is Paris. | `The` · `␠capital` · `␠of` · `␠France` · `␠is` · `␠Paris` · `.` | 976, 9029, 328, 10128, 382, 12650, 13 |
+| Alternatives | `␠Germany` · `␠Berlin` · `␠Rome` | 17237, 21230, 27388 |
+| Space experiment only | `France` · `Paris` | 56501, 72782 |
 
-| Column from right | A | B | Carry in | Sum | Carry out |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 1 | 1 | 0 | 0 | 1 |
-| 1 | 1 | 0 | 1 | 0 | 1 |
-| 2 | 0 | 1 | 1 | 0 | 1 |
-| 3 | 0 | 0 | 1 | 1 | 0 |
+**Make a row the viewer can inspect.** In the replay use one slot for each of the thirteen distinct pieces in the first three rows plus a local stop symbol. A lookup lights one slot. That gives a fourteen-number starting vector, with one 1 and thirteen zeros. Multiplying by a table selects its corresponding row. Show the product before hiding the zeros. The row gives a query, a key and three value numbers. The 3D country map is a separate visual analogy. Real embeddings typically have many learned, nonzero coordinates.
 
-The core, initial bus state and static CMOS circuit are explicit teaching choices. The compiler and ISA establish the instruction and its effect. They do not identify a vendor’s transistor layout. The camera follows causally related changes at successive scales. It never follows a single electron from software to hardware.
+| Token row | Query | Key | Value [capital, France, Germany] |
+| --- | ---: | ---: | --- |
+| `␠capital` | 1 | ln 2 | [5, 0, 0] |
+| `␠France` | 0 | ln 4 | [0, 5, 0] |
+| `␠Germany` | 0 | ln 4 | [0, 0, 5] |
+| `?`, `␠is` or `␠of` | 1 | 0 | [0, 0, 0] |
+| Other rows | 0 | 0 | [0, 0, 0] |
 
-### From a tile to a token
+**Watch the current position read.** Cover later positions. Multiply its query by each visible key, then apply softmax to that row. The key has one coordinate so the usual square-root scale is one. With query 1, the three kinds of visible positions receive 2, 4 or 1 counters because raising e to ln 2 gives 2 and raising e to ln 4 gives 4. With query 0, every visible position gets one counter. Divide each pile by the total, multiply each value row by its fraction and add. Call the three resulting coordinates C, F and G. The simple replay uses order only through the prefix boundary and active piece. The larger architecture demonstration also shows position information, multiple heads, normalization and repeated blocks.
 
-- **Matrix arithmetic.** For D = AB + C, take row [1, 2, 0, 1] and column [2, 1, 3, 0]ᵀ with C₀₀ = 4. Show D₀₀ = 2 + 2 + 0 + 0 + 4 = 8. Each of the 16 output cells of the 4 × 4 example has its own four-term dot product.
-- **Attention.** For a single head use softmax(QKᵀ / √dₖ + causal mask)V. At the last prompt position the worked scores [0, ln 2, 0] give [¼, ½, ¼]. Values [2, 0], [0, 2], [2, 0] mix to [1, 1]. The actual implementation can tile this computation without materializing the whole score matrix.
-- **Next-token sampling.** Use the entire four-entry teaching vocabulary below. The prompt IDs are [0, 1, 2]. The visible ␠ marks a leading space. Exponentiating the chosen logits gives weights [1, 1, 1, 5]. At temperature 1 the draw 0.625 lands inside the final interval. Intervals include the left endpoint and exclude the right.
+- At seat four the question’s `␠capital` cannot see seat six. At seat seven the question mark can see both, giving **11 counters** and a mixture `[10/11, 20/11, 0]`.
+- At seat nine the reply’s `␠capital` can see the earlier country. Thicken its backward link. Let the reader compare the two positions. The fixed opening words in this small example depend on the active piece alone.
+- At seat ten, after `␠of`, one France row contributes 20/15. That positive score copies the country. Swapping the country at the input changes this choice.
+- At seat twelve, after `␠is`, eight ordinary positions, two capital positions and two France positions give `8 + 2×2 + 2×4 = 20` counters. The attention product for the France coordinate is `(4/20)×5 + (4/20)×5 = 2`. The capital coordinate is `(2/20)×5 + (2/20)×5 = 1`. The full result is **[1, 2, 0]**.
 
-| ID | Piece | Logit | Probability | Sampling interval |
-| ---: | --- | ---: | ---: | --- |
-| 0 | `A` | 0 | 0.125 | [0, 0.125) |
-| 1 | `␠grain` | 0 | 0.125 | [0.125, 0.25) |
-| 2 | `␠of` | 0 | 0.125 | [0.25, 0.375) |
-| 3 | `␠sand` | ln 5 | 0.625 | [0.375, 1) |
+**Read out a score for every possible next piece.** Keep the active piece’s identity beside the mixture in a separate set of slots. Show the following as a small fixed layer and output table. Every unassigned score is zero, which still gets one counter at softmax. A connection conditional on a particular input can use `max(0, value + 8 × (indicator − 1))`, with indicator 1 for a match and 0 otherwise. The mixture coordinates are nonnegative and sum to at most 5. This gate suppresses a clue when the input does not match.
 
-Keep **worked example** visible. The tile, attention calculation and vocabulary distribution are three small, separately specified illustrations. The logits are chosen for arithmetic clarity. They are not recorded predictions from a trained language model.
+| Active piece | Score assignments, including alternatives |
+| --- | --- |
+| `?` | `The` gets 4 |
+| `The` | `␠capital` gets 4 |
+| `␠capital` | `␠of` gets 4 |
+| `␠of` | `␠France` gets F and `␠Germany` gets G |
+| `␠France` or `␠Germany` | `␠is` gets 4 |
+| `␠is` | `␠Paris` gets C + F, `␠Berlin` gets C + G and `␠Rome` gets C |
+| `␠Paris`, `␠Berlin` or `␠Rome` | `.` gets 4 |
+| `.` | Stop gets 4 |
+
+**Why does Paris win?** At seat twelve the scores are 3, 1, 1 and eleven zeros. Paris gets `exp(3) / (exp(3) + 2 × exp(1) + 11)`, about **55.0%**. The default demonstration takes the largest score at each of eight decisions, including stop. Show the entire distribution before choosing. Highest-score selection is deterministic even when a winner has less than half the mass. Weighted sampling is a separate seeded experiment with a reset and a length limit. Never force that path to produce Paris.
+
+**Try Germany.** Replace only seat six and clear the affected cache. Rerun from the question. The decoder copies Germany at seat eleven and produces `[1, 0, 2]` at seat twelve. Berlin now gets 3, Paris and Rome get 1. Decode **The capital of Germany is Berlin.** Changing the chart label without recomputing the prefix fails this test.
+
+**Follow one actual product.** In the finale highlight the seat-twelve row of attention weights multiplied by the France column of values. Show the two terms above arriving from seats six and eleven. Keep the operands linked to the very same replay used in section 16. For the accelerator inset run that product on a supported tensor-core GPU, padding the small matrices with zeros to fit a supported tile. Record device, precision, shape, kernel, profiler evidence of matrix instructions and error against the reference. Replay the verified operands and result under **Recorded hardware run** only when that evidence exists. The interactive WebGL2 visualization draws the computation locally. If the accelerator capture is pending, label the view **Simulated hardware** and keep that production item open. Exact transistor placement inside a proprietary unit is schematic.
+
+## Build and review order
+
+1. **Review this entire storyboard first.** No implementation changes in this round. Keep the existing overview, wafer study and 72-layer stress test as historical comparisons. The earlier Safari p95 and long-frame misses remain in [the log](PROGRESS.md).
+2. **After approval, build the shared foundation.** Use Three.js with WebGL2, native pinned scroll, reversible camera interpolation, the ladder, shared color and material definitions, ruler, anchors, jump menu, inputs and accessible alternatives. Wire in the seeded benchmark, fixed cameras, screenshot capture and judge procedure before adding content. Confirm matching states on forward and reverse travel.
+3. **Build only sections 01–03 for the first review.** Traverse the exact frozen chat, hand, circuit and binary sequence with no clicks. Then cut the wire, vary the voltage, light five and type a name. Check the transition back to the sand grain at the boundary. Capture all fixed views and deliver representative screenshots and a continuous clip including interaction. **Stop here for review and the M5 result before building section 04.**
+4. **After the slice passes and is approved**, continue in order, one section and one measured change at a time. Maintain the `x = a + b` trace through 08–12, the question through 13–18 and the three different clocks. Recheck every affected earlier section. Repeat the heavy stack separately after shared rendering changes. Render the full 1080p60 voiceover film only after the site passes.
+
+### Evidence for every render round
+
+- Fix seed `130571`, viewport, device scale, preset, visual time, camera, widget state and scroll direction. Save a manifest with each capture. Use `evidence/<round>/<section>/<scene>-<lock>.png` and neighboring motion clips, before/after JSON and per-judge JSON. Include transitions and edited controls. Capture defaults again after reset. Keep rendered evidence independent of frame rate.
+- Give three independent judges only the fixed-view screenshots and rendered clips, with reference comparisons for the visual judge. Keep code, script, intended answers and previous scores hidden. Require JSON with per-section scores, frame IDs, concrete issues and suggested fixes. Store raw returns and summarize every score and path in [PROGRESS.md](PROGRESS.md).
+- **Visual ≥ 8/10.** Score lighting, materials, composition, motion, labels and atmosphere individually from 1–10. Compare physical views side by side with [Branch frames](REFS.md), math against the cited 3Blue1Brown examples and control feedback against Ciechanowski. Examine stills and motion at readable scale.
+- **Accuracy ≥ 8/10 with no unresolved factual errors.** Review as a process engineer, CS professor and ML researcher. Trace currents, arithmetic, time, geometry, labels and probabilities. Flag any unlabeled shortcut. Give the complete addition trace across 08–12 an extra pass to 9+.
+- **Clarity ≥ 9/10 for each section.** A curious sixteen-year-old with zero CS or EE background must explain the mechanism in their own words and predict a change. Collect the unaided explanation first. Then ask the section’s question without showing notes. A failed explanation fails the section regardless of score. For 18 separately require ≥ 9/10 on **“I understand what happened when I pressed Enter.”** The learner must connect switches to arithmetic, the earlier training to fixed weights, the incoming text to the city score and the reply to the screen.
+- Build and run Playwright. Check every implemented entry, scroll, resize, reverse, keyboard and touch access, labels, jump, zoom, widget, reset and completion. Require zero console errors. Carry the open texture-memory limit from round 00 into foundation review and agree a numeric cap before enforcing it. Keep each section within 400 draw calls, 1.5 million visible triangles and that texture budget. Record texture bytes and lazy-load each chapter. Fix factual issues first, then confusion, then the weakest visual dimension. Keep no lower section score. Revert and log a failed experiment. Commit every passing change with its measured results.
+
+### BENCH NEEDED procedure
+
+At every GPU-cost checkpoint stop and write **BENCH NEEDED** in [PROGRESS.md](PROGRESS.md) with deployed commit, exact runnable URLs, chapter list, preset and result required. Keep these separate from the old release’s benchmarks. Cloud runs check instrumentation and regressions. Only the physical machine can clear the gate.
+
+1. On the M5 MacBook Air turn Low Power Mode off, use a 60 Hz display, Chrome at 100% zoom and a **2940 × 1666 render buffer**. Keep the tab visible. Verify the reported size, native scale and no hidden interval.
+2. Run `?bench=1` for the complete implemented path, then `?bench=1&chapter=N` for the changed sections. At the slice use N = 1, 2, 3. Use `&preset=native&scale=1` for the native comparison and record overrides `&preset=X&scale=Y` separately. Run the independent `?bench=1&scene=stack` control when shared graphics change. Confirm actual routes before publishing the checkpoint.
+3. Use **Copy results**. Return the complete per-section JSON with seed, browser, device ratio, preset, scale, load and shader compile times, frame count, average fps, p50/p95/p99/worst ms, counts over 16.7 and 33.3 ms, resolution history, drops, draw calls, triangles, texture bytes, visibility and completion. Include disjoint status and GPU timings for shadows, main, AO, bloom, volumetrics and post via `EXT_disjoint_timer_query_webgl2` when available. Report unavailable values as null.
+4. Hold **60 fps**, **p95 ≤ 16.7 ms**, **worst ≤ 33 ms**, **zero frames over 33.3 ms** and **zero resolution drops**. Retain misses, including stalls. Compare before and after at the same settings. A partial, hidden or scaled run cannot qualify.
+5. Use measurements to try one change at a time, such as shader precompilation, instancing, compressed geometry or textures, level of detail, baked lighting, depth-aware upsampling or avoiding frame allocations. Recheck images, clips and timings. Spend recovered capacity on resolution first, then light and atmosphere. Record the decision, reasons and next step.

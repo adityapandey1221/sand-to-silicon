@@ -1,14 +1,18 @@
 # From Sand to Silicon
 
+**For review** · [From sand to Paris](DESIGN.md) is the proposed 18-section scroll. It includes the new narration and camera plan. The deployed study below follows the [earlier storyboard](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md).
+
+## Current release
+
 [**Follow a question through ChatGPT**](https://sand-to-silicon.vercel.app/) · 4:36 · 24 stops
 
 What word could follow “A grain of”? Scroll down from the browser to [tokens](https://sand-to-silicon.vercel.app/?view=ids), [the GPU](https://sand-to-silicon.vercel.app/?view=memory) and a transistor. Rewind to the factory, then follow the answer back through [a bit you can flip](https://sand-to-silicon.vercel.app/?view=low), [the arithmetic](https://sand-to-silicon.vercel.app/?view=sum) and [a draw from eight tickets](https://sand-to-silicon.vercel.app/?view=sample).
 
 This is a simplified text-only example. The four-token vocabulary, numbers and GPU layout are illustrative. The page computes the toy example locally without sending a prompt. The full film is a separate, longer storyboard.
 
-[16-second clip and screenshots](evidence/r2/) · [M5 benchmark instructions](PROGRESS.md#bench-needed) · [Storyboard](DESIGN.md) · [Scratch narration](NARRATION.md)
+[16-second clip and screenshots](evidence/r2/) · [M5 benchmark instructions](PROGRESS.md#bench-needed) · [Previous storyboard](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md) · [Previous scratch narration](NARRATION.md)
 
-[**Chapter 1 · Quartz to a mirror**](https://sand-to-silicon.vercel.app/?chapter=1) follows one grain through the furnace, distillation, deposition, crystal growth, slicing and polishing. The chapter lasts 83 seconds and uses on-screen text. [Wafer study](https://sand-to-silicon.vercel.app/?scene=style) and [stack stress test](https://sand-to-silicon.vercel.app/?scene=stack) remain separate. Chapters 2–11 are storyboarded.
+[**Chapter 1 · Quartz to a mirror**](https://sand-to-silicon.vercel.app/?chapter=1) follows one grain through the furnace, distillation, deposition, crystal growth, slicing and polishing. The chapter lasts 83 seconds and uses on-screen text. [Wafer study](https://sand-to-silicon.vercel.app/?scene=style) and [stack stress test](https://sand-to-silicon.vercel.app/?scene=stack) remain separate. The chapter numbers here refer to that release.
 
 ## Run the study
 

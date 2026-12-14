@@ -1,6 +1,27 @@
 # From Sand to Silicon · Progress
 
-**Step 3 · [Question-to-answer overview](https://sand-to-silicon.vercel.app/) · [Chapter 1](https://sand-to-silicon.vercel.app/?chapter=1) · [BENCH NEEDED](#bench-needed)** · The user approved continuing after the Safari report. Its p95 misses remain recorded. Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
+## Paris storyboard review
+
+**Awaiting review before implementation** · [Complete DESIGN.md](DESIGN.md) · [Scene index](DESIGN.md#scene-index) · [Next build and review stops](DESIGN.md#build-and-review-order)
+
+The new 18-section brief replaces the previous story. Keep [PROMPT.md](PROMPT.md) for production standards and [REFS.md](REFS.md) for the visual references. The deployed chapter numbers and measurements below belong to the previous release. No new benchmark is requested for a document change.
+
+| Review item | Before | Proposed |
+| --- | --- | --- |
+| Story | “A grain of” overview and 11-chapter plan | One question from Enter to Paris, 18 sections |
+| Detailed sequence | 96 narration beats | 206 scenes, 429 specified camera views |
+| Learning check | Judge score | 18 explanations in the reader’s own words, plus an Enter-to-answer test |
+| First implementation review | Earlier study retained | Sections 01–03 only, 24 scenes and 4:51 on the reference clock |
+
+**Document checks** · The 2,793-word scratch read includes the opening questions. Every scene has motion, one spoken line, an interaction, an accuracy note, section sources and two or three timed views. The 44:04 reference clock reserves at least two seconds after speech at 140 words per minute. No line exceeded its allocation. Markdown structure, internal links, camera count and timing were checked.
+
+**Worked examples** · Checked all 256 four-bit operand pairs and reconstructed the ADD bytes. Seven tokenizer fixtures round-tripped in js-tiktoken 1.0.21 with o200k_base. The [hand-set decoder](DESIGN.md#the-paris-replay) ran through both complete replies and stop. Paris and Berlin each won their respective run with 0.549956 probability at position twelve. These are illustrative values. Read the pinned [Tiny Tapeout OASIS and Verilog](DESIGN.md#the-real-chip), checked their digests and confirmed the project bounds and a NAND reference at (88.8, 253.26) µm. The physical instance of the particular Verilog line remains unidentified.
+
+**Evidence status** · Documentation only. No new renders, screenshots, clips, judge scores, application builds or GPU measurements. Preserve the earlier hardware misses. The first rendered round must include blind visual, accuracy and clarity reviews. The next step after approval is the shared scroll engine, ladder, ruler, colors, cameras and benchmark, then the 01–03 slice. Stop there with screenshots, a clip and BENCH NEEDED for the M5.
+
+## Previous release history
+
+**Step 3 · [Question-to-answer overview](https://sand-to-silicon.vercel.app/) · [Chapter 1](https://sand-to-silicon.vercel.app/?chapter=1) · [BENCH NEEDED](#bench-needed)** · The user approved continuing after the Safari report. Its p95 misses remain recorded. This history follows the [earlier storyboard](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md). [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
 
 ## Round 00 · 2026-12-14 · Storyboard and reference baseline
 
@@ -19,8 +40,8 @@ The initial repository had no commits. The latest supplied archive contains 32 f
 ### Verification
 
 - Parsed the review documents as GitHub-flavored Markdown. Checked local file links, heading targets, image uniqueness and image bytes. Every beat has two to four narration sentences. The camera timestamps increase within each beat. The 10 full-trace beats have three locks each and all others have two.
-- Simulated the [four-bit Verilog excerpt](DESIGN.md#the-four-bit-alu) with Icarus Verilog 12.0. Checked all 1,024 binary input combinations against independent expected outputs. Zero mismatches.
-- Compiled the [unsigned sum example](DESIGN.md#from-source-to-a-channel) as add.c with Zig 0.13.0’s Clang driver using `zig cc -target riscv32-freestanding -mcpu=generic_rv32 -O2 -c add.c`. Inspected assembly and LLVM IR with `-S` and `-S -emit-llvm`. Verified the object’s eight text bytes with `readelf -x .text add.o`. Reconstructed ADD from its fields and checked each carry against 3 + 5.
+- Simulated the [four-bit Verilog excerpt](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md#the-four-bit-alu) with Icarus Verilog 12.0. Checked all 1,024 binary input combinations against independent expected outputs. Zero mismatches.
+- Compiled the [unsigned sum example](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md#from-source-to-a-channel) as add.c with Zig 0.13.0’s Clang driver using `zig cc -target riscv32-freestanding -mcpu=generic_rv32 -O2 -c add.c`. Inspected assembly and LLVM IR with `-S` and `-S -emit-llvm`. Verified the object’s eight text bytes with `readelf -x .text add.o`. Reconstructed ADD from its fields and checked each carry against 3 + 5.
 - Checked the example matrix element and both softmax distributions. Sampling uses a specified four-token vocabulary and an illustrative draw. No trained model prediction is claimed.
 - These checks concern the storyboard. The Verilog and C snippets are examples to display on screen. There is no application implementation or GPU workload in this round.
 
@@ -147,7 +168,7 @@ Style checkpoint accepted after the Safari trial. The 60 fps averages stand alon
 
 ### Round 1 · Complete process path
 
-Built all seven beats of the [83-second chapter](DESIGN.md#01-quartz-to-a-mirror) as a lazy-loaded scene. The 14 storyboard views and two endpoints share a reversible clock. Seed 130571 fixes the mound of 7,600 instanced grains, the furnace charge and each inspection stop. The Sources panel follows the current beat. Visible time markers, cutaways and the changing tools indicate time compression. The chemical route, cut gaps and wafer spacing are schematic. This interactive chapter uses written captions. Film narration remains in [the scratch script](NARRATION.md).
+Built all seven beats of the [83-second chapter](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md#01-quartz-to-a-mirror) as a lazy-loaded scene. The 14 storyboard views and two endpoints share a reversible clock. Seed 130571 fixes the mound of 7,600 instanced grains, the furnace charge and each inspection stop. The Sources panel follows the current beat. Visible time markers, cutaways and the changing tools indicate time compression. The chemical route, cut gaps and wafer spacing are schematic. This interactive chapter uses written captions. Film narration remains in [the scratch script](NARRATION.md).
 
 [Fixed screenshots](evidence/ch01/r1/) · [Sampled motion](evidence/ch01/r1/motion.jpg) · [Cloud measurements](evidence/ch01/r1/bench.json) · [Judge scores](evidence/ch01/r1/judges.json)
 

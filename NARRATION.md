@@ -1,6 +1,8 @@
 # Scratch narration · 140 words per minute
 
-[Storyboard](DESIGN.md) · Read the last column aloud. Counts expand initials such as GPU, decimal numbers, carry names and hyphenated words. Read NAND and XOR as single words. Voice time equals words × 60 / 140. Action time covers silent demonstrations between phrases. Leave the final settle uninterrupted. Times are estimates in seconds, rounded independently.
+**Archived script** · The new [18-section storyboard](DESIGN.md) carries its own timed scratch narration.
+
+[Earlier storyboard](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md) · Read the last column aloud. Counts expand initials such as GPU, decimal numbers, carry names and hyphenated words. Read NAND and XOR as single words. Voice time equals words × 60 / 140. Action time covers silent demonstrations between phrases. Leave the final settle uninterrupted. Times are estimates in seconds, rounded independently.
 
 **Fit check.** The original slots with less than one second left after speech were 10.02, 10.05. The revised cut gives the carry its own visual steps, simplifies the device and bandwidth explanations and leaves room for the wheel pause. All revised beats fit with at least one second to settle.
 
