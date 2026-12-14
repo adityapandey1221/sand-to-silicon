@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d13">
+<title>Sand to Silicon · Interactive 3D study</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="world" aria-label="Interactive silicon model. Drag to orbit, scroll to explore." tabindex="0"></canvas>
+<div class="shade"></div>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 13L20 4L38 13L20 22Z" fill="#6ceafa"/><path d="M2 20L20 29L38 20M2 27L20 36L38 27" fill="none" stroke-width="3" stroke="#6ceafa"/></svg>Sand to Silicon</div>
+ <nav>
+  <a id="mode"><i data-lucide="layers-3"></i><span>Metal stack</span></a>
+  <button id="sources" aria-label="Sources"><i data-lucide="book-open"></i><span>Sources</span></button>
+  <button id="full" aria-label="Toggle fullscreen"><i data-lucide="maximize"></i></button>
+ </nav>
+</header>
+<main hidden>
+ <section id="story">
+  <div id="chapter"><b id="number"></b><em></em><span id="category"></span></div>
+  <h1></h1>
+  <p id="copy"></p>
+  <button id="zoom"><i data-lucide="scan-search"></i><span>Zoom in a level</span></button>
+ </section>
+ <div id="tag"></div>
+ <div id="dimension"><span>300 mm</span></div>
+ <div id="tip"></div>
+ <div id="gesture"><i data-lucide="orbit"></i>Drag to orbit</div>
+ <div id="player">
+  <button id="play" aria-label="Play"><i data-lucide="play"></i><i data-lucide="pause"></i></button>
+  <div class="time"><span id="elapsed">0:00</span> <span id="duration"></span></div>
+  <div id="rail">
+    <div id="line"><div id="progress"></div></div>
+    <input aria-label="Scrub scene" type="range" min="0" step="0.001" value="0">
+    <div id="markers"></div>
+  </div>
+  <button id="speed" aria-label="Playback speed">1×</button>
+  <button id="reset" aria-label="Restart scene"><i data-lucide="rotate-ccw"></i></button>
+ </div>
+</main>
+<dialog id="info">
+ <form method="dialog"><button aria-label="Close"><i data-lucide="x"></i></button></form>
+ <h2>Sources &amp; scale</h2>
+ <p>This study compresses many fabrication steps into one camera move. Colors identify materials. Film thicknesses, spacing and the selected die are enlarged for visibility.</p>
+ <p>The stress test uses 16 metal levels and 56 dielectric films. This illustrative stack doesn’t represent any specific commercial chip.</p>
+ <a href="https://www.sumcosi.com/english/products/process/" target="_blank" rel="noopener">SUMCO · Silicon wafer production ↗</a>
+ <a href="https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made" target="_blank" rel="noopener">ASML · How microchips are made ↗</a>
+ <a href="https://www.intel.com/content/dam/www/public/us/en/documents/backgrounders/standards-22nm-3d-tri-gate-transistors-presentation.pdf" target="_blank" rel="noopener">Intel · Tri-Gate transistors ↗</a>
+</dialog>
+<aside id="status">Preparing the model…</aside>
+<dialog id="results">
+ <h2>Benchmark results</h2>
+ <p>Copy the complete report to compare runs.</p>
+ <button id="copyResults">Copy results</button>
+ <textarea readonly aria-label="Benchmark JSON"></textarea>
+ <a href="/">Return to the wafer</a>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body></html>

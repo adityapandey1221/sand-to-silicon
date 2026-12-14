@@ -51,3 +51,17 @@ Rechecked 202 camera timestamps, local links and numerical examples. No renderer
 ## Step 1 · Instrumentation before scene content
 
 Defined five style locks and three stress locks with explicit camera coordinates, fixed seeds and a common sampling path. Added independent percentile and selection tests. Both passed. The runner records the single forward GPU pass where supported. Other passes are absent. No rendered round yet. Browser integration and artifact checks follow with the two scene modules.
+
+## Step 2 · Round 1 · First measured scenes
+
+Fixed seeds and camera paths from Step 1. Built just the 16 s wafer study and 8 s metal stress scene. [Eight fixed views, motion strip and measurements](evidence/r1/) · [Judge JSON](evidence/r1/judges.json). Independent judges saw only the fixed images and sampled clip frames. The visual judge also received reference sheets. Stack motion was unscored in this stills baseline.
+
+| Judge | Wafer → FinFET | Stack |
+| --- | --- | --- |
+| Visual, first scores | 7 overall. Lighting 7, materials 6, composition 7, motion 7, labels 6, atmosphere 6 | 6 overall. Lighting 6, materials 6, composition 6, labels 5, atmosphere 6 |
+| Accuracy | 8 | 7 |
+| Clarity by lock | 10 / 8 / 6 / 5 / 4, sequence 7 | 7 / 7 / 5 |
+
+The wire caption outlasted the wires. The gate hid its own wrap, the stress scene hid the insulating films and the caliper crowded the rim. These baseline images are retained to compare the next round. Build, two runner tests and the browser interaction test passed. The initial combined timing run drew just a floor in the second scene because the outgoing microscopic far plane was still active. Rejected that measurement, reset projection bounds on load and added a triangle-count sanity check.
+
+Corrected [baseline JSON](evidence/r1/bench.json) on Cloud software WebGL at 588 × 333, 24 samples per path. Style peak 35 calls, 91,372 triangles, p95 491.3 ms. Stress peak 89 calls, 879,134 triangles, p95 3,893 ms. Both had zero resolution drops. This is a reproducible diagnostic baseline below the visual target. Neither it nor subsequent Cloud timings qualify the M5 gate.

@@ -1,0 +1,16 @@
+{
+  "visual": {
+    "style":{"lighting":7,"materials":6,"composition":7,"motion":7,"labels":6,"atmosphere":6,"overall":7},
+    "stack":{"lighting":6,"materials":6,"composition":6,"motion":null,"labels":5,"atmosphere":6,"overall":6},
+    "notes":["Routing needs finer detail and more contrast.","Isolate the FinFET and show its section.","Caliper and text get crowded during the dive.","Rear dielectric is obscured."]
+  },
+  "accuracy": {
+    "style":8,"stack":7,
+    "notes":["Gate wrap is occluded. Wiring heading persists into device view.","Flag the lifting as a diagram.","Stack count is model-specific. Show where insulation sits."]
+  },
+  "clarity": {
+    "style":{"wafer":10,"pattern":8,"routing":6,"fin":5,"section":4,"motion":7},
+    "stack":{"compact":7,"explode":7,"layers":5},
+    "notes":["Define die and label the device parts.","Identify a vertical connection and explain the count."]
+  }
+}

@@ -1,0 +1,42 @@
+import {test} from 'node:test'
+import {strict as assert} from 'node:assert'
+import {browser,observe} from './browser.js'
+import {preview} from 'vite'
+test('WebGL study controls and routes',async()=>{
+ const server=await preview({preview:{port:4191,host:'127.0.0.1',strictPort:true}})
+ const b=await browser()
+ try{
+ const page=await b.newPage({viewport:{width:900,height:506}})
+ const errors=observe(page)
+ await page.goto('http://127.0.0.1:4191/')
+ await page.waitForFunction(()=>window.study!==undefined)
+ const title=()=>page.locator('h1').textContent()
+ assert.equal(await title(),'Silicon wafer')
+ await page.mouse.move(590,250)
+ await page.waitForSelector('#tip',{timeout:5000})
+ await page.mouse.down()
+ await page.mouse.move(640,280)
+ await page.mouse.up()
+ await page.click('#zoom')
+ assert.equal(await title(),'Patterned wafer')
+ await page.click('#markers button:nth-child(3)')
+ assert.equal(await title(),'Interconnects')
+ await page.click('#sources')
+ await page.waitForSelector('#info[open]')
+ await page.keyboard.press('Escape')
+ await page.mouse.wheel(0,5000)
+ await page.waitForFunction(()=>document.querySelector('h1').textContent==='FinFET')
+ await page.click('#reset')
+ assert.equal(await title(),'Silicon wafer')
+ await page.click('#play')
+ await page.waitForFunction(()=>Number(document.querySelector('input').value)>0)
+ await page.click('#play')
+ await page.setViewportSize({width:390,height:844})
+ await page.click('#mode')
+ await page.waitForFunction(()=>window.study!==undefined)
+ assert.equal(await title(),'Metal stack')
+ await page.evaluate(()=>window.study.seek(8))
+ assert.equal(await title(),'Layer section')
+ assert.deepEqual(errors,[])
+ }finally{await b.close();server.httpServer.close()}
+})

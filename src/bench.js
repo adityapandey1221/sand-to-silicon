@@ -53,6 +53,7 @@ export async function benchmark(renderer,options,load,progress){
     const count=Math.max(2,options.samples||seconds*60)
     const resolution=[],samples=[],cost=[]
     const start=performance.now()
+    // Duration and clip planes belong to this scene only.
     const {draw,compileMs,textureBytes,dispose}=await load(name)
     const loadMs=performance.now()-start
     for(let i=0;i<=8;i++){draw(seconds*i/8);await frame()}
