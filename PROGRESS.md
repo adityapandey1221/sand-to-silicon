@@ -47,3 +47,7 @@ For later rounds record one change, baseline and candidate measurements, locked 
 [Scratch script](NARRATION.md) · The 140 wpm pass flagged 10.02 and 10.05 after expanding spoken numbers and initials. Both are shorter now. All 96 reads fit with 1–3 seconds of final rest. Total 20:08 → 21:01. Chapter 9 grew from 2:25 to 3:12. The four-column locator and early instruction-field introduction move the explanation ahead of the switch. The C1 → C2 → C3 sequence now gets 23 seconds. Eight toy-example beats keep their tag. Time jumps pair a stage name and changed object with a clock marker, including a two-second wheel hold in 04.14.
 
 Rechecked 202 camera timestamps, local links and numerical examples. No renderer, frame evidence or judge scores in this editorial change. Next, instrument the style and stress scenes before producing their first evidence.
+
+## Step 1 · Instrumentation before scene content
+
+Defined five style locks and three stress locks with explicit camera coordinates, fixed seeds and a common sampling path. Added independent percentile and selection tests. Both passed. The runner records the single forward GPU pass where supported. Other passes are absent. No rendered round yet. Browser integration and artifact checks follow with the two scene modules.
