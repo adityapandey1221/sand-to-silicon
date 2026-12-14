@@ -1,0 +1,5 @@
+{
+ "visual":{"overall":8,"lighting":8,"materials":7,"composition":9,"motion":8,"labels":9,"atmosphere":8,"issues":["Angular quartz facets","Separated wafers could have more depth and reflection"],"motion_basis":"49 sampled views compared with round 3. Playback timing remains unverified."},
+ "accuracy":{"overall":10,"factual_issues":[],"simplifications":["Hardware and fabrication are schematic","Two inputs without carry-in","Rounded scores, intermediate transformer layers omitted"]},
+ "clarity":{"overall":9.5,"issues":["The fixed frames do not show why grain gets half the attention."]}
+}

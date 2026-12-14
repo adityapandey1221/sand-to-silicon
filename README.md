@@ -16,7 +16,7 @@ Use Node 22.12+ or Node 24 and a WebGL2 browser. Install with `npm ci`, run `npm
 
 | Path | Locked views in seconds |
 | --- | --- |
-| `/?scene=journey&view=ask` | [49 fixed views](evidence/journey/r3/) from ask 0 through answer 276 |
+| `/?scene=journey&view=ask` | [49 fixed views](evidence/journey/r4/) from ask 0 through answer 276 |
 | `/?chapter=1&view=sand` | sand 0, pile 2, grain 9, furnace 13, tap 19, column 23, outlet 31, reactor 35, rods 44, crucible 48, seed 56, ingot 60, saw 69, slices 73, mirror 81, crystal 83 |
 | `/?scene=style&view=fin` | wafer 0, pattern 4, routing 8, fin 13, section 16 |
 | `/?scene=stack&view=explode` | compact 0, explode 4, layers 8 |

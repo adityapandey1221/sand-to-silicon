@@ -189,3 +189,9 @@ h2{margin-top:0;letter-spacing:-.04em;font-weight:550}
 @media(max-aspect-ratio:1.12) and (max-height:620px){
  .journey #lesson{width:41vh;top:53%}
 }
+@media(min-aspect-ratio:1.12){
+ .accelerator .shade:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050b1380 25%,#050b13c9 36%,transparent 46%)}
+}
+@media(max-aspect-ratio:1.12){
+ .accelerator .shade:after{content:'';position:absolute;inset:0;background:linear-gradient(#050b13aa 30%,transparent 46%)}
+}

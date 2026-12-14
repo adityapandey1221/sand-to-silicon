@@ -131,6 +131,7 @@ async function main(){
    if(journey){
      const [at,title,,,,id]=steps[index]
      const chart=kind==='diagram'
+     document.body.classList.toggle('accelerator',kind==='gpu')
      lesson.hidden=!chart
      flip.hidden=id!=='bit'
      $('#gesture').hidden=chart

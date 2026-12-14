@@ -1,6 +1,6 @@
 # From Sand to Silicon · Progress
 
-**Step 3 · [Chapter 1](https://sand-to-silicon.vercel.app/) · [BENCH NEEDED](#bench-needed)** · The user approved continuing after the Safari report. Its p95 misses remain recorded. Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
+**Step 3 · [Question-to-answer overview](https://sand-to-silicon.vercel.app/) · [Chapter 1](https://sand-to-silicon.vercel.app/?chapter=1) · [BENCH NEEDED](#bench-needed)** · The user approved continuing after the Safari report. Its p95 misses remain recorded. Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
 
 ## Round 00 · 2026-12-14 · Storyboard and reference baseline
 
@@ -186,7 +186,7 @@ The added geometry costs 100 triangles at the sampled peak. The shared environme
 
 **Verification.** The production build and five tests passed. The [pose test](tests/quartz.test.js) checks all 4,980 poses before frustum culling. The conservative upper bounds are **131 draw calls** and **308,958 triangles**. It also compares visible transforms when scrubbing forward and back through 23 timestamps. Rewinding to the saw initially left the selected wafer enlarged. Resetting all three scale axes fixed it. The repeat capture matched the reviewed chapter imagery at all 16 locks. Minor pixel changes were confined to the playback controls. No changes to the p95 gate.
 
-## BENCH NEEDED
+## Chapter 1 benchmark instructions at release
 
 On the M5 MacBook Air, turn Low Power Mode off, use Chrome at 100% zoom with graphics acceleration and a 60 Hz display, and close DevTools.
 
@@ -243,3 +243,31 @@ The equation, switch contacts, carry and sum now share the same two bits. The dr
 Visual 8 → **8** (lighting 8, materials 7, motion 8, composition 8, labels 9, atmosphere 8), accuracy 9 → **9.5**, clarity 9 → **9.5**. Still to fix before release — the fraction 5/8 is a probability. Explain the attention split in Sources and preserve text contrast over the close GPU view.
 
 Isolated 24-sample run on SwiftShader, fps 3.582 → 6.228, p50 / p95 / worst 43.3 / 609.3 / 638.4 ms, 68 calls, 273,928 triangles, load 405.1 ms, compile 104 ms, zero drops. Software timings depend on host load. No inference about real-time playback.
+
+### Overview round 4 · Probability and legibility
+
+[49 timed screenshots and inspection links](evidence/journey/r4/) · [Independent reviews](evidence/journey/r4/judges.json) · [Cloud report](evidence/journey/r4/bench.json)
+
+The caption now says “Chance of sand” and the close GPU view has a darker backing behind the explanation. [Sources at the attention stop](https://sand-to-silicon.vercel.app/?view=mix) explains how the illustrative match scores yield four shares, two for “grain.” This detail stays in the panel so a reader can linger without stacking another equation on the moving diagram. The independent reviewer still wanted this explanation in the fixed views. Playwright verified that the panel contains it.
+
+| Independent review | Round 3 | Round 4 |
+| --- | ---: | ---: |
+| Visual | 8 | **8** |
+| Lighting, materials, composition | 8 / 7 / 8 | 8 / 7 / 9 |
+| Motion, labels, atmosphere | 8 / 9 / 8 | 8 / 9 / 8 |
+| Accuracy | 9.5 | **10** |
+| Clarity | 9.5 | **9.5** |
+
+The visuals retain the approved quartz and polished wafer materials. Facets and wafer reflections remain limitations. These scores reflect model judges reviewing images. A classroom comprehension test is still open.
+
+Production build and nine tests passed. Pre-cull bounds hold at 131 calls and 308,958 triangles across all 16,560 poses. SwiftShader at 588 × 333 and 24 samples, 6.228 → 6.146 fps, median 43.3 → 68.2 ms, p95 609.3 → 648 ms, p99 and worst 638.4 → 656.4 ms. Load 405.1 → 475.3 ms, compile 104 → 163.9 ms. Same 68 sampled calls, 273,928 triangles, 950,272 estimated texture bytes and zero drops. Keep the contrast and terminology corrections for readability and accuracy. The small software sample misses timing limits and cannot isolate the cost of the gradient from run variation. No native pass claimed.
+
+## BENCH NEEDED
+
+Use the M5 MacBook Air with Low Power Mode off and a 60 Hz display. Keep the tab visible, browser zoom at 100%, graphics acceleration on and DevTools closed. Run one link at a time.
+
+1. Run the [overview benchmark](https://sand-to-silicon.vercel.app/?bench=1&scene=journey) in Chrome. This includes diagrams, labels and playback controls. Allow 4:36 at 60 fps for 16,560 frames. Check that `includesOverlay` and `fullTest` are true and the drawing buffer stays at 2940 × 1666.
+2. Recheck [chapter 1 in Safari](https://sand-to-silicon.vercel.app/?bench=1&chapter=1) for 83 seconds to compare with the previous 444 ms stall. This path still measures WebGL separately. The new `slowestOver33` list identifies up to eight intervals and the poses submitted during them.
+3. For each run select **Copy results** and paste the full JSON with your power setting. Keep the two reports separate. The [three standalone studies](https://sand-to-silicon.vercel.app/?bench=1) retain their older benchmark protocol.
+
+The hardware gate remains p95 ≤ 16.7 ms, worst ≤ 33 ms, no intervals over 33.3 ms and zero resolution drops. The full journey must also remain under 400 calls and 1.5 million triangles. Stop here for measurement before expanding the next detailed chapter.
