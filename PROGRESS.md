@@ -1,6 +1,6 @@
 # From Sand to Silicon · Progress
 
-**Step 2 · [BENCH NEEDED](#bench-needed)** · [Clip and review frames](evidence/r2/). Waiting for the M5 report and style approval. Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
+**Step 2 · [BENCH NEEDED](#bench-needed)** · [Clip and review frames](evidence/r2/). Safari missed both p95 targets. Awaiting the Chrome comparison and style approval. Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
 
 ## Round 00 · 2026-12-14 · Storyboard and reference baseline
 
@@ -123,7 +123,27 @@ The stress path pays 600 extra triangles for the changed routing distribution an
 
 The build, both unit checks and the Playwright interaction test passed. Verified all eight stills, VP9 playback through the final frame and clipboard JSON in Chrome with no console errors.
 
+## Step 2 · Native Safari report
+
+[Submitted JSON](evidence/r2/bench-safari.json) · Safari 27.2 ran the full foreground paths with seed 130571, native scale and a fixed 2940 × 1666 buffer. The report does not identify the hardware model, power mode or commit. Both paths miss only the p95 requirement among the measured limits. No scene or benchmark changes were made.
+
+| Metric | Wafer → FinFET | Stack |
+| --- | ---: | ---: |
+| Frames | 960 | 480 |
+| Average fps | 60.004 | 60.000 |
+| p50 / p95 / p99 (ms) | 17 / **17** / 18 | 17 / **18** / 18 |
+| Worst (ms) | 28 | 21 |
+| Intervals over 16.7 ms | 615 | 307 |
+| Intervals over 33.3 ms | 0 | 0 |
+| Resolution drops | 0 | 0 |
+| Peak draw calls | 33 | 89 |
+| Peak triangles | 79,212 | 879,734 |
+
+The runner measures elapsed time between animation callbacks. At 60 Hz an ideal interval is about 16.67 ms. Even perfectly regular callbacks can yield 16 and 17 ms intervals with a whole-millisecond clock. The reported percentiles are consistent with coarse timing, but the JSON cannot isolate its contribution or locate individual spikes. GPU timers were unavailable. Keep the 16.7 ms limit and compare on the same machine before changing rendering quality. The 470 ms initial shader compilation for the wafer occurs before frame sampling.
+
 ## BENCH NEEDED
+
+Open the [deployed native benchmark](https://sand-to-silicon.vercel.app/?bench=1) in Chrome on the M5 with Low Power Mode off. Keep the tab visible until both tests finish. Copy the JSON and confirm the power setting. No local build is required for this comparison.
 
 **Stop here for the M5 MacBook Air.** Set Low Power Mode to **Never** for the run. Use current Chrome with graphics acceleration enabled, a 60 Hz display, browser zoom at 100% and no DevTools. Close other graphics-heavy tabs. Keep the benchmark tab visible and in front. Leave display scaling alone. The runner requests a fixed 2940 × 1666 WebGL drawing buffer regardless of window size.
 
