@@ -1,0 +1,29 @@
+{
+  "visual": {
+    "style":{"lighting":8,"materials":7,"composition":9,"motion":8,"labels":9,"atmosphere":8,"overall":8},
+    "stack":{"lighting":7,"materials":7,"composition":8,"motion":7,"labels":8,"atmosphere":7,"overall":7},
+    "notes":[
+      "The die callout, oblique wiring and isolated FinFET read clearly. The cross-section reveals the three-sided gate but the last labels have little time.",
+      "Copper is pale. Stronger shadows and a narrower moving reflection would help depth.",
+      "Keep the target visible during the rapid wiring separation near 9.5–10 seconds.",
+      "The stack benefits from the pale strip and tracked labels. Upper vias are dense. The last angle needs a closer view. The floor has a visible horizon."
+    ],
+    "motionBasis":"Sampled staging and pacing only. Playback smoothness unverified."
+  },
+  "accuracy": {
+    "style":9,"stack":9,
+    "factualIssues":[],
+    "notes":[
+      "The insulating layer, fin and three-sided gate are correct in section. The zoom compresses many orders of magnitude.",
+      "The count is model-specific. The vias stretch and the films read as bands. In a chip, dielectric surrounds the conductors throughout."
+    ]
+  },
+  "clarity": {
+    "style":{"wafer":10,"pattern":10,"routing":9,"fin":9,"section":10,"motion":9},
+    "stack":{"compact":9,"explode":8,"layers":10,"motion":9},
+    "notes":[
+      "Individual vias are hard to trace. The fin becomes clear in section. The wire-to-switch connection is hard to see during the fast reveal.",
+      "The pale strip is explained late. Individual widths and connections are difficult to follow in the dense stack."
+    ]
+  }
+}

@@ -7,7 +7,7 @@ export function wafer(parent){
  const ring=mesh(root,new T.TorusGeometry(.997,.003,8,256),material(0xb1edff,.83,.11),'Polished bevel')
  ring.rotation.x=Math.PI/2
  const surface=shader(`
- uniform float coat;
+ uniform float coat,leave;
  float hash(vec2 p){return fract(sin(dot(p,vec2(43.41,73.51)))*1533.11);}
  float band(float x,float a,float w){return 1.-smoothstep(0.,w,abs(x-a));}
  void main(){
@@ -47,9 +47,9 @@ export function wafer(parent){
    c+=vec3(.52,.92,1.)*band(sweep,0.,.028);
    c+=vec3(.08,.57,.77)*rim*(.35+.65*band(v,-.45,1.));
    c+=vec3(.32,.64,.83)*smoothstep(.992,1.,r);
-   gl_FragColor=vec4(c,1.);
- }`,{coat:{value:0}})
+   gl_FragColor=vec4(mix(c,vec3(.078,.082,.106),leave),1.);
+ }`,{coat:{value:0},leave:{value:0}})
  const disk=mesh(root,new T.CircleGeometry(.9975,256),surface,'Polished silicon')
  disk.rotation.x=-Math.PI/2
- return {root,update(t){surface.uniforms.coat.value=ramp(1.5,4,t)}}
+ return {root,update(t){surface.uniforms.coat.value=ramp(1.5,4,t);surface.uniforms.leave.value=ramp(5.8,7.6,t)}}
 }

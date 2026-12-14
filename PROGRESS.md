@@ -1,6 +1,6 @@
 # From Sand to Silicon · Progress
 
-**Current checkpoint — approved storyboard revision.** Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
+**Step 2 · [BENCH NEEDED](#bench-needed)** · [Clip and review frames](evidence/r2/). Waiting for the M5 report and style approval. Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
 
 ## Round 00 · 2026-12-14 · Storyboard and reference baseline
 
@@ -65,3 +65,81 @@ Fixed seeds and camera paths from Step 1. Built just the 16 s wafer study and 8 
 The wire caption outlasted the wires. The gate hid its own wrap, the stress scene hid the insulating films and the caliper crowded the rim. These baseline images are retained to compare the next round. Build, two runner tests and the browser interaction test passed. The initial combined timing run drew just a floor in the second scene because the outgoing microscopic far plane was still active. Rejected that measurement, reset projection bounds on load and added a triangle-count sanity check.
 
 Corrected [baseline JSON](evidence/r1/bench.json) on Cloud software WebGL at 588 × 333, 24 samples per path. Style peak 35 calls, 91,372 triangles, p95 491.3 ms. Stress peak 89 calls, 879,134 triangles, p95 3,893 ms. Both had zero resolution drops. This is a reproducible diagnostic baseline below the visual target. Neither it nor subsequent Cloud timings qualify the M5 gate.
+
+## Step 2 · Round 2 · Cutaway and inspection
+
+[Round 1 at f795a3d](evidence/r1/) → [Round 2 stills and clip](evidence/r2/) · [Judge JSON](evidence/r2/judges.json) · [Benchmark before](evidence/r1/bench.json) → [after](evidence/r2/bench.json)
+
+The question for this round was whether an exposed section with anchored labels would let a viewer identify each part. The wafer caliper clears the rim. The die selection leads to angled wiring that slides aside. The switch separates from its neighbors and turns into section, revealing the continuous gate and thin insulator. The stress view preserves 56 films at the left edge of 16 interconnect levels. These are illustrative counts. The conductors are synthetic, with stretched vias and most insulation removed for inspection. Later chapters may be more expensive than this geometry and shading stress case.
+
+The same seed, lock timestamps and viewport sizes were used. Framing and model orientation changed for visibility. This round includes changes to the copper shader, route density, staging and labels together. It cannot isolate a performance gain for any one of those changes. The next performance experiment should hold the artwork fixed.
+
+| Judge | Wafer round 1 → 2 | Stress round 1 → 2 |
+| --- | --- | --- |
+| Visual overall | **7 → 8** | **6 → 7** |
+| Lighting | 7 → 8 | 6 → 7 |
+| Materials | 6 → 7 | 6 → 7 |
+| Composition | 7 → 9 | 6 → 8 |
+| Motion | 7 → 8 | unscored → 7 |
+| Labels | 6 → 9 | 5 → 8 |
+| Atmosphere | 6 → 8 | 6 → 7 |
+| Accuracy | 8 → 9 | 7 → 9 |
+| Clarity, sequence | 7 → 9 | unscored → 9 |
+
+| Locked view | First | Revised | Clarity |
+| --- | --- | --- | --- |
+| Wafer 0 s | [1](evidence/r1/style-wafer.jpg) | [2](evidence/r2/style-wafer.jpg) | 10 → 10 |
+| Pattern 4 s | [1](evidence/r1/style-pattern.jpg) | [2](evidence/r2/style-pattern.jpg) | 8 → 10 |
+| Routing 8 s | [1](evidence/r1/style-routing.jpg) | [2](evidence/r2/style-routing.jpg) | 6 → 9 |
+| FinFET 13 s | [1](evidence/r1/style-fin.jpg) | [2](evidence/r2/style-fin.jpg) | 5 → 9 |
+| Section 16 s | [1](evidence/r1/style-section.jpg) | [2](evidence/r2/style-section.jpg) | 4 → 10 |
+| Compact 0 s | [1](evidence/r1/stack-compact.jpg) | [2](evidence/r2/stack-compact.jpg) | 7 → 9 |
+| Explode 4 s | [1](evidence/r1/stack-explode.jpg) | [2](evidence/r2/stack-explode.jpg) | 7 → 8 |
+| Layers 8 s | [1](evidence/r1/stack-layers.jpg) | [2](evidence/r2/stack-layers.jpg) | 5 → 10 |
+
+Three independent reviews used these stills and the [wafer sequence](evidence/r2/motion.jpg) and [stack sequence](evidence/r2/stack-motion.jpg). The visual review compared them to the supplied Branch frames. Motion scores cover staging and pacing. The [silent review clip](evidence/r2/style.webm) contains 256 sampled frames at 1280 × 720 and 16 fps. The renderer holds the final section for inspection.
+
+**Decision.** Keep this version for M5 testing. No judge score fell. The style study meets the requested overall visual threshold. Materials still score 7. The copper is pale, the wiring reveal around 9.5 s is fast and the final labels arrive late. The separate stress fixture remains visually dense. Individual vias are hard to follow, the insulator strip is explained late and the floor has a visible boundary. No chapter production has begun. The chapter 9 clarity target remains unmeasured until there is a rendered trace.
+
+### Cloud diagnostics
+
+Production build, Headless Chrome 156, SwiftShader, native preset at scale 0.2, 588 × 333 fixed, 24 frames per path. Each column shows round 1 → round 2. Timings are milliseconds unless otherwise indicated.
+
+| Metric | Wafer | Stack |
+| --- | ---: | ---: |
+| Average fps | 3.670 → 8.582 | 0.281 → 0.748 |
+| p50 | 251.5 → 83.9 | 3583.2 → 1354.3 |
+| p95 | 491.3 → 277.5 | 3893.0 → 1515.7 |
+| p99 and worst | 918.4 → 300.2 | 3905.5 → 1557.2 |
+| Frames over 16.7 | 24 → 24 | 24 → 24 |
+| Frames over 33.3 | 24 → 22 | 24 → 24 |
+| Resolution drops | 0 → 0 | 0 → 0 |
+| Peak calls | 35 → 33 | 89 → 89 |
+| Peak triangles | 91,372 → 79,212 | 879,134 → 879,734 |
+| Load including initial compilation | 143.5 → 138.7 | 94.9 → 92.7 |
+| Initial compile | 72.9 → 52.9 | 14.4 → 14.3 |
+
+The stress path pays 600 extra triangles for the changed routing distribution and stays under budget. The environment texture estimate was corrected from 655,360 to 950,272 bytes per scene, including the packed roughness levels of the shared environment. The texture itself is unchanged. This excludes framebuffers and transient allocations. The brief specifies no numerical texture cap. Both scenes load on demand. GPU timer queries were unavailable. Both Cloud runs miss the frame-time thresholds and use a reduced buffer. Neither establishes laptop performance.
+
+The build, both unit checks and the Playwright interaction test passed. Verified all eight stills, VP9 playback through the final frame and clipboard JSON in Chrome with no console errors.
+
+## BENCH NEEDED
+
+**Stop here for the M5 MacBook Air.** Set Low Power Mode to **Never** for the run. Use current Chrome with graphics acceleration enabled, a 60 Hz display, browser zoom at 100% and no DevTools. Close other graphics-heavy tabs. Keep the benchmark tab visible and in front. Leave display scaling alone. The runner requests a fixed 2940 × 1666 WebGL drawing buffer regardless of window size.
+
+For a fresh checkout with GitHub access and Node 22.12+ or Node 24, run the following in Terminal.
+
+```sh
+git clone --branch main https://github.com/adityapandey1221/sand-to-silicon.git
+cd sand-to-silicon
+git rev-parse --short HEAD
+npm ci
+npm run build
+npm run preview -- --port 4173 --strictPort
+```
+
+1. Open [the full benchmark](http://localhost:4173/?bench=1) in Chrome. Let the automatic sequence finish. It warms each scene and measures 960 wafer frames followed by 480 stress frames. A slow run takes longer than the clip.
+2. Choose **Copy results**. Paste the complete JSON back with the commit ID, macOS version and power mode. If either entry has `hidden: true`, `fullTest: false` or the wrong resolution, repeat in a foreground tab.
+3. For diagnosis only, [wafer alone](http://localhost:4173/?bench=1&chapter=2) and [stack alone](http://localhost:4173/?bench=1&chapter=4) isolate the paths. [Fast preset](http://localhost:4173/?bench=1&preset=fast&scale=1) disables MSAA. [Half resolution](http://localhost:4173/?bench=1&scale=0.5) checks fill cost. Keep any variant JSON separate from the native report.
+
+Each native result needs p95 ≤ 16.7 ms, worst ≤ 33 ms, zero frames over 33.3 ms and zero resolution drops. Check the 400-call and 1.5M-triangle budgets separately. The test measures the WebGL path with a progress indicator. Normal playback controls, SVG annotations and pointer picking are outside the timed path. Only the main forward pass runs. Other GPU fields are null. Chrome may withhold timer queries, in which case use frame times. The clip is a fixed-time capture and cannot establish playback speed.

@@ -80,3 +80,19 @@ h2{margin-top:0;letter-spacing:-.04em;font-weight:550}
  header{padding-block:10px} #copy{font-size:12px;margin-bottom:10px} h1{font-size:33px;margin:8px 0}
  #zoom{font-size:12px;padding:8px 12px} #gesture{display:none} #play{height:36px;width:36px}
 }
+#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 3px #000)}
+#leaders path{stroke:#c0faff;stroke-width:1.3;fill:none}
+#leaders circle{stroke:#112e39;fill:#a4f8ff}
+#leaders text{fill:#efffff;font-size:clamp(13px,1.06vw,18px);font-weight:570;paint-order:stroke;stroke:#0c141d;stroke-width:3;stroke-linejoin:round}
+#chapter{white-space:nowrap}
+#tag{white-space:nowrap;top:14.5%;text-shadow:0 1px 6px black}
+#gesture{left:6.3vw;right:auto;bottom:19%}
+#dimension{font-size:clamp(11px,1vw,15px)}
+@media(min-aspect-ratio:1.12){
+ .shade{background:linear-gradient(90deg,rgba(4,8,14,.96) 0%,rgba(5,9,15,.87) 26%,transparent 46%),linear-gradient(0deg,#060a10 0%,#060a10cc 9%,transparent 26%,transparent 76%,#060b11e8 96%),radial-gradient(ellipse 76% 75% at 64% 47%,transparent 44%,#0205098c)}
+ #story{width:31%}
+ #copy{line-height:1.52;max-width:min(20.5em,28vw)}
+ #tag{left:6.3%;transform:none;top:17%;font-size:12px;color:#a9c4cf}
+}
+@media(max-aspect-ratio:1.12){#tag{top:76%}}
+@media(max-height:570px){#tag{top:12%;font-size:10px}#gesture{display:none}#chapter{font-size:10px}#markers button{font-size:10px}}

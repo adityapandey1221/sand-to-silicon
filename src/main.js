@@ -1,3 +1,4 @@
+import {annotations} from "./labels.js"
 import "@fontsource-variable/inter"
 import * as T from 'three'
 import {createIcons, Layers3,BookOpen,Maximize,Play,Pause,ScanSearch,Orbit,RotateCcw,X} from 'lucide'
@@ -37,7 +38,7 @@ async function main(){
    await renderer.compileAsync(scene,camera)
    const compileMs=performance.now()-compileStart
    return {scene,steps:mod.steps,draw,dispose:()=>release(scene),compileMs,
-     textureBytes:256*128*8+3*64*4*64*8}
+     textureBytes:256*128*8+3*112*4*64*8}
  }
  await document.fonts.ready
  if(options.bench){
@@ -54,6 +55,7 @@ async function main(){
  }
  const name=options.tests[0],stack=name==='stack'
  const {draw,scene,steps}=await load(name)
+ const annotate=annotations(stack,scene,camera)
  const end=shots[name].seconds
  const slider=$('input'),rail=$('#progress'),play=$('#play')
  $('#mode').href=stack?'/':'?scene=stack'
@@ -62,7 +64,9 @@ async function main(){
  $('#duration').textContent='/ '+fmt(end)
  slider.max=end
  const labels=stack?['Compact','Explode','Section']:['Wafer','Pattern','Wiring','FinFET']
- const markers=steps.map(([t],i)=>{
+ const stop=i=>stack?steps[i]?.[0]:[0,4,8,13][i]
+ const markers=steps.map((_,i)=>{
+   const t=stop(i)
    const btn=document.createElement('button')
    btn.textContent=labels[i];btn.style.left=(100*t/end)+'%'
    btn.onclick=()=>seek(t)
@@ -75,6 +79,7 @@ async function main(){
  function render(time){
    t=Math.min(end,Math.max(0,time))
    draw(t)
+   annotate(t,orbit)
    slider.value=t;rail.style.width=(t/end*100)+'%'
    $('#elapsed').textContent=fmt(t)
    const active=steps.findLastIndex(row=>row[0]<=t)
@@ -88,17 +93,17 @@ async function main(){
      markers.forEach((b,j)=>b.classList.toggle('selected',j===index))
    }
    const dim=$('#dimension')
-   dim.hidden=stack||t>5||Math.abs(orbit.y)>14
+   dim.hidden=stack||t>4.52||Math.abs(orbit.y)>14
    if(!dim.hidden){
      const p=camera.position
      const n=Math.hypot(p.x,p.z)
      bounds.set(p.z/n,0,-p.x/n).project(camera)
      dim.style.width=Math.abs(bounds.x-(camera.aspect<1.12?0:.322))*100+'%'
      bounds.set(p.x/n,0,p.z/n).project(camera)
-     dim.style.top=Math.min(79,50-50*bounds.y+4.6)+'%'
+     dim.style.top=Math.min(83,50-50*bounds.y+3.6)+'%'
    }
    const tag=$('#tag')
-   tag.textContent=stack?'72 layers  ·  Simplified':t>=1.55&&t<5.6?'After fabrication  ·  Time compressed':t>5.6?'Simplified':''
+   tag.textContent=stack?'72 layers  ·  Simplified':t>=1.5&&t<5.6?'After fabrication  ·  Time compressed':t>13.9?'Gate cross-section · Simplified':t>=10.12?'Enlarged switch · Simplified':t>=8.3?'Layers slide aside · Simplified':t>=5.6?'Simplified':''
    if(t>=end&&playing)pause()
  }
  function pause(){playing=false;cancelAnimationFrame(raf);play.ariaLabel='Play'}
@@ -113,7 +118,7 @@ async function main(){
  play.onclick=toggle
  $('#reset').onclick=()=>seek(0)
  $('#speed').onclick=e=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.5:1;e.currentTarget.textContent=speed+'×'}
- $('#zoom').onclick=()=>seek(steps[index+1]?.[0]??0)
+ $('#zoom').onclick=()=>seek(stop(index+1)??0)
  $('#sources').onclick=()=>{pause();$('#info').showModal()}
  $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  slider.oninput=()=>seek(+slider.value)
