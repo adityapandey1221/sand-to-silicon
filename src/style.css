@@ -165,3 +165,16 @@ h2{margin-top:0;letter-spacing:-.04em;font-weight:550}
  .journey #tag{top:14%}
  .journey #zoom{padding:8px 12px}
 }
+.measuring main,.measuring header{pointer-events:none}
+.measuring #status{top:7%;font-size:12px}
+@media(max-aspect-ratio:1.12){
+ .journey #lesson{top:52%;width:min(93vw,43vh)}
+ .journey #lesson:has(#flip:not([hidden])){top:51%;width:min(90vw,40vh)}
+ .journey #markers button:nth-child(6){font-size:0}
+}
+@media(max-height:700px) and (max-aspect-ratio:1.12){
+ .journey #lesson:has(#flip:not([hidden])){top:52%;width:37vh}
+ .journey #lesson:has(#flip:not([hidden])) #flip{left:105%;top:88%;transform:translateX(-100%)}
+ .journey header{padding-block:10px}
+ .journey .brand{font-size:16px;gap:6px}
+}

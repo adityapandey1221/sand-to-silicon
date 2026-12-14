@@ -54,8 +54,8 @@ export async function benchmark(renderer,options,load,progress){
     const resolution=[],samples=[],cost=[],slowFrames=[]
     const start=performance.now()
     // Duration and clip planes belong to this scene only.
-    const {draw,compileMs,textureBytes,dispose}=await load(name)
-    const loadMs=performance.now()-start
+    const {draw,compileMs,textureBytes,dispose,loadStart=start}=await load(name)
+    const loadMs=performance.now()-loadStart
     for(let i=0;i<=8;i++){draw(seconds*i/8);await frame()}
     gl.finish()
     const gpu=timer(gl)
@@ -91,7 +91,7 @@ export async function benchmark(renderer,options,load,progress){
     const timing=stats(samples)
     const calls=peak('calls'),triangles=peak('triangles')
     const target=resolution.length===1&&resolution[0].w===2940&&resolution[0].h===1666
-    report.chapters.push({name,chapter,loadMs:round(loadMs),shaderCompileMs:round(compileMs),
+    report.chapters.push({name,chapter,includesOverlay:name==='journey',loadMs:round(loadMs),shaderCompileMs:round(compileMs),
       frameMs:timing,slowestOver33:slowFrames.sort((a,b)=>b.ms-a.ms).slice(0,8),resolution,drops,calls,triangles,textureBytes,
       gpuMs:await gpu.results(),hidden,atTargetSize:target,
       fullTest:!options.samples&&!hidden&&target,

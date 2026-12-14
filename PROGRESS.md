@@ -223,3 +223,13 @@ New path baseline, 24 samples at 588 × 333 on SwiftShader. 6.106 fps, p50 / p95
 Visual **7** (lighting 7, materials 7, motion 6, composition 8, labels 8, atmosphere 7), accuracy **9**, clarity **8**. The reviewers could follow the historical jump and the eight-ticket draw. The 62.5% bar filled the track. The numbers after attention changed without explanation. Show how two switches lead to a carry and give the GPU a physical location. The new overview is below the visual gate. Keep as comparison evidence and continue before deploying.
 
 The production build, five existing checks and a new Playwright check passed. The new check exercises touch, all 24 stops and the interactive inverter. Review baseline only.
+
+### Overview round 2 · Follow the numbers
+
+[49 timed views](evidence/journey/r2/) · [Reviews](evidence/journey/r2/judges.json) · [Overlay-inclusive sample](evidence/journey/r2/bench.json)
+
+The same pair now goes from attention through an output calculation to the probability chart and ticket draw. The calculation runs in [example.js](src/example.js). New GPU package with nearby memory, highlighted compute unit and a move into the copper wiring. The carry example now shows a pair of switches. Bar lengths use the full probability scale.
+
+Visual 7 → **8** (lighting 8, materials 7, motion 8, composition 8, labels 8, atmosphere 8), accuracy 9 → **9**, clarity 8 → **9**. All three reviewers noticed that at 199 s a nearly closed switch still read 0. The draw caption also spoiled the result while its highlight was still moving. Explain why 1.61 gives five shares. Correct these before release.
+
+The overview benchmark now draws diagrams, captions and the player. At 24 samples on SwiftShader, fps 6.106 → 3.582, p50 / p95 / worst 75.9 / 880.4 / 1,856.4 ms. Load 806.6 ms, compile 286.6 ms. Same 68 sampled calls, 273,928 triangles and no drops. The slowest sample was the sand at 84 s. This run overlapped viewport tests. The scope change and contention prevent attributing the difference to geometry. Keep the fuller measurement because the earlier one omitted much of the experience. Repeat in isolation. Eight tests passed including all 16,560 overview poses within 131 calls and 308,958 triangles before culling.

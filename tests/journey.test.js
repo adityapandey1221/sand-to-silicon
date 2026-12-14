@@ -54,3 +54,36 @@ test('Overview follows one question in both directions and preserves standalone 
    assert.deepEqual(errors,[])
  }finally{await b.close();server.httpServer.close()}
 })
+
+test('The mixed row produces five of eight tickets for sand',async()=>{
+ const {context,probabilities,tickets,draw,scores}=await import('../src/example.js')
+ assert.deepEqual(context,[1,2])
+ assert.equal(scores[3].toFixed(2),'1.61')
+ assert.deepEqual(probabilities.map(p=>Number((p*100).toFixed(1))),[12.5,12.5,12.5,62.5])
+ assert.deepEqual(tickets,[0,1,2,3,3,3,3,3])
+ assert.equal(tickets[draw],3)
+})
+
+test('Overview stays inside geometry limits at every native pose',async()=>{
+ const {setup}=await import('../src/journey.js')
+ const {Scene,PerspectiveCamera,DoubleSide}=await import('three')
+ const scene=new Scene(),camera=new PerspectiveCamera(36,2940/1666,.01,100)
+ const {pose}=setup(scene,camera)
+ const count=shots.journey.seconds*60
+ let maxCalls=0,maxTriangles=0
+ for(let i=0;i<count;i++){
+   pose(shots.journey.seconds*i/(count-1),{x:0,y:0})
+   let calls=0,triangles=0
+   scene.traverseVisible(o=>{
+     if(!o.isMesh&&!o.isSprite)return
+     const g=o.geometry
+     const passes=o.material.transparent&&o.material.side===DoubleSide&&!o.material.forceSinglePass?2:1
+     triangles+=passes*(o.isInstancedMesh?o.count:1)*(g.index??g.attributes.position).count/3
+     calls+=passes
+   })
+   maxCalls=Math.max(maxCalls,calls)
+   maxTriangles=Math.max(maxTriangles,triangles)
+ }
+ console.log('Overview pre-cull bound',count,'poses',maxCalls,'calls',maxTriangles,'triangles')
+ assert(maxCalls<=400&&maxTriangles<=1500000)
+})

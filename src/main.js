@@ -45,8 +45,8 @@ async function main(){
      textureBytes:256*128*8+3*112*4*64*8}
  }
  await document.fonts.ready
- if(options.bench){
-   const results=await benchmark(renderer,options,load,(name,k)=>status.textContent='Measuring '+name+' · '+Math.floor(k*100)+'%')
+ async function measure(loader){
+   const results=await benchmark(renderer,options,loader,(name,k)=>status.textContent='Measuring '+name+' · '+Math.floor(k*100)+'%')
    status.hidden=true
    $('textarea').value=JSON.stringify(results,null,2)
    $('#copyResults').onclick=async e=>{
@@ -57,8 +57,12 @@ async function main(){
    console.log(JSON.stringify(results))
    return
  }
+ if(options.bench&&options.tests[0]!=='journey')return measure(load)
+ const started=performance.now()
  const name=options.tests[0],stack=name==='stack',journey=name==='journey',chapter=name==='quartz'||journey
- const {draw,scene,steps,labels:callouts,stageName,sources,sections,location:sceneTime,diagram}=await load(name)
+ const loaded=await load(name)
+ const {draw,scene,steps,labels:callouts,stageName,sources,sections,location:sceneTime,diagram,gpuLabels}=loaded
+ const labelGPU=journey&&annotations(false,scene,camera,gpuLabels)
  const annotate=annotations(stack,scene,camera,callouts)
  const deviceLabels=journey&&annotations(false,scene,camera)
  const lesson=$('#lesson'),drawing=$('#lesson svg'),flip=$('#flip')
@@ -87,18 +91,20 @@ async function main(){
    const t=stop(i)
    const btn=document.createElement('button')
    btn.textContent=labels[i];btn.style.left=(100*t/end)+'%'
-   btn.onclick=()=>seek(t)
+   btn.onclick=()=>seek(journey&&t?anchors[steps.findIndex(s=>s[0]===t)]:t)
    $('#markers').append(btn)
    return btn
  })
  let t=0,speed=1,playing=false,last=0,index=-1,raf=0
+ let diagramKey=''
  const bounds=new T.Vector3()
  const hit=new T.Raycaster(),mouse=new T.Vector2(),tip=$('#tip')
  function render(time){
    t=Math.min(end,Math.max(0,time))
    draw(t)
    const [kind,local]=journey?sceneTime(t):[name,t]
-   if(kind==='style'&&journey)deviceLabels(local,orbit)
+   if(kind==='gpu')labelGPU(local,orbit)
+   else if(kind==='style'&&journey)deviceLabels(local,orbit)
    else if(kind==='diagram')$('#leaders').replaceChildren()
    else annotate(local,orbit)
    slider.value=t;rail.style.width=(t/end*100)+'%'
@@ -128,17 +134,21 @@ async function main(){
      lesson.hidden=!chart
      $('#gesture').hidden=chart
      if(chart){
-       drawing.innerHTML=diagram(id,t-at)
-       drawing.setAttribute('aria-label',title+' · '+drawing.textContent)
+       const key=id+(id==='bit'?Number(t>=190):Math.round(Math.min(6,t-at)*60))
+       if(key!==diagramKey){
+         diagramKey=key
+         drawing.innerHTML=diagram(id,t-at)
+         drawing.setAttribute('aria-label',title+' · '+drawing.textContent)
+       }
        flip.hidden=id!=='bit'
        if(!flip.hidden)flip.textContent=t<190?'Set input to 1':'Set input to 0'
      }
      // Dissolve between time periods. Keep the wafer at the same screen
      // position when the two camera paths meet.
-     const edge=Math.min(...[9,71,82,183,264].map(x=>Math.abs(t-x)))
-     canvas.style.opacity=chart?0:.1+.9*ramp(0,.8,edge)
+     const edge=Math.min(...[9,59,71,82,183,264].map(x=>Math.abs(t-x)))
+     canvas.style.opacity=chart?0:.48+.52*ramp(0,.8,edge)
      $('#leaders').style.opacity=canvas.style.opacity
-     lesson.style.opacity=.45+.55*ramp(0,.6,edge)
+     lesson.style.opacity=.74+.26*ramp(0,.6,edge)
    }
    const dim=$('#dimension')
    dim.hidden=journey||stack||(chapter?t<80.5||t>82.5:t>4.52)||Math.abs(orbit.y)>14
@@ -154,6 +164,13 @@ async function main(){
    tag.textContent=chapter?stageName(t):stack?'72 layers  ·  Simplified':t>=1.5&&t<5.6?'After fabrication  ·  Time compressed':t>13.9?'Gate cross-section · Simplified':t>=10.12?'Enlarged switch · Simplified':t>=8.3?'Layers slide aside · Simplified':t>=5.6?'Simplified':''
    if(t>=end&&playing)pause()
  }
+ // Include the instructional overlays in overview measurements. Preserve
+ // the original WebGL-only measurements on standalone chapter paths.
+ if(options.bench){
+   $('main').hidden=false
+   document.body.classList.add('measuring')
+   return measure(async()=>({...loaded,draw:render,loadStart:started}))
+ }
  function pause(){playing=false;cancelAnimationFrame(raf);play.ariaLabel='Play'}
  function seek(time){pause();tip.style.display='none';orbit.x=orbit.y=0;render(time)}
  function tick(now){const dt=(now-last)/1000;last=now;render(t+speed*dt);if(playing)raf=requestAnimationFrame(tick)}
@@ -167,7 +184,7 @@ async function main(){
  $('#reset').onclick=()=>seek(0)
  $('#speed').onclick=e=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.5:1;e.currentTarget.textContent=speed+'×'}
  flip.onclick=()=>seek(t<190?192:185)
- const anchors=journey?steps.map(([at],i)=>i===0?0:at+Math.min(3,((steps[i+1]?.[0]??end)-at)*.5)):shots[name].locks.map(v=>v[0]).filter(a=>a<end)
+ const anchors=journey?steps.map(([at,,,,,id],i)=>i===0?0:at+(id&&id!=='bit'?7:Math.min(3,((steps[i+1]?.[0]??end)-at)*.5))):shots[name].locks.map(v=>v[0]).filter(a=>a<end)
  $('#zoom').onclick=()=>seek(journey?anchors[index+1]??0:chapter?anchors.find(a=>a>t+.01)??0:stop(index+1)??0)
  $('#back').onclick=()=>seek(journey?anchors[index-1]??0:anchors.findLast(a=>a<t-.01)??0)
  $('#sources').onclick=()=>{pause();$('#info').showModal()}

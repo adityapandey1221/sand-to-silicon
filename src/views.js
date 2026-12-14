@@ -20,7 +20,7 @@ export const shots = {
 // Narrative locks share the original clocks where we revisit a physical model.
 shots.journey={chapter:0,seconds:276,locks:[
  [0,'ask'],[7,'question'],[11,'network'],[17,'receive'],[22,'pieces'],[29,'ids'],[34,'lookup'],[41,'values'],
- [48,'clues'],[55,'mix'],[61,'parallel'],[68,'processor'],[72,'wires'],[80,'switch'],
+ [48,'clues'],[55,'mix'],[61,'parallel'],[65,'memory'],[68,'processor'],[72,'wires'],[80,'switch'],
  ...shots.quartz.locks.map(([t,key])=>[82+t,'make-'+key]),
  ...shots.style.locks.slice(1).map(([t,key])=>[165+t,'chip-'+key]),
  [185,'low'],[192,'high'],[199,'ones'],[207,'carry'],[213,'products'],[222,'sum'],[228,'scores'],[235,'chances'],

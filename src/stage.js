@@ -53,8 +53,7 @@ export function lighting(scene){
    light.position.set(x,y,z);scene.add(light)
  }
 }
-export function cameraPath(camera,name,t,orbit,radius,centerY=0,extraElevation=0){
- const keys=shots[name].locks
+export function cameraPath(camera,name,t,orbit,radius,centerY=0,extraElevation=0,keys=shots[name].locks){
  let i=1
  while(i<keys.length-1&&t>keys[i][0])i++
  const from=keys[i-1],to=keys[i],f=ramp(from[0],to[0],t)

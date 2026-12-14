@@ -1,0 +1,5 @@
+{
+ "visual":{"overall":8,"lighting":8,"materials":7,"motion":8,"composition":8,"labels":8,"atmosphere":8,"issues":["Switch timing","Draw revealed early","GPU near rail at 65s","Faceted quartz, bright slices"]},
+ "accuracy":{"overall":9,"errors":["At 199 s first switch appears closed but input still reads 0"],"notes":["Weighted sum, score, softmax and tickets agree","Switch pair is the carry condition only"]},
+ "clarity":{"overall":9,"issues":["Switch states versus 1+1","How does 1.61 become five shares?","ID 3 announced while another ticket is highlighted"]}
+}

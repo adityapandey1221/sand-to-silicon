@@ -1,3 +1,4 @@
+import {rows,weighted,context,attention,scores,weights,probabilities,draw,tickets} from './example.js'
 import {ramp} from './stage.js'
 
 // A 640 × 408 drawing surface. All motion is a function of local time,
@@ -29,32 +30,26 @@ function network(p,back){
 }
 function tokens(kind,p){
  const row=kind==='rows',mix=kind==='attention'
+ if(mix){
+   return label(149,40,'Values')+label(473,40,'Contribution')+repeat(3,i=>{
+     const y=100+81*i,c=i===1?gold:ice
+     return text(67,y+8,pieces[i],22,c)+text(188,y+8,'['+rows[i].join(', ')+']',26)+
+       text(313,y+8,'× '+(attention[i]*100)+'%',25,c)+
+       appear(p,i*.18,box(482,y,'['+weighted[i].join(', ')+']',c,155))
+   })+path('M390 310H577')+text(366,270,'+',24)+
+   label(225,366,'Clues mixed together')+appear(p,.7,box(482,358,'['+context.join(', ')+']',gold,155))
+ }
  return text(320,46,'A grain of',36)+repeat(3,i=>{
    const x=126+i*194,c=i===1?gold:ice
    let s=box(x,126,pieces[i],c)
-   if(mix){
-     const amount=i===1?50:25
-     return s+label(x,203,amount+'%',c)+path(`M${x} 224Q${x} 266 320 290`,c,amount/5)+
-       dot(x+(320-x)*p*p,224+84*p-18*p*p,amount/6,c)
-   }
-   s+=path(`M${x} 164v42`,line)+lamp(x,165+p*40,c)+text(x,244,'ID '+i,27,c)
-   if(row){
-     const values=[[2,0],[0,2],[2,0]][i]
-     s+=repeat(2,j=>rect(x-66+j*68,269,64,58,c,'#102334',6)+text(x-32+j*68,307,values[j],26))
-   }
+   s+=path(`M${x} 164v42`,line)+lamp(x,165+p*40,c)+appear(row?1:p,i*.25,text(x,244,'ID '+i,27,c))
+   if(row)s+=appear(p,i*.25,repeat(2,j=>rect(x-66+j*68,269,64,58,c,'#102334',6)+text(x-32+j*68,307,rows[i][j],26)))
    return s
- })+(mix?box(320,327,'Mixed clues',ice,236):row?label(320,375,'Two values per piece'):label(320,332,'␣ marks a space before the word'))
+ })+(row?label(320,375,'Two values per piece'):label(320,332,'␣ marks a space before the word'))
 }
-function processor(p){
- return repeat(20,i=>{
-   const y=76+i*13.4,d=Math.abs(9.5-i)*6
-   return path(`M18 ${y-d+60}H92L144 ${y}H496L548 ${y+d-60}H622`,i%4?line:ice,1.5)
- })+rect(145,24,350,354,line,'#122334',16)+rect(154,32,332,336,ice,'url(#slab)',12)+
- repeat(12,i=>repeat(12,j=>{
-   const lit=(i+j+Math.floor(12*p))%5===0
-   return rect(177+24*j,58+24*i,21,21,lit?ice:'#45718a',lit?'#419dad':'#133247',3)
- }))+rect(241,162,158,80,gold,'#091725',7)+text(320,215,'GPU',39,gold,630)+
- label(320,398,'Many calculations in parallel',muted)
+function appear(p,start,body){
+ const opacity=ramp(start,start+.24,p)
+ return `<g opacity="${opacity}" transform="translate(0 ${12*(1-opacity)})">${body}</g>`
 }
 function inverter(high){
  const top=high?line:ice,bottom=high?gold:line
@@ -71,32 +66,39 @@ function inverter(high){
  label(537,139,'Output')+box(537,205,high?'0':'1',high?gold:ice,133)+lamp(317,205,high?gold:ice)
 }
 function addition(p){
- return label(214,54,'Twos')+label(410,54,'Ones')+path('M312 70V362')+
- text(410,128,'1',50)+text(410,201,'1',50)+text(106,201,'+',45)+path('M94 225H531',muted,3)+
- box(214,292,'1',gold)+box(410,292,'0',ice)+
- path('M393 249Q312 167 233 249M233 230V249H252',gold,3)+
- dot(393-160*p,249-164*p*(1-p),6,gold)+label(214,373,'Carry',gold)+label(410,373,'Sum',ice)
+ const carry=p>.52
+ return label(305,34,'Both switches must close')+
+   path('M85 89H173M248 89H355M430 89H495',ice,4)+
+   repeat(2,i=>{
+      const x=173+182*i,k=ramp(.04+i*.25,.23+i*.25,p)
+      return dot(x,89,7,ice)+dot(x+75,89,7,ice)+path(`M${x} 89l${60+15*k} ${-34+34*k}`,ice,5)+text(x+37,132,k===1?'1':'0',22,ice)
+   })+dot(509,89,12,carry?gold:line)+text(564,97,carry?'1':'0',25,carry?gold:muted)+
+   path('M78 164H555')+
+   text(318,220,'1 + 1',37)+appear(p,.48,path('M310 238Q256 236 222 278M222 255V278H246',gold,3))+
+   appear(p,.58,box(212,317,'1',gold)+box(416,317,'0',ice))+
+   label(212,392,'Twos · carry',gold)+label(416,392,'Ones',ice)
 }
 function multiply(p){
- return label(320,42,'Values from the text',ice)+
+ return label(116,79,'Our mix',ice)+label(116,185,'Weights',gold)+
  repeat(2,i=>{
-   const x=211+218*i
-   return box(x,98,i?'1':'2')+text(x,163,'×',29,muted)+box(x,212,i?'2':'3',gold)+
-   path(`M${x} 249V307`)+lamp(x,251+55*p)+text(x,349,i?'2':'6',37,white)
- })+label(526,169,'Weights ↓',gold)+text(320,349,'+',33)+text(510,349,'= 8',37,ice)
+   const x=281+206*i,w=weights[3][i]
+   return box(x,72,context[i])+text(x,133,'×',26,muted)+box(x,179,w.toFixed(2),gold)+
+   path(`M${x} 218V253`)+lamp(x,218+35*p)+appear(p,i*.16,text(x,294,(context[i]*w).toFixed(2),33,white))
+ })+text(384,292,'+',32)+path('M194 322H570')+label(116,377,'“ sand”',gold)+
+ appear(p,.64,text(384,381,'Score ≈ '+scores[3].toFixed(2),36,gold))
 }
 function chances(p,pick){
- if(!pick)return label(148,39,'Next piece')+label(467,39,'Chance')+
+ if(!pick)return label(94,42,'Piece')+label(214,42,'Score')+label(444,42,'Chance')+
    repeat(4,i=>{
-     const y=100+78*i,c=i===3?gold:ice,w=i===3?267:53.4
-     return text(125,y+9,pieces[i],30,c)+rect(224,y-10,268,20,'none','#233547',5)+
-       rect(224,y-10,w,20,'none',c,5)+text(553,y+9,i===3?'62.5%':'12.5%',24,c)
-   })
- return text(320,49,'8 equally likely tickets',29)+repeat(8,i=>{
-   const x=50+(i%4)*140,y=82+Math.floor(i/4)*106,chosen=i===5
+     const y=100+78*i,c=i===3?gold:ice,w=236*probabilities[i]
+     return text(96,y+9,pieces[i],26,c)+text(214,y+9,i===3?'≈ 1.61':'0',24)+rect(282,y-10,236,20,'none','#233547',5)+
+       appear(p,.08*i,rect(282,y-10,w,20,'none',c,5)+text(576,y+9,(probabilities[i]*100).toFixed(1)+'%',23,c))
+   })+appear(p,.69,label(412,399,'Total · 100%'))
+ return text(320,49,'8 equally likely tickets',29)+repeat(tickets.length,i=>{
+   const x=50+(i%4)*140,y=82+Math.floor(i/4)*106,chosen=i===(p===1?draw:Math.floor(p*13)%8)
    return rect(x,y,120,86,chosen?gold:line,chosen?'#55331c':'url(#slab)',10)+
-   text(x+60,y+52,pieces[Math.min(i,3)],24,i<3?muted:gold)
- })+path('M250 284V310H320V330',gold,3)+lamp(250+70*p,310,gold)+text(320,374,'ID 3  →  “ sand”',32,gold)
+   text(x+60,y+52,pieces[tickets[i]],24,i<3?muted:gold)
+ })+appear(p,.75,path('M250 284V310H320V330',gold,3)+lamp(320,310,gold)+text(320,374,'ID 3  →  “ sand”',32,gold))
 }
 export function diagram(kind,elapsed){
  const p=ramp(0,6,elapsed)
@@ -104,7 +106,6 @@ export function diagram(kind,elapsed){
  switch(kind){
    case 'send':case 'return':body=network(p,kind==='return');break
    case 'tokens':case 'rows':case 'attention':body=tokens(kind,p);break
-   case 'gpu':body=processor(p);break
    case 'bit':body=inverter(elapsed>=7);break
    case 'add':body=addition(p);break
    case 'multiply':body=multiply(p);break
