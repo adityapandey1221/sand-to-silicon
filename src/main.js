@@ -28,7 +28,7 @@ async function main(){
  const orbit={x:0,y:0}
  async function load(name){
    camera.near=.01;camera.far=100
-   const mod=await (name==='quartz'?import('./quartz.js'):name==='style'?import('./style.js'):import('./stack.js'))
+   const mod=await (name==='journey'?import('./journey.js'):name==='quartz'?import('./quartz.js'):name==='style'?import('./style.js'):import('./stack.js'))
    const scene=new T.Scene()
    lighting(scene)
    const {pose,...presentation}=mod.setup(scene,camera)
@@ -57,9 +57,11 @@ async function main(){
    console.log(JSON.stringify(results))
    return
  }
- const name=options.tests[0],stack=name==='stack',chapter=name==='quartz'
- const {draw,scene,steps,labels:callouts,stageName,sources}=await load(name)
+ const name=options.tests[0],stack=name==='stack',journey=name==='journey',chapter=name==='quartz'||journey
+ const {draw,scene,steps,labels:callouts,stageName,sources,sections,location:sceneTime,diagram}=await load(name)
  const annotate=annotations(stack,scene,camera,callouts)
+ const deviceLabels=journey&&annotations(false,scene,camera)
+ const lesson=$('#lesson'),drawing=$('#lesson svg'),flip=$('#flip')
  const end=shots[name].seconds
  const slider=$('input'),rail=$('#progress'),play=$('#play')
  $('#mode').href=chapter||stack?'?scene=style':'?scene=stack'
@@ -72,9 +74,16 @@ async function main(){
    document.title='Quartz to a mirror · Sand to Silicon'
    $('#fact').hidden=false
  }
- const labels=chapter?steps.map(s=>s[3]):stack?['Compact','Explode','Section']:['Wafer','Pattern','Wiring','FinFET']
- const stop=i=>stack||chapter?steps[i]?.[0]:[0,4,8,13][i]
- const markers=steps.map((_,i)=>{
+ if(journey){
+   document.body.classList.add('journey')
+   document.title='How does ChatGPT answer? · Sand to Silicon'
+   $('#mode').href='?chapter=1'
+   $('#mode span').textContent=$('#mode').ariaLabel='Quartz chapter'
+   $('#copy').setAttribute('aria-live','polite')
+ }
+ const labels=journey?sections.map(s=>s[1]):chapter?steps.map(s=>s[3]):stack?['Compact','Explode','Section']:['Wafer','Pattern','Wiring','FinFET']
+ const stop=i=>journey?sections[i][0]:stack||chapter?steps[i]?.[0]:[0,4,8,13][i]
+ const markers=labels.map((_,i)=>{
    const t=stop(i)
    const btn=document.createElement('button')
    btn.textContent=labels[i];btn.style.left=(100*t/end)+'%'
@@ -88,7 +97,10 @@ async function main(){
  function render(time){
    t=Math.min(end,Math.max(0,time))
    draw(t)
-   annotate(t,orbit)
+   const [kind,local]=journey?sceneTime(t):[name,t]
+   if(kind==='style'&&journey)deviceLabels(local,orbit)
+   else if(kind==='diagram')$('#leaders').replaceChildren()
+   else annotate(local,orbit)
    slider.value=t;rail.style.width=(t/end*100)+'%'
    $('#elapsed').textContent=fmt(t)
    const active=steps.findLastIndex(row=>row[0]<=t)
@@ -96,21 +108,40 @@ async function main(){
      index=active
      const [,title,desc]=steps[index]
      $('h1').textContent=title;$('#copy').textContent=desc
-     $('#number').textContent='0'+(index+1)+' / 0'+steps.length
-     $('#category').textContent=chapter?'Quartz to a mirror':stack?'Layer study':'Silicon study'
+     $('#number').textContent=String(index+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0')
+     $('#category').textContent=journey?steps[index][3]:chapter?'Quartz to a mirror':stack?'Layer study':'Silicon study'
      $('#zoom span').textContent=index===steps.length-1?'Back to start':stack?'Next view':'Zoom in a level'
      if(chapter){
        $('#fact').textContent=steps[index][4]
        $('#references').innerHTML=sources(index)
      }
-     markers.forEach((b,j)=>b.classList.toggle('selected',j===index))
+     const selected=journey?sections.findLastIndex(([at])=>at<=t):index
+     markers.forEach((b,j)=>b.classList.toggle('selected',j===selected))
    }
    if(chapter){
      $('#back').hidden=t<.01
-     $('#zoom span').textContent=t>=81?'Back to start':'Next view'
+     $('#zoom span').textContent=journey?(index===steps.length-1?'Back to start':t<9?'Follow the question':'Next step'):t>=81?'Back to start':'Next view'
+   }
+   if(journey){
+     const [at,title,,,,id]=steps[index]
+     const chart=kind==='diagram'
+     lesson.hidden=!chart
+     $('#gesture').hidden=chart
+     if(chart){
+       drawing.innerHTML=diagram(id,t-at)
+       drawing.setAttribute('aria-label',title+' · '+drawing.textContent)
+       flip.hidden=id!=='bit'
+       if(!flip.hidden)flip.textContent=t<190?'Set input to 1':'Set input to 0'
+     }
+     // Dissolve between time periods. Keep the wafer at the same screen
+     // position when the two camera paths meet.
+     const edge=Math.min(...[9,71,82,183,264].map(x=>Math.abs(t-x)))
+     canvas.style.opacity=chart?0:.1+.9*ramp(0,.8,edge)
+     $('#leaders').style.opacity=canvas.style.opacity
+     lesson.style.opacity=.45+.55*ramp(0,.6,edge)
    }
    const dim=$('#dimension')
-   dim.hidden=stack||(chapter?t<80.5||t>82.5:t>4.52)||Math.abs(orbit.y)>14
+   dim.hidden=journey||stack||(chapter?t<80.5||t>82.5:t>4.52)||Math.abs(orbit.y)>14
    if(!dim.hidden){
      const p=camera.position
      const n=Math.hypot(p.x,p.z)
@@ -135,26 +166,53 @@ async function main(){
  play.onclick=toggle
  $('#reset').onclick=()=>seek(0)
  $('#speed').onclick=e=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.5:1;e.currentTarget.textContent=speed+'×'}
- const anchors=shots[name].locks.map(v=>v[0]).filter(a=>a<end)
- $('#zoom').onclick=()=>seek(chapter?anchors.find(a=>a>t+.01)??0:stop(index+1)??0)
- $('#back').onclick=()=>seek(anchors.findLast(a=>a<t-.01)??0)
+ flip.onclick=()=>seek(t<190?192:185)
+ const anchors=journey?steps.map(([at],i)=>i===0?0:at+Math.min(3,((steps[i+1]?.[0]??end)-at)*.5)):shots[name].locks.map(v=>v[0]).filter(a=>a<end)
+ $('#zoom').onclick=()=>seek(journey?anchors[index+1]??0:chapter?anchors.find(a=>a>t+.01)??0:stop(index+1)??0)
+ $('#back').onclick=()=>seek(journey?anchors[index-1]??0:anchors.findLast(a=>a<t-.01)??0)
  $('#sources').onclick=()=>{pause();$('#info').showModal()}
  $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  slider.oninput=()=>seek(+slider.value)
- addEventListener('wheel',e=>{if(!$('#info').open)seek(t+e.deltaY*(chapter?.009:.004))},{passive:true})
+ addEventListener('wheel',e=>{
+   if($('#info').open||e.ctrlKey)return
+   const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1
+   seek(t+e.deltaY*unit*(journey?.017:chapter?.009:.004))
+ },{passive:true})
+ // A vertical swipe anywhere on the stage scrubs the same clock as
+ // the wheel. A horizontal drag orbits without advancing the story.
+ let touch=null
+ addEventListener('touchstart',e=>{
+   touch=null
+   if($('#info').open||e.touches.length!==1||e.target.closest('button,a,input,dialog'))return
+   const finger=e.touches[0]
+   touch={x:finger.clientX,y:finger.clientY,t,az:orbit.x}
+ },{passive:true})
+ addEventListener('touchmove',e=>{
+   if(!touch||e.touches.length!==1)return
+   const dx=e.touches[0].clientX-touch.x,dy=e.touches[0].clientY-touch.y
+   if(!touch.axis&&Math.max(Math.abs(dx),Math.abs(dy))>5)touch.axis=Math.abs(dy)>Math.abs(dx)?'time':'orbit'
+   if(touch.axis==='time')seek(touch.t-dy*23/innerHeight)
+   if(touch.axis==='orbit'&&lesson.hidden){pause();orbit.x=touch.az-dx*.28;render(t)}
+ },{passive:true})
  addEventListener('keydown',e=>{
    if($('#info').open||e.target.closest('input,button,a'))return
-   if(e.code==='Space')toggle()
+   if(e.code==='Space'){e.preventDefault();toggle()}
+   if(e.key==='ArrowDown'||e.key==='PageDown')$('#zoom').click()
+   if(e.key==='ArrowUp'||e.key==='PageUp')$('#back').click()
+   if(e.key==='Home')seek(0)
+   if(e.key==='End')seek(end)
    if(e.key==='ArrowRight')seek(t+.5)
    if(e.key==='ArrowLeft')seek(t-.5)
  })
  let drag=null
  canvas.onpointerdown=e=>{
+   if(e.pointerType==='touch'||!lesson.hidden)return
    pause();canvas.setPointerCapture(e.pointerId)
    drag=[e.clientX,e.clientY,orbit.x,orbit.y];tip.style.display='none'
  }
  canvas.onlostpointercapture=()=>{drag=null}
  canvas.onpointermove=e=>{
+   if(e.pointerType==='touch'||!lesson.hidden)return
    if(drag){
      orbit.x=drag[2]-(e.clientX-drag[0])*.28
      orbit.y=drag[3]+(e.clientY-drag[1])*.24

@@ -17,12 +17,23 @@ export const shots = {
     [0,'compact',35,31,4.8],[4,'explode',12,9,3.9],[8,'layers',-26,13,3.7]
   ]}
 }
+// Narrative locks share the original clocks where we revisit a physical model.
+shots.journey={chapter:0,seconds:276,locks:[
+ [0,'ask'],[7,'question'],[11,'network'],[17,'receive'],[22,'pieces'],[29,'ids'],[34,'lookup'],[41,'values'],
+ [48,'clues'],[55,'mix'],[61,'parallel'],[68,'processor'],[72,'wires'],[80,'switch'],
+ ...shots.quartz.locks.map(([t,key])=>[82+t,'make-'+key]),
+ ...shots.style.locks.slice(1).map(([t,key])=>[165+t,'chip-'+key]),
+ [185,'low'],[192,'high'],[199,'ones'],[207,'carry'],[213,'products'],[222,'sum'],[228,'scores'],[235,'chances'],
+ [241,'tickets'],[249,'sample'],[254,'stream'],[261,'screen'],[265,'word'],[276,'answer']
+]}
 export function settings(query) {
   const q = new URLSearchParams(query)
-  const name = q.get('scene') || Object.keys(shots).find(k=>shots[k].chapter===Number(q.get('chapter')))
-  if ((q.has('chapter')||q.has('scene')) && !Object.hasOwn(shots,name)) throw Error('Available tests are chapter 1 (quartz), 2 (style) and 4 (stack).')
+  const name = q.get('scene') || (q.has('chapter')&&Object.keys(shots).find(k=>shots[k].chapter===Number(q.get('chapter'))))
+  if ((q.has('chapter')||q.has('scene')) && !Object.hasOwn(shots,name)) throw Error('Available tests are the journey, chapter 1 (quartz), 2 (style) and 4 (stack).')
   const number = (key,base,lo,hi)=>Math.max(lo,Math.min(hi,Number(q.get(key))||base))
-  return {tests:name?[name]:q.has('view')&&shots.style.locks.some(l=>l[1]===q.get('view'))?['style']:['quartz','style','stack'], seed, preset:q.get('preset')||'native',
+  const single=name||Object.keys(shots).find(k=>shots[k].locks.some(l=>l[1]===q.get('view')))
+  const tests=single?[single]:q.get('bench')==='1'?['quartz','style','stack']:q.has('t')?['quartz']:['journey']
+  return {tests,seed, preset:q.get('preset')||'native',
     scale:number('scale',1,.1,2),samples:Math.floor(number('samples',0,0,3000)),bench:q.get('bench')==='1'}
 }
 export function random() {

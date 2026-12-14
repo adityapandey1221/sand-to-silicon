@@ -129,3 +129,39 @@ h2{margin-top:0;letter-spacing:-.04em;font-weight:550}
  .quartz #back{width:33px;height:33px}
  .quartz h1{font-size:32px;margin:12px 0}
 }
+
+#lesson{position:absolute;top:48%;left:67%;width:min(53vw,85vh);transform:translate(-50%,-50%);text-anchor:middle;pointer-events:none}
+#lesson:before{content:'';position:absolute;inset:-18%;background:radial-gradient(ellipse,#1227399c,transparent 70%);z-index:-1}
+#lesson svg{width:100%;overflow:visible;display:block}
+#flip{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);background:#0a1f2c;border:1px solid #65c8df;padding:10px 18px;border-radius:32px;white-space:nowrap;color:var(--cyan)}
+.journey h1{font-size:clamp(33px,3.85vw,84px);text-wrap:balance}
+.journey #fact{font-size:clamp(14px,1.29vw,22px);color:#b6f5ff;margin-bottom:2.5vh}
+.journey #copy{max-width:30em;width:100%;text-wrap:pretty}
+.journey #gesture{bottom:16%}
+.journey #chapter{letter-spacing:.09em}
+@media(max-aspect-ratio:1.12){
+ #lesson{top:53.5%;left:50%;width:min(93vw,46vh)}
+ .journey #story{top:10.5%}
+ .journey #fact{font-size:14px}
+ .journey #copy{line-height:1.38}
+ .journey h1{font-size:min(8.3vw,4.5vh);margin:7px 0}
+ .journey #tag{top:71%}
+ .journey #zoom,.journey #back:not([hidden]){top:64vh}
+ .journey #markers button{font-size:9px}
+ #flip{font-size:12px;top:100%;padding:6px 13px}
+}
+@media(max-aspect-ratio:1.12) and (max-height:740px){
+ .journey #copy{font-size:13px}
+ .journey #fact{font-size:12px}
+ .journey #tag{top:70%}
+ #lesson{top:54%;width:41vh}
+ .journey #zoom,.journey #back:not([hidden]){top:62vh}
+}
+@media(min-aspect-ratio:1.12) and (max-height:720px){
+ .journey #gesture{display:none}
+ .journey #story{top:49%}
+ .journey h1{font-size:min(3.7vw,6vh);margin:12px 0}
+ .journey #copy{font-size:clamp(12px,2.2vh,15px)}
+ .journey #tag{top:14%}
+ .journey #zoom{padding:8px 12px}
+}

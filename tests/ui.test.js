@@ -51,7 +51,7 @@ test('Chapter 1 inspection stops, stage clocks, sources and mobile playback',asy
  try{
    const page=await b.newPage({viewport:{width:1104,height:621}})
    const errors=observe(page)
-   await page.goto('http://127.0.0.1:4192/')
+   await page.goto('http://127.0.0.1:4192/?chapter=1')
    await page.waitForFunction(()=>window.study!==undefined)
    const seek=t=>page.evaluate(t=>window.study.seek(t),t)
    assert.equal(await page.textContent('h1'),'Quartz sand')

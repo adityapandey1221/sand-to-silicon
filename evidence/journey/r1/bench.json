@@ -1,0 +1,204 @@
+{
+  "tests": [
+    "journey"
+  ],
+  "seed": 130571,
+  "preset": "native",
+  "scale": 0.2,
+  "samples": 24,
+  "bench": true,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "devicePixelRatio": 1,
+  "chapters": [
+    {
+      "name": "journey",
+      "chapter": 0,
+      "loadMs": 392.2,
+      "shaderCompileMs": 98.7,
+      "frameMs": {
+        "frames": 24,
+        "avgFps": 6.106,
+        "p50": 26.5,
+        "p95": 796.7,
+        "p99": 803.5,
+        "worst": 803.5,
+        "over16_7": 17,
+        "over33_3": 12
+      },
+      "slowestOver33": [
+        {
+          "frame": 23,
+          "t": 276,
+          "calls": 5,
+          "triangles": 273928,
+          "ms": 803.5,
+          "submitMs": 1.2,
+          "programsBefore": 42,
+          "programsAfter": 42
+        },
+        {
+          "frame": 7,
+          "t": 84,
+          "calls": 5,
+          "triangles": 273928,
+          "ms": 796.7,
+          "submitMs": 0.7,
+          "programsBefore": 42,
+          "programsAfter": 42
+        },
+        {
+          "frame": 0,
+          "t": 0,
+          "calls": 5,
+          "triangles": 273928,
+          "ms": 615.3,
+          "submitMs": 1.2,
+          "programsBefore": 42,
+          "programsAfter": 42
+        },
+        {
+          "frame": 22,
+          "t": 264,
+          "calls": 5,
+          "triangles": 273928,
+          "ms": 377.5,
+          "submitMs": 0.7,
+          "programsBefore": 42,
+          "programsAfter": 42
+        },
+        {
+          "frame": 9,
+          "t": 108,
+          "calls": 68,
+          "triangles": 63370,
+          "ms": 284.3,
+          "submitMs": 10.2,
+          "programsBefore": 42,
+          "programsAfter": 42
+        },
+        {
+          "frame": 8,
+          "t": 96,
+          "calls": 53,
+          "triangles": 35032,
+          "ms": 215.4,
+          "submitMs": 1.7,
+          "programsBefore": 42,
+          "programsAfter": 42
+        },
+        {
+          "frame": 10,
+          "t": 120,
+          "calls": 58,
+          "triangles": 25608,
+          "ms": 199.3,
+          "submitMs": 11.3,
+          "programsBefore": 42,
+          "programsAfter": 42
+        },
+        {
+          "frame": 6,
+          "t": 72,
+          "calls": 19,
+          "triangles": 73900,
+          "ms": 143.9,
+          "submitMs": 4,
+          "programsBefore": 42,
+          "programsAfter": 42
+        }
+      ],
+      "resolution": [
+        {
+          "frame": 0,
+          "w": 588,
+          "h": 333
+        }
+      ],
+      "drops": 0,
+      "calls": 68,
+      "triangles": 273928,
+      "textureBytes": 950272,
+      "gpuMs": {
+        "available": false,
+        "disjoint": false,
+        "main": null,
+        "shadows": null,
+        "ao": null,
+        "bloom": null,
+        "volumetrics": null,
+        "post": null
+      },
+      "hidden": false,
+      "atTargetSize": false,
+      "fullTest": false,
+      "withinLimits": false,
+      "checkpoints": [
+        {
+          "t": 0,
+          "calls": 5,
+          "triangles": 273928
+        },
+        {
+          "t": 24,
+          "calls": 0,
+          "triangles": 0
+        },
+        {
+          "t": 48,
+          "calls": 0,
+          "triangles": 0
+        },
+        {
+          "t": 72,
+          "calls": 19,
+          "triangles": 73900
+        },
+        {
+          "t": 96,
+          "calls": 53,
+          "triangles": 35032
+        },
+        {
+          "t": 120,
+          "calls": 58,
+          "triangles": 25608
+        },
+        {
+          "t": 144,
+          "calls": 8,
+          "triangles": 3394
+        },
+        {
+          "t": 168,
+          "calls": 4,
+          "triangles": 5314
+        },
+        {
+          "t": 192,
+          "calls": 0,
+          "triangles": 0
+        },
+        {
+          "t": 216,
+          "calls": 0,
+          "triangles": 0
+        },
+        {
+          "t": 240,
+          "calls": 0,
+          "triangles": 0
+        },
+        {
+          "t": 264,
+          "calls": 5,
+          "triangles": 273928
+        },
+        {
+          "t": 276,
+          "calls": 5,
+          "triangles": 273928
+        }
+      ]
+    }
+  ]
+}

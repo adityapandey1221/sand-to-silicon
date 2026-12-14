@@ -1,0 +1,5 @@
+{
+ "visual":{"overall":7,"lighting":7,"materials":7,"motion":6,"composition":8,"labels":8,"atmosphere":7,"issues":["Flat GPU and diagrams","Little change between several locks","Bar track misleading","Angular quartz and bright slices"]},
+ "accuracy":{"overall":9,"errors":[],"risks":["62.5% fills its track","[1,1] to [2,1] unmotivated"]},
+ "clarity":{"overall":8,"issues":["Unclear why A and of share values, no result for mixed clues","Ingot leader","Cannot follow one wire","How do switches know to carry?","Where do the GPU inputs come from and what is 8?"]}
+}

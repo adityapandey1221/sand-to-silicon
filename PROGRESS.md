@@ -207,3 +207,19 @@ At 46.913 s the program count went from 30 to 32 with 74.7 ms of submission time
 ### Chapter 1 · Precompile the hot tools
 
 [Before](evidence/ch01/r2/bench-instrumented.json) → [After](evidence/ch01/r2/bench-precompile.json). Compile the point-light variant behind the loader as well as the unlit-by-fire opening pose. At 46.913 s the sampled program count now stays at 36 and submission time fell from 74.7 to 12.6 ms. Initial compilation 73.2 → 150.1 ms and load 304.9 → 412.4 ms. Keep the startup cost to avoid lazy compilation during motion. No rendered content changed. Same software workload, 4.396 → 4.390 fps, p95 670.7 → 662.8 ms, worst 752.5 → 735.2 ms, 115 calls, 296,456 triangles, no drops. Build and five tests passed. These measurements do not explain the original Safari stall. Native recheck remains open.
+
+## Step 3 · A question through the whole scroll
+
+The chapter 1 graphics are accepted. The new priority is a high-school reader who can follow a question all the way down and explain how the answer comes back. This is an interactive overview around the finished chapter and wafer study. The detailed chapters 2–11 remain in the storyboard.
+
+### Overview round 1 · Trace the question
+
+[48 timed views in seconds](evidence/journey/r1/) · [Judges](evidence/journey/r1/judges.json) · [WebGL sample](evidence/journey/r1/bench.json)
+
+The 4:36 overview follows “A grain of” from the browser through tokens, context, computation and silicon. A flashback contains the full 83 s chapter. Then the viewer changes a voltage, follows a carry and sees a piece of text return. The original standalone links still work. The filmed storyboard clock stays independent.
+
+New path baseline, 24 samples at 588 × 333 on SwiftShader. 6.106 fps, p50 / p95 / worst 26.5 / 796.7 / 803.5 ms, 68 calls, 273,928 triangles, zero drops. This first run measures only WebGL. The diagram portions clear the canvas while the DOM is excluded. Include the actual diagrams in the next overview run. The standalone paths keep their own timing protocol.
+
+Visual **7** (lighting 7, materials 7, motion 6, composition 8, labels 8, atmosphere 7), accuracy **9**, clarity **8**. The reviewers could follow the historical jump and the eight-ticket draw. The 62.5% bar filled the track. The numbers after attention changed without explanation. Show how two switches lead to a carry and give the GPU a physical location. The new overview is below the visual gate. Keep as comparison evidence and continue before deploying.
+
+The production build, five existing checks and a new Playwright check passed. The new check exercises touch, all 24 stops and the interactive inverter. Review baseline only.
