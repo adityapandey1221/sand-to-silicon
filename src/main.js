@@ -132,15 +132,15 @@ async function main(){
      const [at,title,,,,id]=steps[index]
      const chart=kind==='diagram'
      lesson.hidden=!chart
+     flip.hidden=id!=='bit'
      $('#gesture').hidden=chart
      if(chart){
-       const key=id+(id==='bit'?Number(t>=190):Math.round(Math.min(6,t-at)*60))
+       const key=id+(id==='bit'?Number(t>=190):Math.min(6,t-at))
        if(key!==diagramKey){
          diagramKey=key
          drawing.innerHTML=diagram(id,t-at)
          drawing.setAttribute('aria-label',title+' · '+drawing.textContent)
        }
-       flip.hidden=id!=='bit'
        if(!flip.hidden)flip.textContent=t<190?'Set input to 1':'Set input to 0'
      }
      // Dissolve between time periods. Keep the wafer at the same screen

@@ -1,0 +1,5 @@
+{
+ "visual":{"overall":8,"lighting":8,"materials":7,"motion":8,"composition":8,"labels":9,"atmosphere":8,"issues":["GPU reduces contrast behind paragraph","Faceted quartz, bright slices"]},
+ "accuracy":{"overall":9.5,"issues":["5/8 is a probability, odds would be 5 to 3"]},
+ "clarity":{"overall":9.5,"issues":["Where does the 50% attention weight come from?"]}
+}

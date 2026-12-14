@@ -36,7 +36,7 @@ function tokens(kind,p){
      return text(67,y+8,pieces[i],22,c)+text(188,y+8,'['+rows[i].join(', ')+']',26)+
        text(313,y+8,'× '+(attention[i]*100)+'%',25,c)+
        appear(p,i*.18,box(482,y,'['+weighted[i].join(', ')+']',c,155))
-   })+path('M390 310H577')+text(366,270,'+',24)+
+   })+path('M390 310H577')+text(380,270,'+',24)+
    label(225,366,'Clues mixed together')+appear(p,.7,box(482,358,'['+context.join(', ')+']',gold,155))
  }
  return text(320,46,'A grain of',36)+repeat(3,i=>{
@@ -66,16 +66,17 @@ function inverter(high){
  label(537,139,'Output')+box(537,205,high?'0':'1',high?gold:ice,133)+lamp(317,205,high?gold:ice)
 }
 function addition(p){
- const carry=p>.52
- return label(305,34,'Both switches must close')+
+ const a=Number(p>=.18),b=Number(p>=.52)
+ const carry=a&b,sum=a^b
+ return label(305,34,'Carry only when both switches close')+
    path('M85 89H173M248 89H355M430 89H495',ice,4)+
    repeat(2,i=>{
-      const x=173+182*i,k=ramp(.04+i*.25,.23+i*.25,p)
+      const x=173+182*i,k=i?b:a
       return dot(x,89,7,ice)+dot(x+75,89,7,ice)+path(`M${x} 89l${60+15*k} ${-34+34*k}`,ice,5)+text(x+37,132,k===1?'1':'0',22,ice)
    })+dot(509,89,12,carry?gold:line)+text(564,97,carry?'1':'0',25,carry?gold:muted)+
    path('M78 164H555')+
-   text(318,220,'1 + 1',37)+appear(p,.48,path('M310 238Q256 236 222 278M222 255V278H246',gold,3))+
-   appear(p,.58,box(212,317,'1',gold)+box(416,317,'0',ice))+
+   text(318,220,a+' + '+b,37)+appear(p,.52,path('M310 238Q256 236 222 278M222 255V278H246',gold,3))+
+   box(212,317,carry,gold)+box(416,317,sum,ice)+
    label(212,392,'Twos · carry',gold)+label(416,392,'Ones',ice)
 }
 function multiply(p){
@@ -88,14 +89,14 @@ function multiply(p){
  appear(p,.64,text(384,381,'Score ≈ '+scores[3].toFixed(2),36,gold))
 }
 function chances(p,pick){
- if(!pick)return label(94,42,'Piece')+label(214,42,'Score')+label(444,42,'Chance')+
+ if(!pick)return label(70,42,'Piece')+label(184,42,'Score')+label(291,42,'Shares')+label(461,42,'Chance')+
    repeat(4,i=>{
-     const y=100+78*i,c=i===3?gold:ice,w=236*probabilities[i]
-     return text(96,y+9,pieces[i],26,c)+text(214,y+9,i===3?'≈ 1.61':'0',24)+rect(282,y-10,236,20,'none','#233547',5)+
-       appear(p,.08*i,rect(282,y-10,w,20,'none',c,5)+text(576,y+9,(probabilities[i]*100).toFixed(1)+'%',23,c))
-   })+appear(p,.69,label(412,399,'Total · 100%'))
+     const y=100+78*i,c=i===3?gold:ice,w=172*probabilities[i]
+     return text(70,y+9,pieces[i],25,c)+text(184,y+9,i===3?'≈ 1.61':'0',23)+text(291,y+9,i===3?5:1,25,c)+rect(352,y-10,172,20,'none','#233547',5)+
+       appear(p,.08*i,rect(352,y-10,w,20,'none',c,5)+text(576,y+9,(probabilities[i]*100).toFixed(1)+'%',23,c))
+   })+appear(p,.69,label(406,399,'8 shares = 100%'))
  return text(320,49,'8 equally likely tickets',29)+repeat(tickets.length,i=>{
-   const x=50+(i%4)*140,y=82+Math.floor(i/4)*106,chosen=i===(p===1?draw:Math.floor(p*13)%8)
+   const x=50+(i%4)*140,y=82+Math.floor(i/4)*106,chosen=i===(p>=.75?draw:Math.floor(p*18)%8)
    return rect(x,y,120,86,chosen?gold:line,chosen?'#55331c':'url(#slab)',10)+
    text(x+60,y+52,pieces[tickets[i]],24,i<3?muted:gold)
  })+appear(p,.75,path('M250 284V310H320V330',gold,3)+lamp(320,310,gold)+text(320,374,'ID 3  →  “ sand”',32,gold))

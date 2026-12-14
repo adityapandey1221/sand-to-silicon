@@ -87,3 +87,23 @@ test('Overview stays inside geometry limits at every native pose',async()=>{
  console.log('Overview pre-cull bound',count,'poses',maxCalls,'calls',maxTriangles,'triangles')
  assert(maxCalls<=400&&maxTriangles<=1500000)
 })
+
+test('Carry and ticket labels agree with the active paths in every frame',async()=>{
+ const {diagram}=await import('../src/lesson.js')
+ for(let i=0;i<=6*60;i++){
+   const add=diagram('add',i/60)
+   const inputs=Array.from(add.matchAll(/l(60 -34|75 0)"[^>]+\/><text[^>]+>([01])<\/text>/g))
+   assert.equal(inputs.length,2)
+   const [a,b]=inputs.map(([,arm,label])=>{
+     assert.equal(arm==='75 0',label==='1')
+     return Number(label)
+   })
+   assert(add.includes('>'+a+' + '+b+'</text>'))
+   const output=x=>Number(add.match(new RegExp('x="'+x+'" y="327"[^>]*>([01])<'))[1])
+   assert.equal(2*output(212)+output(416),a+b)
+   const pick=diagram('pick',i/60)
+   if(!pick.includes('opacity="0"')){
+     assert.match(pick,/x="190" y="188"[^>]+fill="#55331c"/)
+   }
+ }
+})

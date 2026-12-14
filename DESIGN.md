@@ -1,5 +1,27 @@
 # From Sand to Silicon
 
+## The question that holds the scroll together
+
+**What word could come next after “A grain of”?** Begin with the viewer pressing Send. At the end, they should be able to explain to a classmate how electricity helped put “sand” on the screen, why another ending was possible and which work happened before they pressed Send. Each stop should answer one question, show what changed and give a reason to look closer. Introduce each new term next to a visible example. Keep equations and extra qualifications available in Sources.
+
+The [interactive overview](https://sand-to-silicon.vercel.app/) is a short path through the whole idea. Its timestamps differ from the proposed long film below. The [24 captions](src/journey.js), [camera locks](src/views.js) and [worked arithmetic](src/example.js) share one reversible timeline.
+
+| Time | What the viewer can follow |
+| --- | --- |
+| 0:00–0:20 | Send the message. The browser encodes and encrypts it. Packets reach the service. |
+| 0:20–0:59 | Isolate three pieces of the phrase. IDs select table rows. Attention weights the rows, then the columns add up to [1, 2]. |
+| 0:59–1:22 | Move into one compute unit on an illustrative GPU. Look under the wiring at a silicon switch. |
+| 1:22–3:03 | Go back to the factory. The entire first chapter and the inspection dive show how a chip came to exist before Send. |
+| 3:03–3:31 | Return to execution. Toggle a voltage. Close two switches to see the condition for a binary carry. |
+| 3:31–3:59 | Retrieve [1, 2]. Multiply by the learned weights for one candidate. Convert four scores into chances. |
+| 3:59–4:36 | Draw a ticket, decode ID 3 and return the text. Explain how the next round can use the new piece. Pull back to the sand. |
+
+The overview uses one toy head with identity value mapping, invented weights and no positional encoding. Its distinct rows [4, 0], [0, 2], [0, 4] make it possible to follow both columns. One quarter, one half and one quarter of those rows add up to [1, 2]. The final dot product for “ sand” is 1 × (ln 5 − 0.8) + 2 × 0.4 = ln 5. The other three scores are zero. Softmax yields 1, 1, 1 and 5 shares of eight. The draw uses the same probabilities as the film example. Those numbers illustrate a mechanism and make no claim about OpenAI's actual predictions.
+
+Keep the two directions connected as the longer chapters arrive. Name what the GPU needs before explaining the fabrication step. When a bit changes, show how it contributes to a calculation. Once a word appears, return to the same question and show the trip back to the browser. Network routing and model architecture vary. Distinguish the little teaching CPU in chapters 7–9 from the accelerator used for model inference.
+
+## Long film
+
 **Revised storyboard**　·　11 chapters　·　96 beats　·　21:01 proposed running time
 
 A grain of quartz becomes a polished wafer. One line of code takes us inside a transistor. The final word brings us back to the grain.

@@ -233,3 +233,13 @@ The same pair now goes from attention through an output calculation to the proba
 Visual 7 → **8** (lighting 8, materials 7, motion 8, composition 8, labels 8, atmosphere 8), accuracy 9 → **9**, clarity 8 → **9**. All three reviewers noticed that at 199 s a nearly closed switch still read 0. The draw caption also spoiled the result while its highlight was still moving. Explain why 1.61 gives five shares. Correct these before release.
 
 The overview benchmark now draws diagrams, captions and the player. At 24 samples on SwiftShader, fps 6.106 → 3.582, p50 / p95 / worst 75.9 / 880.4 / 1,856.4 ms. Load 806.6 ms, compile 286.6 ms. Same 68 sampled calls, 273,928 triangles and no drops. The slowest sample was the sand at 84 s. This run overlapped viewport tests. The scope change and contention prevent attributing the difference to geometry. Keep the fuller measurement because the earlier one omitted much of the experience. Repeat in isolation. Eight tests passed including all 16,560 overview poses within 131 calls and 308,958 triangles before culling.
+
+### Overview round 3 · Make the state readable in either direction
+
+[49 views](evidence/journey/r3/) · [Reviews](evidence/journey/r3/judges.json) · [Benchmark](evidence/journey/r3/bench.json)
+
+The equation, switch contacts, carry and sum now share the same two bits. The draw reveals the token after selection. The score table shows the intermediate shares. Move the flip control clear of the low-voltage label on small screens. Nine tests passed including 361 frames of switch and ticket checks. The 320, 390, 820, 844 landscape and 1280 pixel wide checks passed. The GPU clears the timeline.
+
+Visual 8 → **8** (lighting 8, materials 7, motion 8, composition 8, labels 9, atmosphere 8), accuracy 9 → **9.5**, clarity 9 → **9.5**. Still to fix before release — the fraction 5/8 is a probability. Explain the attention split in Sources and preserve text contrast over the close GPU view.
+
+Isolated 24-sample run on SwiftShader, fps 3.582 → 6.228, p50 / p95 / worst 43.3 / 609.3 / 638.4 ms, 68 calls, 273,928 triangles, load 405.1 ms, compile 104 ms, zero drops. Software timings depend on host load. No inference about real-time playback.

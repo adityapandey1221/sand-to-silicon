@@ -56,7 +56,7 @@ export function accelerator(root,camera){
  die.rotation.x=-Math.PI/2
  return {pose(t,orbit){
    camera.near=.003;camera.far=100
-   cameraPath(camera,'journey',t,orbit,1,.05+.046*ramp(65,71,t),0,[[59,'',-35,32,6.35],[65,'',18,45,5.65],[71,'',0,86,.44]])
+   cameraPath(camera,'journey',t,orbit,1,.05+.046*ramp(65,71,t),0,[[59,'',-35,32,6.35],[65,'',18,45,6.37],[71,'',0,86,.44]])
    mat.uniforms.time.value=t
    ground(-.306,1.75,t,.96)
  },labels(t,line){

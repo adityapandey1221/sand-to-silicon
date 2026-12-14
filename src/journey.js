@@ -26,8 +26,8 @@ export const steps=[
  [183,'A bit on a wire','Back at the server, low voltage means 0 and high means 1. These two switches work in opposite ways. Flip the input and see which one connects.','Back to the answer','This circuit is called an inverter.','bit'],
  [197,'How bits add','Two switches in a row let a signal through only if both close. That’s the rule for a carry. When both inputs are 1, write 0 and carry 1 into the twos column.','Back to the answer','10 in binary means two.','add'],
  [211,'A score for “sand”','Back to our pair [1, 2]. The GPU multiplies each number by a learned weight for “sand”, then adds the results. Other circuits can score other pieces at once.','Back to the answer','Score for “sand” ≈ 1.61','multiply'],
- [226,'What fits next?','A rule called softmax turns scores into chances. Here a score near 1.61 gives “sand” five times the chance of each piece scoring zero.','Back to the answer','Illustration only · Made-up odds','odds'],
- [239,'Pick a piece','Imagine eight equal tickets. Five say “ sand”. A random draw lands on one of those five. A different draw could give a different ending.','Back to the answer','Chosen token · ID 3','pick'],
+ [226,'What fits next?','Softmax turns scores into chances. Raise 2.718… to each score. Zero gives one share. The score for “sand” gives five. Divide by all eight shares.','Back to the answer','Toy odds · 5 ÷ 8 = 62.5%','odds'],
+ [239,'Pick a piece','Imagine eight equal tickets. Five say “ sand”. Draw one at random. A different draw could give a different ending.','Back to the answer','Five chances in eight','pick'],
  [252,'Back to you','The service turns the chosen ID back into text and streams it to your browser. For longer replies, the model uses each new piece to help choose the next one.','Back to the answer','Repeat until the reply ends.','return'],
  [264,'A grain of sand','The silicon in the chip helped calculate which word might fit. The “sand” on your screen is one possible answer to your question.','Your answer','Switches → sums → scores → text']
 ]
@@ -50,7 +50,7 @@ export function sources(index){
  t<183?['This GPU with its illustrative floorplan and three-sided transistor are representative examples. Actual hardware varies. Manufacturing precedes the request. The wiring is enlarged and several layers slide away for inspection.',[3,4,5]]:
  t<211?['A complementary pair of transistors forms an inverter. The colored paths show ideal steady states. A half adder uses XOR for the sum and AND for the carry. Real circuits take time to settle.',[5]]:
  t<226?['Our tiny model uses one mix and a final dot product. The exact weights for “sand” are ln(5) − 0.8 and 0.4. The other three output rows are zero. We round for display. Real models repeat attention and other operations in many layers, using specialized arithmetic and memory.',[3,2]]:
- ['The four-piece vocabulary and probabilities are illustrative. These are not measured ChatGPT predictions. Example scores of 0, 0, 0 and ln(5) at temperature 1 give relative weights 1, 1, 1 and 5. The draw is fixed for replay. Other decoding rules are possible.',[1,2,6]]
+ ['Softmax uses the number e (about 2.71828). Raising e to zero gives 1. Raising e to ln(5) gives 5. Each share is worth 1/8. The four-piece vocabulary and probabilities are illustrative. These are not measured ChatGPT predictions. Example scores of 0, 0, 0 and ln(5) at temperature 1 give relative weights 1, 1, 1 and 5. The draw is fixed for replay. Other decoding rules are possible.',[1,2,6]]
  return '<h2>'+title+'</h2><p>'+note+'</p><p>One example of how a language model can work. The exact systems behind ChatGPT can differ.</p>'+ids.map(i=>'<a target="_blank" rel="noopener" href="'+links[i][1]+'">'+links[i][0]+' ↗</a>').join('')
 }
 export function stageName(t){
