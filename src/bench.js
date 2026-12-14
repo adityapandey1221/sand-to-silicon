@@ -51,7 +51,7 @@ export async function benchmark(renderer,options,load,progress){
   for(const name of options.tests){
     const {seconds,chapter}=shots[name]
     const count=Math.max(2,options.samples||seconds*60)
-    const resolution=[],samples=[],cost=[]
+    const resolution=[],samples=[],cost=[],slowFrames=[]
     const start=performance.now()
     // Duration and clip planes belong to this scene only.
     const {draw,compileMs,textureBytes,dispose}=await load(name)
@@ -63,9 +63,11 @@ export async function benchmark(renderer,options,load,progress){
     for(let i=0;i<count;i++){
       const t=seconds*i/(count-1)
       if(i%10===0)progress(name,i/count)
+      const programsBefore=renderer.info.programs.length
       gpu.start()
       draw(t)
       gpu.end()
+      const submitted=performance.now()
       const {calls,triangles}=renderer.info.render
       cost.push({t:round(t),calls,triangles})
       const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,last=resolution.at(-1)
@@ -74,7 +76,14 @@ export async function benchmark(renderer,options,load,progress){
         resolution.push({frame:i,w,h})
       }
       const now=await frame()
-      samples.push(now-prev)
+      const ms=now-prev
+      samples.push(ms)
+      // Attribute the callback interval to the pose submitted during it.
+      // The driver may still be processing earlier frames.
+      if(ms>33.3){
+        slowFrames.push({frame:i,...cost[i],ms:round(ms),submitMs:round(submitted-prev),
+          programsBefore,programsAfter:renderer.info.programs.length})
+      }
       prev=now
       hidden ||= document.hidden
     }
@@ -83,7 +92,7 @@ export async function benchmark(renderer,options,load,progress){
     const calls=peak('calls'),triangles=peak('triangles')
     const target=resolution.length===1&&resolution[0].w===2940&&resolution[0].h===1666
     report.chapters.push({name,chapter,loadMs:round(loadMs),shaderCompileMs:round(compileMs),
-      frameMs:timing,resolution,drops,calls,triangles,textureBytes,
+      frameMs:timing,slowestOver33:slowFrames.sort((a,b)=>b.ms-a.ms).slice(0,8),resolution,drops,calls,triangles,textureBytes,
       gpuMs:await gpu.results(),hidden,atTargetSize:target,
       fullTest:!options.samples&&!hidden&&target,
       withinLimits:timing.p95<=16.7&&timing.worst<=33&&timing.over33_3===0&&!drops&&calls<=400&&triangles<=1500000,
