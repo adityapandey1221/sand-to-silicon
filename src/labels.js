@@ -3,7 +3,7 @@ import {ramp} from './stage.js'
 
 // World-space anchors, screen-space type. Hide the fixed callouts on orbit
 // so they never identify a surface through an intervening part.
-export function annotations(stack,scene,camera){
+export function annotations(stack,scene,camera,custom){
  const svg=document.querySelector('#leaders')
  const origin=new Vector3()
  const route=scene.getObjectByName('Interconnects')
@@ -21,7 +21,8 @@ export function annotations(stack,scene,camera){
     const d=x1>x?1:-1
     html+='<g opacity="'+fade+'"><path d="M '+x1+' '+y1+' L '+(x+22*d)+' '+y+' H '+x+'"/><circle cx="'+x1+'" cy="'+y1+'" r="3"/><text x="'+(x-8*d)+'" y="'+(y+4)+'" text-anchor="'+(d>0?'end':'start')+'">'+text+'</text></g>'
   }
-  if(stack){
+  if(custom)custom(t,line)
+  else if(stack){
     const k=ramp(.15,4,t),step=.042*(1+1.95*k)
     line(route,[.45,15*step,.84],'Copper',.885,.26)
     line(route,[-.83,6*step,1.01],'Insulator',.46,.61,k)

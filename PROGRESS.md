@@ -1,6 +1,6 @@
 # From Sand to Silicon · Progress
 
-**Step 2 · [BENCH NEEDED](#bench-needed)** · [Clip and review frames](evidence/r2/). Safari missed both p95 targets. Awaiting the Chrome comparison and style approval. Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
+**Step 3 · [Chapter 1](https://sand-to-silicon.vercel.app/) · [BENCH NEEDED](#bench-needed)** · The user approved continuing after the Safari report. Its p95 misses remain recorded. Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
 
 ## Round 00 · 2026-12-14 · Storyboard and reference baseline
 
@@ -141,25 +141,26 @@ The build, both unit checks and the Playwright interaction test passed. Verified
 
 The runner measures elapsed time between animation callbacks. At 60 Hz an ideal interval is about 16.67 ms. Even perfectly regular callbacks can yield 16 and 17 ms intervals with a whole-millisecond clock. The reported percentiles are consistent with coarse timing, but the JSON cannot isolate its contribution or locate individual spikes. GPU timers were unavailable. Keep the 16.7 ms limit and compare on the same machine before changing rendering quality. The 470 ms initial shader compilation for the wafer occurs before frame sampling.
 
+## Step 3 · Chapter 1 · Quartz to a mirror
+
+Style checkpoint accepted after the Safari trial. The 60 fps averages stand alongside the missed p95 thresholds. No Chrome comparison has been received. The approved 16 s study and the 8 s stack fixture remain separately accessible. Their chapter selectors 2 and 4 still refer to study fixtures.
+
+### Round 1 · Complete process path
+
+Built all seven beats of the [83-second chapter](DESIGN.md#01-quartz-to-a-mirror) as a lazy-loaded scene. The 14 storyboard views and two endpoints share a reversible clock. Seed 130571 fixes the mound of 7,600 instanced grains, the furnace charge and each inspection stop. The Sources panel follows the current beat. Visible time markers, cutaways and the changing tools indicate time compression. The chemical route, cut gaps and wafer spacing are schematic. This interactive chapter uses written captions. Film narration remains in [the scratch script](NARRATION.md).
+
+[Fixed screenshots](evidence/ch01/r1/) · [Sampled motion](evidence/ch01/r1/motion.jpg) · [Cloud measurements](evidence/ch01/r1/bench.json) · [Judge scores](evidence/ch01/r1/judges.json)
+
+First chapter baseline. The 24-sample SwiftShader path at 588 × 333 peaked at 115 calls and 296,356 triangles. The shared environment estimate is 950,272 bytes. Load 358.5 ms including initial compilation 74.5 ms, average 3.759 fps, p50 188.3 ms, p95 770.3 ms, p99 and worst 890.9 ms. All intervals exceeded 33.3 ms. No resolution drops. GPU timing was unavailable. Build and four tests passed. This is the first workload for chapter 1. The Step 2 studies have different cameras and content and cannot serve as a performance baseline.
+
+Independent still and sequence reviews scored visual **7** (lighting 7, materials 6, composition 8, motion 7, labels 8, atmosphere 7), accuracy **9**, clarity **8.4** (10 / 9 / 7 / 8 / 9 / 9 / 7). The crystal-structure caption came before any lattice. The purity sequence lost the route of the liquid and the etching step was easy to miss. The grain looked metallic and the wafer edges looked thick. Retain as comparison evidence. Below the visual target, so continue the chapter review.
+
 ## BENCH NEEDED
 
-Open the [deployed native benchmark](https://sand-to-silicon.vercel.app/?bench=1) in Chrome on the M5 with Low Power Mode off. Keep the tab visible until both tests finish. Copy the JSON and confirm the power setting. No local build is required for this comparison.
+On the M5 MacBook Air, turn Low Power Mode off, use Chrome at 100% zoom with graphics acceleration and a 60 Hz display, and close DevTools.
 
-**Stop here for the M5 MacBook Air.** Set Low Power Mode to **Never** for the run. Use current Chrome with graphics acceleration enabled, a 60 Hz display, browser zoom at 100% and no DevTools. Close other graphics-heavy tabs. Keep the benchmark tab visible and in front. Leave display scaling alone. The runner requests a fixed 2940 × 1666 WebGL drawing buffer regardless of window size.
-
-For a fresh checkout with GitHub access and Node 22.12+ or Node 24, run the following in Terminal.
-
-```sh
-git clone --branch main https://github.com/adityapandey1221/sand-to-silicon.git
-cd sand-to-silicon
-git rev-parse --short HEAD
-npm ci
-npm run build
-npm run preview -- --port 4173 --strictPort
-```
-
-1. Open [the full benchmark](http://localhost:4173/?bench=1) in Chrome. Let the automatic sequence finish. It warms each scene and measures 960 wafer frames followed by 480 stress frames. A slow run takes longer than the clip.
-2. Choose **Copy results**. Paste the complete JSON back with the commit ID, macOS version and power mode. If either entry has `hidden: true`, `fullTest: false` or the wrong resolution, repeat in a foreground tab.
-3. For diagnosis only, [wafer alone](http://localhost:4173/?bench=1&chapter=2) and [stack alone](http://localhost:4173/?bench=1&chapter=4) isolate the paths. [Fast preset](http://localhost:4173/?bench=1&preset=fast&scale=1) disables MSAA. [Half resolution](http://localhost:4173/?bench=1&scale=0.5) checks fill cost. Keep any variant JSON separate from the native report.
+1. Open [chapter 1 at native resolution](https://sand-to-silicon.vercel.app/?bench=1&chapter=1) and leave the tab visible for 4,980 frames, about 83 seconds at 60 fps.
+2. Click **Copy results** and paste the complete JSON with your browser and power setting. Check that `fullTest` is true and resolution stays 2940 × 1666.
+3. [All paths](https://sand-to-silicon.vercel.app/?bench=1) also includes the two earlier studies for comparison. The [wafer](https://sand-to-silicon.vercel.app/?bench=1&chapter=2) and [stack](https://sand-to-silicon.vercel.app/?bench=1&chapter=4) paths can still be run individually. For local reproduction use the build commands in [README](README.md) and the same query string.
 
 Each native result needs p95 ≤ 16.7 ms, worst ≤ 33 ms, zero frames over 33.3 ms and zero resolution drops. Check the 400-call and 1.5M-triangle budgets separately. The test measures the WebGL path with a progress indicator. Normal playback controls, SVG annotations and pointer picking are outside the timed path. Only the main forward pass runs. Other GPU fields are null. Chrome may withhold timer queries, in which case use frame times. The clip is a fixed-time capture and cannot establish playback speed.

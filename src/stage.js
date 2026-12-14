@@ -103,6 +103,6 @@ export function floor(scene){
 }
 export function release(scene){
  const all=new Set()
- scene.traverse(o=>{if(o.isMesh){all.add(o.geometry);all.add(o.material);if(o.isInstancedMesh)all.add(o)}})
+ scene.traverse(o=>{if(o.isSprite)all.add(o.material);if(o.isMesh){all.add(o.geometry);all.add(o.material);if(o.isInstancedMesh)all.add(o)}})
  all.forEach(m=>m.dispose())
 }

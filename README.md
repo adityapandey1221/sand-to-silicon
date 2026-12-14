@@ -4,15 +4,16 @@ How does a grain of quartz become a computer that can finish the phrase **“A g
 
 [16-second clip and screenshots](evidence/r2/) · [M5 benchmark instructions](PROGRESS.md#bench-needed) · [Storyboard](DESIGN.md) · [Scratch narration](NARRATION.md)
 
-**Step 2** includes a wafer-to-FinFET study and a separate 72-layer stress test. The 11 chapters are storyboarded. Full production awaits look approval and device measurements.
+[**Chapter 1 · Quartz to a mirror**](https://sand-to-silicon.vercel.app/) follows one grain through the furnace, distillation, deposition, crystal growth, slicing and polishing. The chapter lasts 83 seconds and uses on-screen text. [Wafer study](https://sand-to-silicon.vercel.app/?scene=style) and [stack stress test](https://sand-to-silicon.vercel.app/?scene=stack) remain separate. Chapters 2–11 are storyboarded.
 
 ## Run the study
 
-Use Node 22.12+ or Node 24 and a WebGL2 browser. Install with `npm ci`, run `npm run build`, then `npm run preview -- --port 4173 --strictPort`. Open [the wafer](http://localhost:4173/) or [the stack](http://localhost:4173/?scene=stack). Play or scroll to advance. Drag to orbit, hover to identify a part and click a timeline label to restore a camera view. Space toggles playback. The arrow keys step half a second when the canvas has focus.
+Use Node 22.12+ or Node 24 and a WebGL2 browser. Install with `npm ci`, run `npm run build`, then `npm run preview -- --port 4173 --strictPort`. Open [chapter 1](http://localhost:4173/), [the wafer](http://localhost:4173/?scene=style) or [the stack](http://localhost:4173/?scene=stack). Play or scroll to advance. Drag to orbit, hover to identify a part and click a timeline label to restore a camera view. Space toggles playback. The arrow keys step half a second when the canvas has focus.
 
 | Path | Locked views in seconds |
 | --- | --- |
-| `/?view=fin` | wafer 0, pattern 4, routing 8, fin 13, section 16 |
+| `/?chapter=1&view=sand` | sand 0, pile 2, grain 9, furnace 13, tap 19, column 23, outlet 31, reactor 35, rods 44, crucible 48, seed 56, ingot 60, saw 69, slices 73, mirror 81, crystal 83 |
+| `/?scene=style&view=fin` | wafer 0, pattern 4, routing 8, fin 13, section 16 |
 | `/?scene=stack&view=explode` | compact 0, explode 4, layers 8 |
 
 Replace the value of `view` with another name in the row. Use `t` instead for a specific time in seconds. The cameras and generator seed live in [views.js](src/views.js).
@@ -23,6 +24,7 @@ After building, run `npx playwright install chromium` if Chromium is missing and
 
 ```sh
 export ORIGIN=http://localhost:4173
+node tests/capture.js test-results locks quartz 1280
 node tests/capture.js test-results locks style 1280
 node tests/capture.js test-results locks stack 1088
 node tests/measure.js test-results/bench.json

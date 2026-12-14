@@ -10,7 +10,7 @@ import './style.css'
 const $=s=>document.querySelector(s)
 const canvas=$('#world'),status=$('#status')
 createIcons({icons:{Layers3,BookOpen,Maximize,Play,Pause,ScanSearch,Orbit,RotateCcw,X}})
-const fmt=t=>'0:'+String(Math.floor(t)).padStart(2,'0')
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 async function main(){
  const options=settings(location.search)
  const renderer=new T.WebGLRenderer({canvas,antialias:options.preset!=='fast',powerPreference:'high-performance'})
@@ -28,16 +28,16 @@ async function main(){
  const orbit={x:0,y:0}
  async function load(name){
    camera.near=.01;camera.far=100
-   const mod=await (name==='style'?import('./style.js'):import('./stack.js'))
+   const mod=await (name==='quartz'?import('./quartz.js'):name==='style'?import('./style.js'):import('./stack.js'))
    const scene=new T.Scene()
    lighting(scene)
-   const {pose}=mod.setup(scene,camera)
+   const {pose,...presentation}=mod.setup(scene,camera)
    const draw=t=>{pose(t,orbit);renderer.render(scene,camera)}
    const compileStart=performance.now()
    pose(0,orbit)
    await renderer.compileAsync(scene,camera)
    const compileMs=performance.now()-compileStart
-   return {scene,steps:mod.steps,draw,dispose:()=>release(scene),compileMs,
+   return {scene,...presentation,steps:mod.steps,draw,dispose:()=>release(scene),compileMs,
      textureBytes:256*128*8+3*112*4*64*8}
  }
  await document.fonts.ready
@@ -53,18 +53,23 @@ async function main(){
    console.log(JSON.stringify(results))
    return
  }
- const name=options.tests[0],stack=name==='stack'
- const {draw,scene,steps}=await load(name)
- const annotate=annotations(stack,scene,camera)
+ const name=options.tests[0],stack=name==='stack',chapter=name==='quartz'
+ const {draw,scene,steps,labels:callouts,stageName,sources}=await load(name)
+ const annotate=annotations(stack,scene,camera,callouts)
  const end=shots[name].seconds
  const slider=$('input'),rail=$('#progress'),play=$('#play')
- $('#mode').href=stack?'/':'?scene=stack'
- $('#mode span').textContent=stack?'Wafer study':'Metal stack'
+ $('#mode').href=chapter||stack?'?scene=style':'?scene=stack'
+ $('#mode span').textContent=chapter||stack?'Wafer study':'Metal stack'
  $('#mode').ariaLabel=$('#mode span').textContent
  $('#duration').textContent='/ '+fmt(end)
  slider.max=end
- const labels=stack?['Compact','Explode','Section']:['Wafer','Pattern','Wiring','FinFET']
- const stop=i=>stack?steps[i]?.[0]:[0,4,8,13][i]
+ if(chapter){
+   document.body.classList.add('quartz')
+   document.title='Quartz to a mirror · Sand to Silicon'
+   $('#fact').hidden=false
+ }
+ const labels=chapter?steps.map(s=>s[3]):stack?['Compact','Explode','Section']:['Wafer','Pattern','Wiring','FinFET']
+ const stop=i=>stack||chapter?steps[i]?.[0]:[0,4,8,13][i]
  const markers=steps.map((_,i)=>{
    const t=stop(i)
    const btn=document.createElement('button')
@@ -88,22 +93,30 @@ async function main(){
      const [,title,desc]=steps[index]
      $('h1').textContent=title;$('#copy').textContent=desc
      $('#number').textContent='0'+(index+1)+' / 0'+steps.length
-     $('#category').textContent=stack?'Layer study':'Silicon study'
+     $('#category').textContent=chapter?'Quartz to a mirror':stack?'Layer study':'Silicon study'
      $('#zoom span').textContent=index===steps.length-1?'Back to start':stack?'Next view':'Zoom in a level'
+     if(chapter){
+       $('#fact').textContent=steps[index][4]
+       $('#references').innerHTML=sources(index)
+     }
      markers.forEach((b,j)=>b.classList.toggle('selected',j===index))
    }
+   if(chapter){
+     $('#back').hidden=t<.01
+     $('#zoom span').textContent=t>=81?'Back to start':'Next view'
+   }
    const dim=$('#dimension')
-   dim.hidden=stack||t>4.52||Math.abs(orbit.y)>14
+   dim.hidden=stack||(chapter?t<80.5||t>82.5:t>4.52)||Math.abs(orbit.y)>14
    if(!dim.hidden){
      const p=camera.position
      const n=Math.hypot(p.x,p.z)
-     bounds.set(p.z/n,0,-p.x/n).project(camera)
+     bounds.set(p.z/n,chapter?1.25:0,-p.x/n).project(camera)
      dim.style.width=Math.abs(bounds.x-(camera.aspect<1.12?0:.322))*100+'%'
-     bounds.set(p.x/n,0,p.z/n).project(camera)
+     bounds.set(p.x/n,chapter?1.25:0,p.z/n).project(camera)
      dim.style.top=Math.min(83,50-50*bounds.y+3.6)+'%'
    }
    const tag=$('#tag')
-   tag.textContent=stack?'72 layers  ·  Simplified':t>=1.5&&t<5.6?'After fabrication  ·  Time compressed':t>13.9?'Gate cross-section · Simplified':t>=10.12?'Enlarged switch · Simplified':t>=8.3?'Layers slide aside · Simplified':t>=5.6?'Simplified':''
+   tag.textContent=chapter?stageName(t):stack?'72 layers  ·  Simplified':t>=1.5&&t<5.6?'After fabrication  ·  Time compressed':t>13.9?'Gate cross-section · Simplified':t>=10.12?'Enlarged switch · Simplified':t>=8.3?'Layers slide aside · Simplified':t>=5.6?'Simplified':''
    if(t>=end&&playing)pause()
  }
  function pause(){playing=false;cancelAnimationFrame(raf);play.ariaLabel='Play'}
@@ -118,11 +131,13 @@ async function main(){
  play.onclick=toggle
  $('#reset').onclick=()=>seek(0)
  $('#speed').onclick=e=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.5:1;e.currentTarget.textContent=speed+'×'}
- $('#zoom').onclick=()=>seek(stop(index+1)??0)
+ const anchors=shots[name].locks.map(v=>v[0]).filter(a=>a<end)
+ $('#zoom').onclick=()=>seek(chapter?anchors.find(a=>a>t+.01)??0:stop(index+1)??0)
+ $('#back').onclick=()=>seek(anchors.findLast(a=>a<t-.01)??0)
  $('#sources').onclick=()=>{pause();$('#info').showModal()}
  $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  slider.oninput=()=>seek(+slider.value)
- addEventListener('wheel',e=>{if(!$('#info').open)seek(t+e.deltaY*.004)},{passive:true})
+ addEventListener('wheel',e=>{if(!$('#info').open)seek(t+e.deltaY*(chapter?.009:.004))},{passive:true})
  addEventListener('keydown',e=>{
    if($('#info').open||e.target.closest('input,button,a'))return
    if(e.code==='Space')toggle()

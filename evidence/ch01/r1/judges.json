@@ -1,0 +1,8 @@
+{
+ "visual":{"lighting":7,"materials":6,"composition":8,"motion":7,"labels":8,"atmosphere":7,"overall":7,
+ "notes":["Grain reads as gold. Add fractures and translucency.","Melt sides look flat and the ingot looks machined.","The discs are thick. Ladle and outlet crowd other elements.","Follow the material and correct the final caption."]},
+ "accuracy":{"overall":9,"issues":["An image of a mirror wafer does not demonstrate the crystal structure."],
+ "simplifications":["Gas preparation and slurry omitted.","Thickness and cut gaps exaggerated."]},
+ "clarity":{"overall":8.4,"beats":[10,9,7,8,9,9,7],
+ "notes":["Where does carbon monoxide go?","Trace impurities and vaporization.","Explain why crystal boundaries matter.","Check ingot callout. Make etching visible and match the final label."]}
+}

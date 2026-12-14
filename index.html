@@ -11,7 +11,7 @@
 <canvas id="world" aria-label="Interactive silicon model. Drag to orbit, scroll to explore." tabindex="0"></canvas>
 <div class="shade"></div>
 <header>
- <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 13L20 4L38 13L20 22Z" fill="#6ceafa"/><path d="M2 20L20 29L38 20M2 27L20 36L38 27" fill="none" stroke-width="3" stroke="#6ceafa"/></svg>Sand to Silicon</div>
+ <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 13L20 4L38 13L20 22Z" fill="#6ceafa"/><path d="M2 20L20 29L38 20M2 27L20 36L38 27" fill="none" stroke-width="3" stroke="#6ceafa"/></svg>Sand to Silicon</a>
  <nav>
   <a id="mode"><i data-lucide="layers-3"></i><span>Metal stack</span></a>
   <button id="sources" aria-label="Sources"><i data-lucide="book-open"></i><span>Sources</span></button>
@@ -23,6 +23,8 @@
   <div id="chapter"><b id="number"></b><em></em><span id="category"></span></div>
   <h1></h1>
   <p id="copy"></p>
+  <div id="fact" hidden></div>
+  <button id="back" aria-label="Previous view" hidden>←</button>
   <button id="zoom"><i data-lucide="scan-search"></i><span>Zoom in a level</span></button>
  </section>
  <svg id="leaders" aria-hidden="true"></svg>
@@ -44,12 +46,14 @@
 </main>
 <dialog id="info">
  <form method="dialog"><button aria-label="Close"><i data-lucide="x"></i></button></form>
+ <div id="references">
  <h2>Sources &amp; scale</h2>
  <p>This study compresses many fabrication steps into one camera move. Colors identify materials. Film thicknesses, spacing and the selected die are enlarged for visibility.</p>
  <p>The stress test uses 16 metal levels and 56 dielectric films. This illustrative stack doesn’t represent any specific commercial chip.</p>
  <a href="https://www.sumcosi.com/english/products/process/" target="_blank" rel="noopener">SUMCO · Silicon wafer production ↗</a>
  <a href="https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made" target="_blank" rel="noopener">ASML · How microchips are made ↗</a>
  <a href="https://www.intel.com/content/dam/www/public/us/en/documents/backgrounders/standards-22nm-3d-tri-gate-transistors-presentation.pdf" target="_blank" rel="noopener">Intel · Tri-Gate transistors ↗</a>
+ </div>
 </dialog>
 <aside id="status">Preparing the model…</aside>
 <dialog id="results">
@@ -57,7 +61,7 @@
  <p>Copy the complete report to compare runs.</p>
  <button id="copyResults">Copy results</button>
  <textarea readonly aria-label="Benchmark JSON"></textarea>
- <a href="/">Return to the wafer</a>
+ <a href="/">Return to the journey</a>
 </dialog>
 <script type="module" src="/src/main.js"></script>
 </body></html>
