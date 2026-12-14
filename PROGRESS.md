@@ -1,6 +1,6 @@
 # From Sand to Silicon · Progress
 
-**Current checkpoint — Step 0, storyboard review.** Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
+**Current checkpoint — approved storyboard revision.** Start each session with [DESIGN.md](DESIGN.md) and this log. [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
 
 ## Round 00 · 2026-12-14 · Storyboard and reference baseline
 
@@ -41,3 +41,9 @@ Show the storyboard and wait for review before building. After approval, Step 1 
 At the first GPU-affecting checkpoint, add **BENCH NEEDED** with the actual setup commands and working benchmark URL. Require 2940 × 1666 on an M5 MacBook Air with Low Power Mode off, p95 ≤ 16.7 ms, worst ≤ 33 ms, no frames over 33.3 ms and zero resolution drops. Do not infer these numbers from Cloud. The wafer-to-FinFET style test follows instrumentation and has its own approval stop.
 
 For later rounds record one change, baseline and candidate measurements, locked evidence paths, judge JSON and per-category deltas, acceptance or reversal reason, commit and next action. Preserve every existing score floor. Target at least 8 across all judges and 9 for the full trace.
+
+## Round 01 · Narration and timing
+
+[Scratch script](NARRATION.md) · The 140 wpm pass flagged 10.02 and 10.05 after expanding spoken numbers and initials. Both are shorter now. All 96 reads fit with 1–3 seconds of final rest. Total 20:08 → 21:01. Chapter 9 grew from 2:25 to 3:12. The four-column locator and early instruction-field introduction move the explanation ahead of the switch. The C1 → C2 → C3 sequence now gets 23 seconds. Eight toy-example beats keep their tag. Time jumps pair a stage name and changed object with a clock marker, including a two-second wheel hold in 04.14.
+
+Rechecked 202 camera timestamps, local links and numerical examples. No renderer, frame evidence or judge scores in this editorial change. Next, instrument the style and stress scenes before producing their first evidence.

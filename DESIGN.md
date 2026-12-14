@@ -1,24 +1,24 @@
 # From Sand to Silicon
 
-**Storyboard for review**　·　11 chapters　·　96 beats　·　20:08 proposed running time
+**Revised storyboard**　·　11 chapters　·　96 beats　·　21:01 proposed running time
 
 A grain of quartz becomes a polished wafer. One line of code takes us inside a transistor. The final word brings us back to the grain.
 
-[Full trace](#09-the-full-trace)　·　[Worked examples](#worked-examples)　·　[Camera views](#repeatable-camera-views)　·　[60 reference frames](REFS.md)　·　[Progress](PROGRESS.md)
+[Scratch narration](NARRATION.md)　·　[Full trace](#09-the-full-trace)　·　[Worked examples](#worked-examples)　·　[Camera views](#repeatable-camera-views)　·　[60 reference frames](REFS.md)　·　[Progress](PROGRESS.md)
 
 | Start | Chapter | Time | Question |
 | --- | --- | ---: | --- |
 | 00:00 | [01 Quartz to a mirror](#01-quartz-to-a-mirror) | 01:23 | How do we turn silica into a single crystal of silicon? |
 | 01:23 | [02 One switch](#02-one-switch) | 01:35 | What has to move for a switch with no moving parts to turn on? |
 | 02:58 | [03 Drawing a chip](#03-drawing-a-chip) | 01:34 | Who decided where that gate belongs? |
-| 04:32 | [04 Inside the fab](#04-inside-the-fab) | 02:59 | How can a flat pattern become a three-dimensional circuit? |
-| 07:31 | [05 From die to motherboard](#05-from-die-to-motherboard) | 01:35 | How does a signal leave the die? |
-| 09:06 | [06 Logic and memory](#06-logic-and-memory) | 02:04 | How do switches add numbers and remember the result? |
-| 11:10 | [07 A working core](#07-a-working-core) | 01:13 | What tells the adder when to run? |
-| 12:23 | [08 Software takes the controls](#08-software-takes-the-controls) | 01:33 | How does an expression become bytes the core can fetch? |
-| 13:56 | [09 The full trace](#09-the-full-trace) | 02:25 | What actually changes when this one line runs? |
-| 16:21 | [10 Parallel arithmetic](#10-parallel-arithmetic) | 01:21 | What changes when we need a million answers? |
-| 17:42 | [11 The next token](#11-the-next-token) | 02:26 | How can repeated arithmetic put a word on screen? |
+| 04:32 | [04 Inside the fab](#04-inside-the-fab) | 03:02 | How can a flat pattern become a three-dimensional circuit? |
+| 07:34 | [05 From die to motherboard](#05-from-die-to-motherboard) | 01:35 | How does a signal leave the die? |
+| 09:09 | [06 Logic and memory](#06-logic-and-memory) | 02:04 | How do switches add numbers and remember the result? |
+| 11:13 | [07 A working core](#07-a-working-core) | 01:14 | What tells the adder when to run? |
+| 12:27 | [08 Software takes the controls](#08-software-takes-the-controls) | 01:35 | How does an expression become bytes the core can fetch? |
+| 14:02 | [09 The full trace](#09-the-full-trace) | 03:12 | What actually changes when this one line runs? |
+| 17:14 | [10 Parallel arithmetic](#10-parallel-arithmetic) | 01:21 | What changes when we need a million answers? |
+| 18:35 | [11 The next token](#11-the-next-token) | 02:26 | How can repeated arithmetic put a word on screen? |
 
 ## How to read the film
 
@@ -104,7 +104,7 @@ Skim the hex floor toward a pile of quartz sand. Lock onto a translucent grain a
 
 `00:11–00:21`　10 s　·　**Locks** 00:13 X → 00:19 C　·　**Palette** T O
 
-Match the facet to a lump of quartz between carbon electrodes. Cut the furnace wall away and follow the glowing tap stream.
+Match the facet to a lump of quartz between carbon electrodes. Cut the furnace wall away and follow the glowing tap stream. **Time jump** · Reduction → tapping / furnace mouth to ladle. Display the small clock marker “later” throughout the change.
 
 > In an electric furnace, carbon takes oxygen away from silica. Molten silicon collects below, still carrying impurities.
 
@@ -114,7 +114,7 @@ Match the facet to a lump of quartz between carbon electrodes. Cut the furnace w
 
 `00:21–00:33`　12 s　·　**Locks** 00:23 F → 00:31 W　·　**Palette** T Si
 
-Follow a bright droplet into a process diagram. Condensation separates a chlorosilane stream. Track the clean outlet into a bell-shaped reactor.
+Follow a bright droplet into a process diagram. Condensation separates a chlorosilane stream. Track the clean outlet into a bell-shaped reactor. **Time jump** · Purification / ladle to distillation column. Display the small clock marker “later” throughout the change.
 
 > We turn the silicon into a compound called trichlorosilane, which we can distill. That lets us separate out much smaller traces of contamination.
 
@@ -124,7 +124,7 @@ Follow a bright droplet into a process diagram. Condensation separates a chloros
 
 `00:33–00:46`　13 s　·　**Locks** 00:35 W → 00:44 X　·　**Palette** Si T
 
-Rise beside hot slim rods as a silver coating thickens. Resolve all nine nines beside a fractured rod.
+Rise beside hot slim rods as a silver coating thickens. Resolve all nine nines beside a fractured rod. **Time jump** · Deposition / thin rod to thick rod. Display the small clock marker “later” throughout the change.
 
 > Inside the reactor, silicon builds up on hot rods. Count the nines in this example. Even this clean, the rod still contains many crystals.
 
@@ -134,7 +134,7 @@ Rise beside hot slim rods as a silver coating thickens. Resolve all nine nines b
 
 `00:46–00:58`　12 s　·　**Locks** 00:48 X → 00:56 F　·　**Palette** Si O T
 
-Track one fragment into a quartz crucible. A small seed touches the glowing pool, then rises with a narrow neck as the crucible rotates.
+Track one fragment into a quartz crucible. A small seed touches the glowing pool, then rises with a narrow neck as the crucible rotates. **Time jump** · Crystal growth / seed to shoulder. Display the small clock marker “later” throughout the change.
 
 > Melt the pieces again and touch the surface with a single crystal. As the seed rises, fresh silicon freezes in the same orientation.
 
@@ -144,7 +144,7 @@ Track one fragment into a quartz crucible. A small seed touches the glowing pool
 
 `00:58–01:11`　13 s　·　**Locks** 01:00 F → 01:09 W　·　**Palette** Si T
 
-Ride the bright vertical reflection up the widening shoulder, as in 30. Roll to face the cylindrical body and bring parallel saw wires into focus.
+Ride the bright vertical reflection up the widening shoulder, as in 30. Roll to face the cylindrical body and bring parallel saw wires into focus. **Time jump** · Shaping → slicing / hoist to grinder to wire saw. Display the small clock marker “later” throughout the change.
 
 > The neck widens into a long cylinder called an ingot. After shaping, a web of fine wires cuts it into discs.
 
@@ -154,7 +154,7 @@ Ride the bright vertical reflection up the widening shoulder, as in 30. Roll to 
 
 `01:11–01:23`　12 s　·　**Locks** 01:13 W → 01:21 M　·　**Palette** Si T
 
-Follow one disc out of the stack in 31. Lap both faces, rinse after etch, sweep a polishing pad aside and reveal the unbroken stripe. Draw a diameter caliper.
+Follow one disc out of the stack in 31. Lap both faces, rinse after etch, sweep a polishing pad aside and reveal the unbroken stripe. Draw a diameter caliper. **Time jump** · Finishing / abrasive lap to polishing pad. Display the small clock marker “later” throughout the change.
 
 > Sawing leaves damage. Lapping evens the faces, etching removes damaged material, and polishing leaves a mirror. This wafer measures three hundred millimeters across.
 
@@ -236,7 +236,7 @@ Follow the gate outline through side-by-side historical sections. Lift one fin o
 
 Slice perpendicular to current. Separate a second device into stacked channels with gate material below, above and beside each. Rotate to the current axis for a length bracket.
 
-> Now the gate can surround each sheet. In one IBM research device the gate length was twelve nanometers, even though the generation was called two nanometers.
+> The gate surrounds each sheet. In IBM’s two nanometer research device, the gate itself was twelve nanometers long.
 
 **Accuracy**　Use the IBM 2 nm research example. Distinguish longitudinal gate length from transverse sheet width. Line up the published microscopy inset only when reuse is cleared.
 
@@ -336,7 +336,7 @@ Track the repaired path to a narrow gap. Flash a spacer gauge, then overlay extr
 
 `04:19–04:32`　13 s　·　**Locks** 04:21 P → 04:30 X　·　**Palette** Si T U
 
-Zoom into one polygon in the GDSII stream. Carry its corner through pattern correction to a writer tracing an absorber on a reflective reticle.
+Zoom into one polygon in the GDSII stream. Carry its corner through pattern correction to a writer tracing an absorber on a reflective reticle. **Time jump** · Mask writing / corrected file to reticle. Display the small clock marker “later” throughout the change.
 
 > The finished layout goes to the mask shop. A writer turns corrected shapes into patterns on a physical mask. Follow this corner into the scanner.
 
@@ -356,7 +356,7 @@ Zoom into one polygon in the GDSII stream. Carry its corner through pattern corr
 
 `04:32–04:44`　12 s　·　**Locks** 04:34 W → 04:42 F　·　**Palette** T Si
 
-Withdraw from the reticle into a bright aisle. Follow an amber carrier overhead. Split the frame as in 05, wafer history at left and current tool at right.
+Withdraw from the reticle into a bright aisle. Follow an amber carrier overhead. Split the frame as in 05, wafer history at left and current tool at right. **Time jump** · Wafer transfer / ceiling carrier to load port. Display the small clock marker “later” throughout the change.
 
 > The mask waits in the scanner. Our wafer has work to do first. A sealed carrier moves it between tools in the cleanroom.
 
@@ -366,7 +366,7 @@ Withdraw from the reticle into a bright aisle. Follow an amber carrier overhead.
 
 `04:44–04:55`　11 s　·　**Locks** 04:46 F → 04:53 X　·　**Palette** Si O T
 
-Match a round load port to the wafer. Tilt through a window as an off-white layer grows at the silicon interface. Arc the first hex badge above it.
+Match a round load port to the wafer. Tilt through a window as an off-white layer grows at the silicon interface. Arc the first hex badge above it. **Time jump** · Oxidation / bare surface to oxide. Display the small clock marker “later” throughout the change.
 
 > Heating silicon in oxygen can grow a layer of silicon dioxide. Some of the original silicon becomes part of that layer.
 
@@ -376,7 +376,7 @@ Match a round load port to the wafer. Tilt through a window as an off-white laye
 
 `04:55–05:05`　10 s　·　**Locks** 04:57 W → 05:03 P　·　**Palette** R Si T
 
-Swing out along the dispense arm in 22. Follow a green drop outward as the wafer spins. A small section beneath shows the film thinning.
+Swing out along the dispense arm in 22. Follow a green drop outward as the wafer spins. A small section beneath shows the film thinning. **Time jump** · Bake / spin chuck to hotplate. Display the small clock marker “later” throughout the change.
 
 > Liquid photoresist spreads over the spinning surface. A bake drives off solvent and leaves a light-sensitive film.
 
@@ -406,7 +406,7 @@ Lean into the folded beam in 24. Trace the illuminator to the reticle and the re
 
 `05:33–05:44`　11 s　·　**Locks** 05:35 F → 05:42 M　·　**Palette** R O U
 
-Dive into the illuminated strip. Darken the exposed resist, pass a bake marker, then let developer clear those stripes. Track the original corner.
+Dive into the illuminated strip. Darken the exposed resist, pass a bake marker, then let developer clear those stripes. Track the original corner. **Time jump** · Development / hotplate to developer nozzle. Display the small clock marker “later” throughout the change.
 
 > Exposure changes the resist chemistry. After baking, developer washes away the exposed parts of this positive resist. Open windows remain.
 
@@ -416,7 +416,7 @@ Dive into the illuminated strip. Darken the exposed resist, pass a bake marker, 
 
 `05:44–05:56`　12 s　·　**Locks** 05:46 M → 05:54 X　·　**Palette** R O X
 
-Turn to the section in 16. Orange streaks descend through the windows. Stop on the underlying layer, strip the remaining mask and rinse.
+Turn to the section in 16. Orange streaks descend through the windows. Stop on the underlying layer, strip the remaining mask and rinse. **Time jump** · Etch → strip / plasma head to rinse. Display the small clock marker “later” throughout the change.
 
 > A plasma removes the uncovered material. The remaining resist protects other regions. Once the pattern is transferred we can strip it away.
 
@@ -426,7 +426,7 @@ Turn to the section in 16. Orange streaks descend through the windows. Stop on t
 
 `05:56–06:07`　11 s　·　**Locks** 05:58 X → 06:05 W　·　**Palette** J F R
 
-Advance the badge rail to a separate implant step. Align a new mask over silicon, follow purple phosphorus tracks, then clear the mask for annealing.
+Advance the badge rail to a separate implant step. Align a new mask over silicon, follow purple phosphorus tracks, then clear the mask for annealing. **Time jump** · Anneal / ion beam to heater. Display the small clock marker “later” throughout the change.
 
 > Another mask selects where ions enter silicon. A later heat treatment repairs much of the damage and makes dopants electrically active.
 
@@ -436,7 +436,7 @@ Advance the badge rail to a separate implant step. Align a new mask over silicon
 
 `06:07–06:21`　14 s　·　**Locks** 06:09 W → 06:19 C　·　**Palette** G F O T
 
-Replay patterned isolation, fin definition, a temporary gate, spacers and source and drain formation. Section the replacement gate and light the contacts.
+Replay patterned isolation, fin definition, a temporary gate, spacers and source and drain formation. Section the replacement gate and light the contacts. **Time jump** · Gate replacement / temporary gate to metal gate. Display the small clock marker “later” throughout the change.
 
 > Several patterns cooperate to make one switch. In this example a temporary gate marks the channel while neighboring regions take shape. A final gate replaces it.
 
@@ -446,7 +446,7 @@ Replay patterned isolation, fin definition, a temporary gate, spacers and source
 
 `06:21–06:34`　13 s　·　**Locks** 06:23 C → 06:32 M　·　**Palette** O Cu X
 
-Climb from a contact to a patterned dielectric. Clear a short vertical opening and a long trench. Pin the contact at the bottom of both views.
+Climb from a contact to a patterned dielectric. Clear a short vertical opening and a long trench. Pin the contact at the bottom of both views. **Time jump** · Pattern transfer / solid film to open trench. Display the small clock marker “later” throughout the change.
 
 > A transistor needs connections above it. The trench sets the path across this layer. A via carries the connection down to the one below.
 
@@ -456,7 +456,7 @@ Climb from a contact to a patterned dielectric. Clear a short vertical opening a
 
 `06:34–06:48`　14 s　·　**Locks** 06:36 M → 06:46 X　·　**Palette** Cu T O
 
-Open the chamber in 25. A barrier lines the recess, then golden particles form a thin seed. Match to a plating bath as copper fills the recess.
+Open the chamber in 25. A barrier lines the recess, then golden particles form a thin seed. Match to a plating bath as copper fills the recess. **Time jump** · Plating / sputter target to bath. Display the small clock marker “later” throughout the change.
 
 > A thin barrier helps keep copper out of the surrounding material. A conductive seed gives electroplating a place to start. Copper grows until it covers the surface.
 
@@ -466,7 +466,7 @@ Open the chamber in 25. A barrier lines the recess, then golden particles form a
 
 `06:48–06:59`　11 s　·　**Locks** 06:50 X → 06:57 W　·　**Palette** Cu O T
 
-Pass from excess metal to the rotating carrier and wet pad in 26. Show a synchronized upright cutaway as the high spots vanish.
+Pass from excess metal to the rotating carrier and wet pad in 26. Show a synchronized upright cutaway as the high spots vanish. **Time jump** · Polishing / rough to planar copper. Display the small clock marker “later” throughout the change.
 
 > A polishing pad and slurry remove the excess copper. Separate wires remain in the trenches, level with the surrounding surface.
 
@@ -476,7 +476,7 @@ Pass from excess metal to the rotating carrier and wet pad in 26. Show a synchro
 
 `06:59–07:10`　11 s　·　**Locks** 07:01 W → 07:08 P　·　**Palette** T Si Cu
 
-Carry the rinsed wafer beneath an inspection head. Lock two registration marks together while cleaning and inspection badges orbit into view.
+Carry the rinsed wafer beneath an inspection head. Lock two registration marks together while cleaning and inspection badges orbit into view. **Time jump** · Inspection / rinse head to optics. Display the small clock marker “later” throughout the change.
 
 > The next pattern has to land in the right place. Measurements on the wafer guide corrections for later exposures.
 
@@ -484,9 +484,9 @@ Carry the rinsed wafer beneath an inspection head. Lock two registration marks t
 
 ### 04.14　Seventy and counting
 
-`07:10–07:31`　21 s　·　**Locks** 07:12 P → 07:29 F　·　**Palette** Cu O T
+`07:10–07:34`　24 s　·　**Locks** 07:12 P → 07:32 F　·　**Palette** Cu O T
 
-Show one loop at normal presentation speed before increasing the rate. Wrap the badges around the section in 19. Fire the blue burst in 28, accelerate past 70, then unfold fine local lines into broad upper routes like 10.
+At +0 s show one full loop. At +7 s pause the wheel for two seconds with the first layer isolated. At +9 s resume and accelerate. Show one loop at normal presentation speed before increasing the rate. Wrap the badges around the section in 19. Fire the blue burst in 28, accelerate past 70, then unfold fine local lines into broad upper routes like 10. **Time jump** · Repeated patterning / growing layer counter and shifting tool icons. Display the small clock marker “later” throughout the change.
 
 > Now repeat, with a different pattern each time. A complex chip can have scores of patterned layers. The finest wiring sits closest to the switches.
 
@@ -504,9 +504,9 @@ Show one loop at normal presentation speed before increasing the rate. Wrap the 
 
 ### 05.01　Probe the wafer
 
-`07:31–07:41`　10 s　·　**Locks** 07:33 F → 07:39 W　·　**Palette** Si T H
+`07:34–07:44`　10 s　·　**Locks** 07:36 F → 07:42 W　·　**Palette** Si T H
 
-Fold the accordion shut. Pull out through a die boundary until probe tips touch pads. Toggle a wafer test map, then hide it before dicing.
+Fold the accordion shut. Pull out through a die boundary until probe tips touch pads. Toggle a wafer test map, then hide it before dicing. **Time jump** · Probe / tips advance to next site. Display the small clock marker “later” throughout the change.
 
 > Tiny probes put electrical test patterns into each die. The wafer map records which dies passed the checks.
 
@@ -514,9 +514,9 @@ Fold the accordion shut. Pull out through a die boundary until probe tips touch 
 
 ### 05.02　Separate the dies
 
-`07:41–07:51`　10 s　·　**Locks** 07:43 W → 07:49 P　·　**Palette** Si T
+`07:44–07:54`　10 s　·　**Locks** 07:46 W → 07:52 P　·　**Palette** Si T
 
-Track a blade along a scribe street on dicing tape. Lift one passing die straight from the map. Show the neighboring kerf.
+Track a blade along a scribe street on dicing tape. Lift one passing die straight from the map. Show the neighboring kerf. **Time jump** · Dicing / saw to pickup tool. Display the small clock marker “later” throughout the change.
 
 > The saw follows empty lanes between dies. A pickup tool lifts a passing die for assembly.
 
@@ -524,9 +524,9 @@ Track a blade along a scribe street on dicing tape. Lift one passing die straigh
 
 ### 05.03　Turn it over
 
-`07:51–08:02`　11 s　·　**Locks** 07:53 P → 08:00 M　·　**Palette** Si Cu B
+`07:54–08:05`　11 s　·　**Locks** 07:56 P → 08:03 M　·　**Palette** Si Cu B
 
-Roll with the bumped die to face the substrate. Align the corner markers. Close the gap in 32 and replace blue guides with real joints.
+Roll with the bumped die to face the substrate. Align the corner markers. Close the gap in 32 and replace blue guides with real joints. **Time jump** · Bonding / open to joined bumps. Display the small clock marker “later” throughout the change.
 
 > The die turns face down. Tiny bumps join its pads to a substrate that spreads the connections farther apart.
 
@@ -534,9 +534,9 @@ Roll with the bumped die to face the substrate. Align the corner markers. Close 
 
 ### 05.04　Remove heat and test
 
-`08:02–08:16`　14 s　·　**Locks** 08:04 M → 08:14 X　·　**Palette** T Si B
+`08:05–08:19`　14 s　·　**Locks** 08:07 M → 08:17 X　·　**Palette** T Si B
 
-Rise through the back of the die to the interface material and lid. Close the package, attach a test socket and sweep operating points.
+Rise through the back of the die to the interface material and lid. Close the package, attach a test socket and sweep operating points. **Time jump** · Final test / lid to test socket. Display the small clock marker “later” throughout the change.
 
 > A metal lid helps heat spread away from the die. Final tests check which operating conditions this package can meet. Those results help sort parts into bins.
 
@@ -544,7 +544,7 @@ Rise through the back of the die to the interface material and lid. Close the pa
 
 ### 05.05　Draw the board
 
-`08:16–08:27`　11 s　·　**Locks** 08:18 X → 08:25 P　·　**Palette** B Cu
+`08:19–08:30`　11 s　·　**Locks** 08:21 X → 08:28 P　·　**Palette** B Cu
 
 Follow one package ball into a schematic net, then lay its two endpoint footprints on a green board. Fade in pad numbers before routing.
 
@@ -554,7 +554,7 @@ Follow one package ball into a schematic net, then lay its two endpoint footprin
 
 ### 05.06　Inside a board
 
-`08:27–08:40`　13 s　·　**Locks** 08:29 P → 08:38 X　·　**Palette** B Cu O
+`08:30–08:43`　13 s　·　**Locks** 08:32 P → 08:41 X　·　**Palette** B Cu O
 
 Peel up the solder mask. Slice through a plated via and spread copper planes apart around it. Highlight an antipad and a nearby decoupling capacitor.
 
@@ -564,7 +564,7 @@ Peel up the solder mask. Slice through a plated via and spread copper planes apa
 
 ### 05.07　Reach memory
 
-`08:40–08:53`　13 s　·　**Locks** 08:42 X → 08:51 M　·　**Palette** B D A
+`08:43–08:56`　13 s　·　**Locks** 08:45 X → 08:54 M　·　**Palette** B D A
 
 Fly beside a data trace from the controller to DRAM. Show the reference plane below it and a matched strobe pair alongside.
 
@@ -574,9 +574,9 @@ Fly beside a data trace from the controller to DRAM. Show the reference plane be
 
 ### 05.08　Populate the board
 
-`08:53–09:06`　13 s　·　**Locks** 08:55 M → 09:04 W　·　**Palette** T B Cu
+`08:56–09:09`　13 s　·　**Locks** 08:58 M → 09:07 W　·　**Palette** T B Cu
 
-Ride up the placement nozzle. Follow stencil paste, pick and place, reflow and cooling. Orbit the finished motherboard and dive into a processor supply contact.
+Ride up the placement nozzle. Follow stencil paste, pick and place, reflow and cooling. Orbit the finished motherboard and dive into a processor supply contact. **Time jump** · Assembly / nozzle to reflow oven. Display the small clock marker “later” throughout the change.
 
 > Machines place components on solder paste. Heat melts the solder, and cooling fixes the joints. Now we can follow power into a working circuit.
 
@@ -596,7 +596,7 @@ Ride up the placement nozzle. Follow stencil paste, pick and place, reflow and c
 
 ### 06.01　Invert a voltage
 
-`09:06–09:19`　13 s　·　**Locks** 09:08 W → 09:17 C　·　**Palette** G F H E
+`09:09–09:22`　13 s　·　**Locks** 09:11 W → 09:20 C　·　**Palette** G F H E
 
 Descend from power rails to a pMOS above an nMOS. Raise the shared input and watch the charged output fall. Reverse the input to recharge it.
 
@@ -606,7 +606,7 @@ Descend from power rails to a pMOS above an nMOS. Raise the shared input and wat
 
 ### 06.02　Series and parallel
 
-`09:19–09:32`　13 s　·　**Locks** 09:21 C → 09:30 F　·　**Palette** G H
+`09:22–09:35`　13 s　·　**Locks** 09:24 C → 09:33 F　·　**Palette** G H
 
 Orbit two nMOS devices into series under parallel pMOS devices. Highlight both-high. Exchange the arrangements to reveal NOR.
 
@@ -616,7 +616,7 @@ Orbit two nMOS devices into series under parallel pMOS devices. Highlight both-h
 
 ### 06.03　Build with NAND
 
-`09:32–09:45`　13 s　·　**Locks** 09:34 F → 09:43 P　·　**Palette** H Cu
+`09:35–09:48`　13 s　·　**Locks** 09:37 F → 09:46 P　·　**Palette** H Cu
 
 Fold each four-device cluster into a NAND symbol. Tie inputs together, then tile copies into AND, OR, NOR, XOR and XNOR networks.
 
@@ -626,7 +626,7 @@ Fold each four-device cluster into a NAND symbol. Tie inputs together, then tile
 
 ### 06.04　Half an addition
 
-`09:45–09:57`　12 s　·　**Locks** 09:47 P → 09:55 H　·　**Palette** D H
+`09:48–10:00`　12 s　·　**Locks** 09:50 P → 09:58 H　·　**Palette** D H
 
 Move the two low bits of 5 and 3 onto XOR and AND. Lift their carry one column left. Pin the rightmost sum digit.
 
@@ -636,7 +636,7 @@ Move the two low bits of 5 and 3 onto XOR and AND. Lift their carry one column l
 
 ### 06.05　Make room for carry
 
-`09:57–10:09`　12 s　·　**Locks** 09:59 H → 10:07 F　·　**Palette** D H
+`10:00–10:12`　12 s　·　**Locks** 10:02 H → 10:10 F　·　**Palette** D H
 
 Slide a third bit into the next column. Open two half adders and join the carry paths at an OR gate.
 
@@ -646,7 +646,7 @@ Slide a third bit into the next column. Open two half adders and join the carry 
 
 ### 06.06　The ripple
 
-`10:09–10:22`　13 s　·　**Locks** 10:11 F → 10:20 W　·　**Palette** Cu D H
+`10:12–10:25`　13 s　·　**Locks** 10:14 F → 10:23 W　·　**Palette** Cu D H
 
 Pull back to four cells. Start at the right and light the carry between columns until 0101 + 0011 settles to 1000.
 
@@ -656,7 +656,7 @@ Pull back to four cells. Start at the right and light the carry between columns 
 
 ### 06.07　Hold a state
 
-`10:22–10:33`　11 s　·　**Locks** 10:24 W → 10:31 P　·　**Palette** H Cu
+`10:25–10:36`　11 s　·　**Locks** 10:27 W → 10:34 P　·　**Palette** H Cu
 
 Bend two NOR outputs back into the opposite inputs. Pulse set and release it. Let the held state outlast the pulse, then reset.
 
@@ -666,7 +666,7 @@ Bend two NOR outputs back into the opposite inputs. Pulse set and release it. Le
 
 ### 06.08　Sample an edge
 
-`10:33–10:46`　13 s　·　**Locks** 10:35 P → 10:44 H　·　**Palette** D H K
+`10:36–10:49`　13 s　·　**Locks** 10:38 P → 10:47 H　·　**Palette** D H K
 
 Unroll two opposite-phase latches beside a timing strip. Pass one data transition through the pair on a rising edge. Replicate the pair into a word.
 
@@ -676,7 +676,7 @@ Unroll two opposite-phase latches beside a timing strip. Pass one data transitio
 
 ### 06.09　Six switches per bit
 
-`10:46–10:58`　12 s　·　**Locks** 10:48 H → 10:56 M　·　**Palette** G H D
+`10:49–11:01`　12 s　·　**Locks** 10:51 H → 10:59 M　·　**Palette** G H D
 
 Turn the register diagram into a neighboring cache array. Lift a single SRAM cell and line up its schematic with the layout.
 
@@ -686,9 +686,9 @@ Turn the register diagram into a neighboring cache array. Lift a single SRAM cel
 
 ### 06.10　A leaking store
 
-`10:58–11:10`　12 s　·　**Locks** 11:00 M → 11:08 X　·　**Palette** G D K
+`11:01–11:13`　12 s　·　**Locks** 11:03 M → 11:11 X　·　**Palette** G D K
 
-Ride the bit line into a separate DRAM cutaway. Close the access transistor, plot falling charge, then pulse a sense and restore cycle.
+Ride the bit line into a separate DRAM cutaway. Close the access transistor, plot falling charge, then pulse a sense and restore cycle. **Time jump** · Retention / falling capacitor level to refresh. Display the small clock marker “later” throughout the change.
 
 > A DRAM cell keeps charge on a capacitor behind one switch. Charge leaks away. Refresh reads and restores the stored value in time.
 
@@ -706,7 +706,7 @@ Ride the bit line into a separate DRAM cutaway. Close the access transistor, plo
 
 ### 07.01　Find the core
 
-`11:10–11:22`　12 s　·　**Locks** 11:12 X → 11:20 P　·　**Palette** A D I Cu
+`11:13–11:25`　12 s　·　**Locks** 11:15 X → 11:23 P　·　**Palette** A D I Cu
 
 Follow the bus into a functional floorplan. Raise the register file, ALU, control and program counter. Route one address under the transparent lid.
 
@@ -716,7 +716,7 @@ Follow the bus into a functional floorplan. Raise the register file, ALU, contro
 
 ### 07.02　Where bytes wait
 
-`11:22–11:36`　14 s　·　**Locks** 11:24 P → 11:34 W　·　**Palette** A I B
+`11:25–11:39`　14 s　·　**Locks** 11:27 P → 11:37 W　·　**Palette** A I B
 
 Pull out from a nearby cache to L2, shared L3 and external RAM. Return along a hot instruction line. Pin a tag beside its index.
 
@@ -726,7 +726,7 @@ Pull out from a nearby cache to L2, shared L3 and external RAM. Return along a h
 
 ### 07.03　Fetch
 
-`11:36–11:47`　11 s　·　**Locks** 11:38 W → 11:45 M　·　**Palette** A I K
+`11:39–11:50`　11 s　·　**Locks** 11:41 W → 11:48 M　·　**Palette** A I K
 
 Follow the program counter to the L1 instruction array. A matching tag opens a line. Lift four bytes while a second address advances by four.
 
@@ -736,27 +736,27 @@ Follow the program counter to the L1 instruction array. A matching tag opens a l
 
 ### 07.04　Decode and read
 
-`11:47–11:57`　10 s　·　**Locks** 11:49 M → 11:55 P　·　**Palette** I D H
+`11:50–12:01`　11 s　·　**Locks** 11:52 M → 11:59 P　·　**Palette** I D H
 
-Swing the instruction upright and separate register indices from operation fields. Light two read ports and follow their outputs.
+Separate the ADD word into funct7, rs2, rs1, funct3, rd, opcode. Sweep a single bracket over the three operation fields, then the two sources, then the destination.
 
-> Some bits identify the operation. Others select two registers. Their contents go to the adder.
+> Six fields share this instruction. Three specify addition. Two select the registers to read, and one selects where to write.
 
 **Accuracy**　Select ADD using opcode, funct3 and funct7. Register numbers differ from the values in them.
 
 ### 07.05　Execute and write
 
-`11:57–12:10`　13 s　·　**Locks** 11:59 P → 12:08 H　·　**Palette** D K H
+`12:01–12:14`　13 s　·　**Locks** 12:03 P → 12:12 H　·　**Palette** D K H
 
-Tilt from the adder to a bypassed data-memory box. Ride the result through a selector and pulse the destination write enable.
+Open the low four columns of the adder beneath the read ports. Label the columns 8, 4, 2, 1. Send the settled result to the destination on the clock edge.
 
-> The adder produces a sum. For this instruction the processor can skip the data memory and write the answer straight back to a register.
+> Here are the four lowest bits of the adder. Read from the right. Each column can pass a carry to its neighbor.
 
 **Accuracy**　At writeback select the ALU result. Keep load and store enables low. Clocked state update follows combinational settling.
 
 ### 07.06　Overlap the work
 
-`12:10–12:23`　13 s　·　**Locks** 12:12 H → 12:21 F　·　**Palette** I K D
+`12:14–12:27`　13 s　·　**Locks** 12:16 H → 12:25 F　·　**Palette** I K D
 
 Widen the timing diagram to five stages. Introduce three instructions on successive edges. Pause a dependent consumer and dive into its instruction word.
 
@@ -778,17 +778,17 @@ Widen the timing diagram to five stages. Introduce three instructions on success
 
 ### 08.01　Read the bits
 
-`12:23–12:35`　12 s　·　**Locks** 12:25 F → 12:33 P　·　**Palette** I D
+`12:27–12:39`　12 s　·　**Locks** 12:29 F → 12:37 P　·　**Palette** I D
 
-Reseat four byte tiles into a word. Align the same bits with assembly text and pan up to the C statement that produced them.
+Assemble the bytes into the six fields from 07.04. Read x11 and x10, outline the destination x10 and dock the four-column table below the C expression.
 
-> The processor sees encoded bits. Assembly gives those bits readable names. We can trace this addition back to a line of C.
+> The fields select registers eleven and ten. Register ten will also receive the answer. The four columns below show the low bits.
 
 **Accuracy**　Disassembly alone cannot recover source. Use compiler debug locations from the known example.
 
 ### 08.02　Preprocess and parse
 
-`12:35–12:46`　11 s　·　**Locks** 12:37 P → 12:44 F　·　**Palette** I H
+`12:39–12:50`　11 s　·　**Locks** 12:41 P → 12:48 F　·　**Palette** I H
 
 Back up to the complete function. Move a cursor over the tokens and spread a syntax tree beneath the plus sign.
 
@@ -798,7 +798,7 @@ Back up to the complete function. Move a cursor over the tokens and spread a syn
 
 ### 08.03　An intermediate form
 
-`12:46–12:57`　11 s　·　**Locks** 12:48 F → 12:55 H　·　**Palette** I D
+`12:50–13:01`　11 s　·　**Locks** 12:52 F → 12:59 H　·　**Palette** I D
 
 Collapse the tree into typed operations. Fade redundant temporary storage while the single i32 addition remains linked to both parameters.
 
@@ -808,17 +808,17 @@ Collapse the tree into typed operations. Fade redundant temporary storage while 
 
 ### 08.04　Generate and assemble
 
-`12:57–13:07`　10 s　·　**Locks** 12:59 H → 13:05 P　·　**Palette** I A
+`13:01–13:13`　12 s　·　**Locks** 13:03 H → 13:11 P　·　**Palette** I A
 
-Track the IR operands to a1 and a0. Align ADD with its bytes, then place RET on the following line.
+Match rs1 to a1 and rs2 to a0. Beneath the assembly, step across the four columns from right to left, naming the carry links C1, C2 and C3. Put RET on its own line.
 
-> The compiler selects instructions and assigns registers. The assembler packs the instructions into an object file.
+> The assembler packs the instruction into four bytes. In our adder, the first three carries are called C1, C2 and C3.
 
 **Accuracy**　Inspected Clang output for RV32I. The reversed source operand order is valid because addition commutes. RET is a separate instruction.
 
 ### 08.05　Link and load
 
-`13:07–13:19`　12 s　·　**Locks** 13:09 P → 13:17 W　·　**Palette** A I
+`13:13–13:25`　12 s　·　**Locks** 13:15 P → 13:23 W　·　**Palette** A I
 
 Pull the object into a strip of code sections. A caller’s reference settles on sum. Open a memory map beside the combined executable.
 
@@ -828,7 +828,7 @@ Pull the object into a strip of code sections. A caller’s reference settles on
 
 ### 08.06　Translate an address
 
-`13:19–13:32`　13 s　·　**Locks** 13:21 W → 13:30 M　·　**Palette** A D
+`13:25–13:38`　13 s　·　**Locks** 13:27 W → 13:36 M　·　**Palette** A D
 
 Enter one virtual page, hold the offset steady and exchange the page number through a page-table entry. Return over a cached translation.
 
@@ -838,7 +838,7 @@ Enter one virtual page, hold the offset steady and exchange the page number thro
 
 ### 08.07　Ask the kernel
 
-`13:32–13:44`　12 s　·　**Locks** 13:34 M → 13:42 F　·　**Palette** I A H
+`13:38–13:50`　12 s　·　**Locks** 13:40 M → 13:48 F　·　**Palette** I A H
 
 Trace a service request across the privilege boundary. Leave a return address suspended, then return to the user lane.
 
@@ -848,7 +848,7 @@ Trace a service request across the privilege boundary. Leave a return address su
 
 ### 08.08　Share time
 
-`13:44–13:56`　12 s　·　**Locks** 13:46 F → 13:54 H　·　**Palette** K I D
+`13:50–14:02`　12 s　·　**Locks** 13:52 F → 14:00 H　·　**Palette** K I D
 
 Mark a timer interrupt on the running lane. Save one process context, resume another, then restore the first with its cursor on the addition.
 
@@ -868,9 +868,18 @@ Mark a timer interrupt on the running lane. Save one process context, resume ano
 
 [See the worked example · From source to a channel](#from-source-to-a-channel)
 
+**Clarity target ≥ 9.** From 09.04 through writeback, keep this locator pinned at the bottom. Reveal carries and sum cells only as they settle. The top bit here is the eights column of the visible nibble. Unsettled cells show a dash. Numbers run right to left. Never add the instruction fields to this view.
+
+| Low four bits | 8 | 4 | 2 | 1 |
+| --- | --- | --- | --- | --- |
+| A | 0 | 0 | 1 | 1 |
+| B | 0 | 1 | 0 | 0 → 1 |
+| Incoming carry | C3 | C2 | C1 | 0 |
+| Final sum | 1 | 0 | 0 | 0 |
+
 ### 09.01　One line
 
-`13:56–14:11`　15 s　·　**Locks** 13:58 F → 14:03 C → 14:09 P　·　**Palette** D I
+`14:02–14:17`　15 s　·　**Locks** 14:04 F → 14:09 C → 14:15 P　·　**Palette** D I
 
 Leave every other line at quarter contrast. Glide under the plus sign in `x = a + b`. Fix a = 5 and b = 3 in the margin. The cursor becomes a register bracket.
 
@@ -880,7 +889,7 @@ Leave every other line at quarter contrast. Glide under the plus sign in `x = a 
 
 ### 09.02　From plus to bytes
 
-`14:11–14:26`　15 s　·　**Locks** 14:13 P → 14:18 C → 14:24 H　·　**Palette** I A
+`14:17–14:32`　15 s　·　**Locks** 14:19 P → 14:24 C → 14:30 H　·　**Palette** I A
 
 Push the bracket through the compiled ADD. Hinge the instruction into little-endian memory order. Keep a faint source line at the top.
 
@@ -890,7 +899,7 @@ Push the bracket through the compiled ADD. Hinge the instruction into little-end
 
 ### 09.03　Find the word
 
-`14:26–14:39`　13 s　·　**Locks** 14:28 H → 14:32 C → 14:37 M　·　**Palette** A I K
+`14:32–14:45`　13 s　·　**Locks** 14:34 H → 14:38 C → 14:43 M　·　**Palette** A I K
 
 Travel with the program counter along a single address route. Peel back the cache line to a selected word. Let the instruction fill the frame at the fetch boundary.
 
@@ -900,71 +909,71 @@ Travel with the program counter along a single address route. Peel back the cach
 
 ### 09.04　Read before writing
 
-`14:39–14:52`　13 s　·　**Locks** 14:41 M → 14:45 C → 14:50 P　·　**Palette** I D H
+`14:45–15:06`　21 s　·　**Locks** 14:47 M → 14:55 C → 15:04 P　·　**Palette** I D H
 
-Split the bits into six fields. Follow rs1 to x11 and rs2 to x10. Keep a hollow outline on the future destination x10.
+Slide from the two read ports to the table. Set A to 0011. Hold the previous B bus value at 0100 until the next beat. Keep the destination outline empty. **Pinned** · four-column locator.
 
-> The first read port finds three. The second finds five. Both values are still intact because the write comes later.
+> Three is already at the adder. The second input is about to change. Watch the square at the far right.
 
-**Accuracy**　rd = 10, rs1 = 11, rs2 = 10. ADD control selects the second register input. RegWrite is carried to writeback. No data memory access.
+**Accuracy**　The six field names stay in chapters 7 and 8. This is the previous ALU bus state before the second input arrives.
 
 ### 09.05　Choose the changing bit
 
-`14:52–15:05`　13 s　·　**Locks** 14:54 P → 14:58 C → 15:03 W　·　**Palette** D H Cu
+`15:06–15:27`　21 s　·　**Locks** 15:08 P → 15:16 C → 15:25 W　·　**Palette** D H Cu
 
-Track the second port to input B of the lowest adder cell. Change the previous bus value 0100 to 0101. Keep A at 0011.
+Only the units cell of B changes from 0 to 1. Follow its outline into the brightening wire. **Pinned** · four-column locator.
 
-> Suppose this wire was low just before five arrived. It rises now. The other input to this column was already high.
+> Five arrives in place of four. Only one wire has changed. Its voltage rises.
 
 **Accuracy**　Explicit initial condition on the ALU input bus. The register holding five did not change to create this transition. Cin at bit zero is tied low.
 
 ### 09.06　Open the carry gate
 
-`15:05–15:20`　15 s　·　**Locks** 15:07 W → 15:12 C → 15:18 M　·　**Palette** G F H
+`15:27–15:48`　21 s　·　**Locks** 15:29 W → 15:37 C → 15:46 M　·　**Palette** G F H
 
-Dolly through the first AND symbol. Reveal a NAND and inverter. Keep a small locator on the zero column as the first gate expands into four transistors.
+Follow that wire to the units carry gate. Open the NAND and its inverter one at a time. Keep the units cell outlined. **Pinned** · four-column locator.
 
-> Both inputs are now high. Inside the AND circuit, a NAND gate must first pull its output low. A second gate will invert that voltage.
+> Both inputs are high. To start the carry, this first gate has to pull its output low.
 
 **Accuracy**　Chosen static CMOS carry circuit for bit zero. Separate XOR sum network fades to grey. This topology is exact for the illustrated branch.
 
 ### 09.07　Which switches move
 
-`15:20–15:36`　16 s　·　**Locks** 15:22 M → 15:28 C → 15:34 X　·　**Palette** G F O H
+`15:48–16:09`　21 s　·　**Locks** 15:50 M → 15:58 C → 16:07 X　·　**Palette** G F O H
 
-Keep the circuit at left. At right, lower the section plane through the upper series nMOS. Pulse B’s gate and outline the two devices controlled by B.
+Keep the lower path lit. First dim the upper supply switch, then follow the newly conducting path to ground. Use one callout at a time. **Pinned** · four-column locator.
 
-> The rising input turns on the upper n-channel device and turns off its p-channel partner. The lower n-channel device was already on. A path to ground opens.
+> The rising voltage turns off the path to the supply. It also opens a path to ground through two switches.
 
 **Accuracy**　Bottom nMOS A on, pMOS A off. Top nMOS B connects output to the internal node. Parallel pMOS pull-ups end off. Show switching overlap as a short interval.
 
 ### 09.08　Inside one channel
 
-`15:36–15:50`　14 s　·　**Locks** 15:38 X → 15:43 M → 15:48 C　·　**Palette** G F O E
+`16:09–16:30`　21 s　·　**Locks** 16:11 X → 16:19 M → 16:28 C　·　**Palette** G F O E
 
-Freeze all but the selected fin. Glide under the gate dielectric. Show a cloud of blue carriers, then one short drift arrow toward the output side. Keep the voltage trace in the corner.
+Enter the selected fin under the gate. Show one short electron drift arrow. Let the output voltage trace replace the arrow. **Pinned** · four-column locator.
 
-> The gate field draws electrons into a channel. Under the voltage across it, electrons drift toward the charged output. Its voltage falls.
+> Electrons gather under the gate. They drift toward the charged output, bringing its voltage down.
 
 **Accuracy**　Discharge of a capacitive node through two series devices. Individual paths are illustrative. No ballistic flight down the entire wire or electron crossing the gate oxide.
 
 ### 09.09　Carry reaches eight
 
-`15:50–16:06`　16 s　·　**Locks** 15:52 C → 15:58 M → 16:04 W　·　**Palette** Cu D K H
+`16:30–16:53`　23 s　·　**Locks** 16:32 C → 16:41 M → 16:51 W　·　**Palette** Cu D K H
 
-Reverse along the contact and via. The NAND output falls, inverter output rises and a pulse advances through three carry links. Hold the settled bits until the next edge.
+As the inverter output rises, reveal this sentence one clause at a time on screen. **C1 sets, then C2, then C3, then the top sum bit settles.** At +3, +7, +11 and +15 seconds light the corresponding table cells. Finish at 1000. **Pinned** · four-column locator.
 
-> The inverter turns that falling voltage into a rising carry. It passes through the next two columns. The low four bits settle at one, zero, zero, zero.
+> The inverter starts the carry. C1 sets, then C2, then C3, then the top sum bit settles. That gives us eight.
 
 **Accuracy**　C1, C2 and C3 are high. C4 is low. Show propagation before the write edge. No fixed nanosecond claim.
 
 ### 09.10　Return to the line
 
-`16:06–16:21`　15 s　·　**Locks** 16:08 W → 16:13 C → 16:19 F　·　**Palette** D I K
+`16:53–17:14`　21 s　·　**Locks** 16:55 W → 17:03 C → 17:12 F　·　**Palette** D I K
 
-Retrace the route through array, ALU, pipeline and register file. Fill the hollow destination, widen through the die, then focus on x = 8 beside the source.
+Keep 1000 steady during the pullback. Follow it through the ALU to the outlined register. Fill x10 on the write edge, then replace the table with x = 8. **Pinned** · four-column locator.
 
-> The writeback edge stores eight in register a-zero. That is the value of x. What if we had thousands of independent sums to do?
+> The clock edge arrives. Register ten stores eight. Now the result is available to the next instruction.
 
 **Accuracy**　The source overlay is a debugger view. Retracing the camera does not reverse charge flow or architectural time. Follow the expression into an array of independent tasks.
 
@@ -982,7 +991,7 @@ Retrace the route through array, ALU, pipeline and register file. Fill the hollo
 
 ### 10.01　Independent work
 
-`16:21–16:36`　15 s　·　**Locks** 16:23 F → 16:34 W　·　**Palette** D V
+`17:14–17:29`　15 s　·　**Locks** 17:16 F → 17:27 W　·　**Palette** D V
 
 Fan the array into identical rows. Keep a serial dependency chain beside it while the camera enters the parallel rows.
 
@@ -992,17 +1001,17 @@ Fan the array into identical rows. Keep a serial dependency chain beside it whil
 
 ### 10.02　Find the lanes
 
-`16:36–16:48`　12 s　·　**Locks** 16:38 W → 16:46 P　·　**Palette** Si T B
+`17:29–17:41`　12 s　·　**Locks** 17:31 W → 17:39 P　·　**Palette** Si T B
 
 Raise the cooler as in gpu_06. Match the package silhouette to a labeled accelerator example. Lift one streaming multiprocessor from the die map.
 
-> NVIDIA’s H100 SXM uses a chip with eighty billion transistors. It has thousands of arithmetic lanes grouped into larger units called streaming multiprocessors.
+> The H100 has eighty billion transistors. Its arithmetic lanes work in groups called streaming multiprocessors.
 
 **Accuracy**　GH100, 814 mm². SXM5 configuration has 132 SMs and 16,896 FP32 CUDA cores. Do not depict the consumer reference card as an H100 or equate a CUDA core to a CPU.
 
 ### 10.03　SIMD and SIMT
 
-`16:48–17:00`　12 s　·　**Locks** 16:50 P → 16:58 F　·　**Palette** D I H
+`17:41–17:53`　12 s　·　**Locks** 17:43 P → 17:51 F　·　**Palette** D I H
 
 Sweep across a vector operation, then pull back to a warp of 32 numbered thread tiles. Raise an active mask as lanes take different branches.
 
@@ -1012,7 +1021,7 @@ Sweep across a vector operation, then pull back to a warp of 32 numbered thread 
 
 ### 10.04　One matrix tile
 
-`17:00–17:15`　15 s　·　**Locks** 17:02 F → 17:13 H　·　**Palette** V D
+`17:53–18:08`　15 s　·　**Locks** 17:55 F → 18:06 H　·　**Palette** V D
 
 Turn a row toward a column. Lift their four products, reduce them into a single cell and add the existing entry. Expand to all sixteen outputs together.
 
@@ -1022,17 +1031,17 @@ Turn a row toward a column. Lift their four products, reduce them into a single 
 
 ### 10.05　Where the numbers live
 
-`17:15–17:29`　14 s　·　**Locks** 17:17 H → 17:27 W　·　**Palette** Si Cu B D
+`18:08–18:22`　14 s　·　**Locks** 18:10 H → 18:20 W　·　**Palette** Si Cu B D
 
 Travel backward along a tile load. Section an interposer and lift one HBM stack beside the compute die. Follow vertical connections through the stack.
 
-> High-bandwidth memory stacks DRAM dies next to the processor. Many short connections carry data across the package. An H100 SXM is rated at 3.35 terabytes per second.
+> Stacked memory sits beside the processor. This version of the H100 can move up to 3.35 terabytes per second.
 
 **Accuracy**　80 GB SXM specification, peak memory bandwidth. HBM dies stack above one another beside the GPU. Do not substitute the NVL bandwidth.
 
 ### 10.06　Waiting for data
 
-`17:29–17:42`　13 s　·　**Locks** 17:31 W → 17:40 M　·　**Palette** D V K
+`18:22–18:35`　13 s　·　**Locks** 18:24 W → 18:33 M　·　**Palette** D V K
 
 Track a weight tile from HBM to on-chip storage. Pause an empty arithmetic lane, then replay with one loaded tile feeding several output rows. Enter a row of text.
 
@@ -1054,7 +1063,7 @@ Track a weight tile from HBM to on-chip storage. Pause an empty arithmetic lane,
 
 ### 11.01　Turn text into IDs
 
-`17:42–17:53`　11 s　·　**Locks** 17:44 M → 17:51 F　·　**Palette** I V
+`18:35–18:46`　11 s　·　**Locks** 18:37 M → 18:44 F　·　**Palette** I V
 
 Resolve the text “A grain of” above three indexed tiles. Show leading spaces with visible boundary marks. Match the final ID to a highlighted table row.
 
@@ -1064,7 +1073,7 @@ Resolve the text “A grain of” above three indexed tiles. Show leading spaces
 
 ### 11.02　Give each piece a vector
 
-`17:53–18:05`　12 s　·　**Locks** 17:55 F → 18:03 P　·　**Palette** V D
+`18:46–18:58`　12 s　·　**Locks** 18:48 F → 18:56 P　·　**Palette** V D
 
 Lift embedding rows into a point cloud. Let the position marker move independently of token identity. Return each point to a row of cells.
 
@@ -1074,9 +1083,9 @@ Lift embedding rows into a point cloud. Let the position marker move independent
 
 ### 11.03　Three projections
 
-`18:05–18:21`　16 s　·　**Locks** 18:07 P → 18:19 H　·　**Palette** V D
+`18:58–19:14`　16 s　·　**Locks** 19:00 P → 19:12 H　·　**Palette** V D
 
-Carry the three rows through weight tiles marked Q, K and V. Separate the final query from the earlier keys, leaving values underneath.
+Carry the three rows through weight tiles marked Q, K and V. Separate the final query from the earlier keys, leaving values underneath. **Persistent tag** · `toy example`.
 
 > From each row the model computes a query, a key and a value. The last query compares with the available keys to decide how much information to draw from each position.
 
@@ -1084,9 +1093,9 @@ Carry the three rows through weight tiles marked Q, K and V. Separate the final 
 
 ### 11.04　Mix the values
 
-`18:21–18:33`　12 s　·　**Locks** 18:23 H → 18:31 F　·　**Palette** V H
+`19:14–19:26`　12 s　·　**Locks** 19:16 H → 19:24 F　·　**Palette** V H
 
-Draw the causal triangle. Convert the last row of scores into three widths. Move a weighted copy of each value into one new vector.
+Draw the causal triangle. Convert the last row of scores into three widths. Move a weighted copy of each value into one new vector. **Persistent tag** · `toy example`.
 
 > Softmax turns the scores into weights that sum to one. Those weights control how much of each value goes into the mixture.
 
@@ -1094,9 +1103,9 @@ Draw the causal triangle. Convert the last row of scores into three widths. Move
 
 ### 11.05　A block and its neighbors
 
-`18:33–18:45`　12 s　·　**Locks** 18:35 F → 18:43 W　·　**Palette** V Cu
+`19:26–19:38`　12 s　·　**Locks** 19:28 F → 19:36 W　·　**Palette** V Cu
 
-Follow the mixture through head concatenation and output projection. Add the skip path. Bend a second path through a widening and narrowing MLP. Stack the blocks.
+Follow the mixture through head concatenation and output projection. Add the skip path. Bend a second path through a widening and narrowing MLP. Stack the blocks. **Persistent tag** · `toy example`.
 
 > Attention moves information between positions. A feed-forward network then transforms each position separately. A shortcut adds the update back to the running representation.
 
@@ -1104,9 +1113,9 @@ Follow the mixture through head concatenation and output projection. Add the ski
 
 ### 11.06　How weights change
 
-`18:45–18:57`　12 s　·　**Locks** 18:47 W → 18:55 P　·　**Palette** V K
+`19:38–19:50`　12 s　·　**Locks** 19:40 W → 19:48 P　·　**Palette** V K
 
-Orbit backward to a training example with the known next token uncovered. Trace prediction error through one weight. Show a noisy loss curve over many updates.
+Orbit backward to a training example with the known next token uncovered. Trace prediction error through one weight. Show a noisy loss curve over many updates. **Time jump** · Training / step counter and changing weights. Display the small clock marker “later” throughout the change. **Persistent tag** · `toy example`.
 
 > During training we know which token came next. A loss measures how surprising it was. Gradients guide small changes to the weights.
 
@@ -1114,9 +1123,9 @@ Orbit backward to a training example with the known next token uncovered. Trace 
 
 ### 11.07　A forward pass
 
-`18:57–19:10`　13 s　·　**Locks** 18:59 P → 19:08 M　·　**Palette** V D Si
+`19:50–20:03`　13 s　·　**Locks** 19:52 P → 20:01 M　·　**Palette** V D Si
 
-Slide through the last prompt row into a matrix product. Show HBM weights arriving beside activations. Follow a tile through tensor cores and back to a residual stream.
+Slide through the last prompt row into a matrix product. Show HBM weights arriving beside activations. Follow a tile through tensor cores and back to a residual stream. **Persistent tag** · `toy example`.
 
 > During generation the learned weights stay fixed. Matrix operations turn the prompt into new hidden states. The final state helps predict what comes next.
 
@@ -1124,9 +1133,9 @@ Slide through the last prompt row into a matrix product. Show HBM weights arrivi
 
 ### 11.08　Reuse the past
 
-`19:10–19:22`　12 s　·　**Locks** 19:12 M → 19:20 X　·　**Palette** V A
+`20:03–20:15`　12 s　·　**Locks** 20:05 M → 20:13 X　·　**Palette** V A
 
-Move beside a stack of per-layer key and value rows. Append the current position, then illuminate its query reading the retained rows.
+Move beside a stack of per-layer key and value rows. Append the current position, then illuminate its query reading the retained rows. **Persistent tag** · `toy example`.
 
 > For each layer we can keep earlier keys and values. When another token enters, its query can use those rows without rebuilding them.
 
@@ -1134,9 +1143,9 @@ Move beside a stack of per-layer key and value rows. Append the current position
 
 ### 11.09　A distribution
 
-`19:22–19:34`　12 s　·　**Locks** 19:24 X → 19:32 F　·　**Palette** V D
+`20:15–20:27`　12 s　·　**Locks** 20:17 X → 20:25 F　·　**Palette** V D
 
-Rise through final normalization into the vocabulary projection. Squeeze the example logits into a probability strip. Keep the sentence directly above it.
+Rise through final normalization into the vocabulary projection. Squeeze the example logits into a probability strip. Keep the sentence directly above it. **Persistent tag** · `toy example`.
 
 > The model gives each possible next token a score. A second use of softmax turns those scores into probabilities over the vocabulary.
 
@@ -1144,19 +1153,19 @@ Rise through final normalization into the vocabulary projection. Squeeze the exa
 
 ### 11.10　The next token
 
-`19:34–19:47`　13 s　·　**Locks** 19:36 F → 19:45 H　·　**Palette** V H
+`20:27–20:40`　13 s　·　**Locks** 20:29 F → 20:38 H　·　**Palette** V H
 
-Drop a sampling cursor at 0.625 on the strip. A tile reading “ sand” rises into the sentence. Keep the leading space visible and let the glow subside.
+Place the cursor at 0.625 and raise “ sand” into the phrase. Keep the tag until the pullback begins. **Persistent tag** · `toy example`.
 
-> This draw lands on the token for sand. The phrase now reads “A grain of sand.” Another draw could have taken it somewhere else.
+> This distribution is illustrative, not a real model’s prediction. Our draw selects sand. The phrase reads “A grain of sand.”
 
 **Accuracy**　A reproducible categorical draw in the worked example. Append the sampled ID to the input for the next pass. Do not add it to the KV cache before evaluation.
 
 ### 11.11　Back to the grain
 
-`19:47–20:08`　21 s　·　**Locks** 19:49 H → 20:06 M　·　**Palette** V D Cu Si
+`20:40–21:01`　21 s　·　**Locks** 20:42 H → 20:59 M　·　**Palette** V D Cu Si
 
-Pull through token, vector, block, GPU, program, instruction, core, logic, fin, metal, die, wafer and ingot. The white highlight lands on the opening grain. Settle on the original pile.
+Pull through token, vector, block, GPU, program, instruction, core, logic, fin, metal, die, wafer and ingot. The white highlight lands on the opening grain. Settle on the original pile. **Time jump** · Recap / die to ingot to sand. Display the small clock marker “later” throughout the change.
 
 > The last word names the material where we started. Under that word are numbers, switching voltages and a crystal we learned how to shape.
 
