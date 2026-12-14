@@ -1,8 +1,37 @@
 # From Sand to Silicon · Progress
 
+## Paris revision · Text review
+
+The approved base is [archived at c9f17df](https://github.com/adityapandey1221/sand-to-silicon/blob/c9f17df/DESIGN.md). The [revised storyboard](DESIGN.md) has 211 scenes, 449 fixed views and a 47:11 reference clock. Section 16 has two separate stops. Three scenes follow a mistake back through six weights. The finale runs 6:06 with a chance to guess before each zoom. The first implementation checkpoint covers 24 scenes and 4:47.
+
+The simulated 16-year-old judge read [only the words](evidence/paris/text/captions.txt) before implementation. Each report includes the learner’s explanation and predictions. The first pass caught gaps in the carry, the use of dot products, how weights change, how the last row becomes a choice, what travels and the answers to the finale’s guesses. The second pass still needed a plainer carry line. The last pass clears 9 for every section. No student study or rendered scores claimed.
+
+| Section | [First](evidence/paris/text/initial.json) | [Second](evidence/paris/text/intermediate.json) | [Final](evidence/paris/text/final.json) |
+| --- | ---: | ---: | ---: |
+| 01 | 10 | 10 | 10 |
+| 02 | 9 | 9 | 9 |
+| 03 | 9 | 9 | 9 |
+| 04 | 9 | 9 | 9 |
+| 05 | 8 | 9 | 9 |
+| 06 | 9 | 9 | 9 |
+| 07 | 9 | 9 | 9 |
+| 08 | 7 | 8 | 9 |
+| 09 | 9 | 9 | 9 |
+| 10 | 10 | 10 | 10 |
+| 11 | 9 | 9 | 9 |
+| 12 | 9 | 9 | 9 |
+| 13 | 9 | 9 | 9 |
+| 14 | 8 | 9 | 10 |
+| 15 | 8 | 9 | 9 |
+| 16a | 8 | 9 | 9 |
+| 16b | 8 | 9 | 9 |
+| 17 | 8 | 10 | 10 |
+| 18 | 8 | 9 | 10 |
+| Enter to answer | 8 | 9 | 10 |
+
 ## Paris storyboard review
 
-**Awaiting review before implementation** · [Complete DESIGN.md](DESIGN.md) · [Scene index](DESIGN.md#scene-index) · [Next build and review stops](DESIGN.md#build-and-review-order)
+**Original review · approved with revisions** · [Complete DESIGN.md](DESIGN.md) · [Scene index](DESIGN.md#scene-index) · [Next build and review stops](DESIGN.md#build-and-review-order)
 
 The new 18-section brief replaces the previous story. Keep [PROMPT.md](PROMPT.md) for production standards and [REFS.md](REFS.md) for the visual references. The deployed chapter numbers and measurements below belong to the previous release. No new benchmark is requested for a document change.
 

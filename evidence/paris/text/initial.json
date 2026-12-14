@@ -1,0 +1,170 @@
+{
+  "method": "First read of onscreen words only, before implementation. I assumed no knowledge of computers or electronics and did not rely on seeing any diagrams. Scores are a simulated learner judgment.",
+  "threshold": 9,
+  "sections": {
+    "01": {
+      "score": 10,
+      "explain_back": "I ask my phone a question. Somehow a huge number of tiny switches help answer it, and we’re going to see how sand can become a switch.",
+      "prediction": "We’ll find something in sand that helps us control electricity.",
+      "confusing_lines": []
+    },
+    "02": {
+      "score": 9,
+      "explain_back": "The battery gives charge a push. A complete loop lets charge keep flowing and the bulb lights up. The push gets there much faster than any one electron does.",
+      "prediction": "If I break the wire after the bulb, the light will still go out.",
+      "confusing_lines": [
+        {"line":"02.08","confusion":"I thought water sped up in a narrow spot. Are we talking about speed or how much gets through?","fix":"At the same pressure, a narrower pipe lets less water through each second. More resistance limits current the same way."}
+      ]
+    },
+    "03": {
+      "score": 9,
+      "explain_back": "Each switch gives me one yes or no choice. With several switches I can make a number, and a shared code can use that number to mean a letter.",
+      "prediction": "A ninth bit doubles 256 possible patterns to 512.",
+      "confusing_lines": [
+        {"line":"03.04","confusion":"I’m missing the rule for finding the value of the next bulb.","fix":"Start at the right with one. Moving left, each bulb is worth twice as much as the last."}
+      ]
+    },
+    "04": {
+      "score": 9,
+      "explain_back": "Break the oxygen away from silicon, clean the silicon, then grow it into one big crystal. Cut it into smooth discs so there’s a place to build switches.",
+      "prediction": "If several little crystals join up, the seams could get in the electrons’ way.",
+      "confusing_lines": [
+        {"line":"04.07","confusion":"How did the solid silicon on the rod turn into something we can pull a crystal out of?","fix":"We melt the clean silicon again. As we pull a seed crystal out, the cooling silicon copies its pattern."}
+      ]
+    },
+    "05": {
+      "score": 8,
+      "explain_back": "Adding phosphorus gives a spare electron. Adding boron leaves an empty spot. When a nearby electron moves into that spot, its old spot becomes the new hole. I lose the story where the two sides meet.",
+      "prediction": "If an electron moves left to fill a hole, the hole will seem to move right.",
+      "confusing_lines": [
+        {"line":"05.07","confusion":"Which charges stay behind and how can they slow anything down?","fix":"Near the border, spare electrons cross over and fill holes. The atoms left behind are charged and push back against more crossings."}
+      ]
+    },
+    "06": {
+      "score": 9,
+      "explain_back": "Voltage on the gate can pull electrons into a path between two ends. The gate can do this through a thin barrier. Take away the path and the switch turns off.",
+      "prediction": "If I lower the first switch’s gate voltage enough, current through its channel will stop.",
+      "confusing_lines": [
+        {"line":"06.07","confusion":"The other kind of what?","fix":"A second kind of transistor turns on when its gate voltage drops far enough below the source voltage."}
+      ]
+    },
+    "07": {
+      "score": 9,
+      "explain_back": "A logic gate takes yes or no answers and uses a rule to make a new answer. AND needs both inputs on, OR needs at least one, and NOT reverses the answer.",
+      "prediction": "With both inputs on, AND gives one and XOR gives zero.",
+      "confusing_lines": [
+        {"line":"07.02","confusion":"I’d usually think closing something means shutting it off.","fix":"For AND, both switches must close the gaps in the wire to light the lamp."}
+      ]
+    },
+    "08": {
+      "score": 7,
+      "explain_back": "In binary, a pair of ones makes a zero here and a one in the next column. I get the first carry, but I can’t follow the named signals to see why the answer becomes eight.",
+      "prediction": "Five and three both have a one in the rightmost place, so adding them will send a carry left.",
+      "confusing_lines": [
+        {"line":"08.07","confusion":"Why is four here if we’re adding five and three?","fix":"Start with four plus three. Turn on the ones bit of four and now we’re adding five plus three."},
+        {"line":"08.08","confusion":"C1, C2 and C3 sound like new parts. Which bit is the top one?","fix":"The carry reaches the twos, then the fours, then the eights. Now only the eight is lit."}
+      ]
+    },
+    "09": {
+      "score": 9,
+      "explain_back": "A loop can keep a bit alive. A clock tells a row of these little stores when to save an answer. Numbering the rows helps the computer find the answer later.",
+      "prediction": "Once eight is saved in a register, I can change the adder’s inputs and still read eight from the register until it gets overwritten.",
+      "confusing_lines": [
+        {"line":"09.09","confusion":"After rows and addresses I don’t know which loop we’re back to.","fix":"One kind of RAM uses a loop like our latch to hold each bit while the power is on."}
+      ]
+    },
+    "10": {
+      "score": 10,
+      "explain_back": "The CPU gets a step from memory, works out which numbers and action it needs, then saves the answer in the place the step names. Register ten is the name of a place, even when it holds five.",
+      "prediction": "After the tick, register ten holds eight and register eleven still holds three.",
+      "confusing_lines": []
+    },
+    "11": {
+      "score": 9,
+      "explain_back": "A design tool turns rules into a map of gates and wires. The factory uses light and a coating to pick the spots to change. Repeated patterns build the switches and their connections, and the chips get cut apart and protected.",
+      "prediction": "Where the coating stays in place, it should protect the material underneath during etching.",
+      "confusing_lines": [
+        {"line":"11.18","confusion":"I don’t know what wheel is turning.","fix":"The factory repeats these steps with a new pattern for each layer."}
+      ]
+    },
+    "12": {
+      "score": 9,
+      "explain_back": "I can write a plus sign in C. A compiler turns my code into instructions, and once they’re in memory the CPU can use its gates to do the addition. The operating system helps apps share the CPU.",
+      "prediction": "Change a bit that chooses the destination register and the right sum might end up in the wrong place.",
+      "confusing_lines": [
+        {"line":"12.07","confusion":"I don’t know why one switch alone causes a carry.","fix":"Now both ones bits are on. NAND gives zero, and NOT flips that to one for the first carry."}
+      ]
+    },
+    "13": {
+      "score": 9,
+      "explain_back": "A computer can save common chunks of text and reuse them to split up a question. Each chunk gets a number so the computer can find it again. The number itself doesn’t tell me what the chunk means.",
+      "prediction": "If I remove the space before France, the numbers for that part of the question can change.",
+      "confusing_lines": [
+        {"line":"13.02","confusion":"What goes on each list?","fix":"One piece per letter makes a long list. If we only use whole words, what happens when we meet a new word?"}
+      ]
+    },
+    "14": {
+      "score": 8,
+      "explain_back": "I can give a color a list of measurements and draw that list as an arrow. Multiplying matching entries and adding gives one number. A GPU can do this for many squares of a grid at once. I don’t know what that first number tells me about two colors.",
+      "prediction": "If I already have both input grids, I can work on the bottom right answer while someone else works on the top left.",
+      "confusing_lines": [
+        {"line":"14.05","confusion":"Why take a dot product when we started by comparing directions?","fix":"Multiply matching numbers and add the results. For arrows of equal length, a bigger dot product means they point more nearly the same way."},
+        {"line":"14.11","confusion":"Why should splitting the work make anyone wait?","fix":"Some groups of GPU workers share instructions. If they need different steps, one set may wait while the other works."}
+      ]
+    },
+    "15": {
+      "score": 8,
+      "explain_back": "The computer guesses, measures how far off it was and adjusts how much each clue matters. After practice it can try a new dot. I don’t see how a straight line turned into something that separates a ring.",
+      "prediction": "If a small turn makes the mistake bigger, I’d try turning the dial the other way.",
+      "confusing_lines": [
+        {"line":"15.09","confusion":"What made the bend? How does it help with a ring?","fix":"One trick is to turn every negative answer into zero. That puts a bend in the graph. Combine enough bends and we can draw a boundary around the middle."}
+      ]
+    },
+    "16a": {
+      "score": 8,
+      "explain_back": "An ID finds a list of numbers learned from practice. The model can use earlier words to help work out what a word means here. I can name a query, key and value but I’m missing how a match changes the answer.",
+      "prediction": "The same token for capital can start with the same list and end up with different clues in a sentence about money and a sentence about France.",
+      "confusing_lines": [
+        {"line":"16a.07","confusion":"Does starts the same mean spelling or the numbers from the drawer?","fix":"In both sentences, the token for “capital” starts with the same list of numbers."},
+        {"line":"16a.13","confusion":"How do we check for a match?","fix":"Take the dot product of the query and each key to give each match a score."},
+        {"line":"16a.15","confusion":"What do we do with the value after it comes along the link?","fix":"Each piece offers a list of numbers called its value. The better the match, the more that value counts in the mix."}
+      ]
+    },
+    "16b": {
+      "score": 8,
+      "explain_back": "The toy model gives possible next pieces different chances, picks the one with the biggest chance and includes it in the next round. I can repeat that Paris wins but can’t explain how a row turned into that chance.",
+      "prediction": "If Paris has the highest chance at 55%, this toy model picks Paris every time it gets exactly these scores.",
+      "confusing_lines": [
+        {"line":"16b.03","confusion":"Which row becomes the scores?","fix":"Compare the final row for the last piece with a learned list for each possible next piece. Each dot product gives a score called a logit."},
+        {"line":"16b.04","confusion":"What is in a pile, and where does a percentage come from?","fix":"Give each possible next piece a pile of counters. An extra point nearly triples its pile. Its share of all the counters gives its chance."},
+        {"line":"16b.08","confusion":"How can capital look back at France if France came later in the question?","fix":"Now we’re writing “The capital” in the reply. This new “capital” can look back at “France” in the question."}
+      ]
+    },
+    "17": {
+      "score": 8,
+      "explain_back": "A building full of computers has enough room to keep the model ready on GPUs. Bits travel by radio and light, and the answer comes back in chunks. For a moment I thought the phone was sending the huge model.",
+      "prediction": "The phone can show the first part of the answer before the last part arrives.",
+      "confusing_lines": [
+        {"line":"17.02","confusion":"The last thing mentioned was the model. Is that what leaves my phone?","fix":"Your phone sends the bits of your question to your Wi-Fi box by radio."}
+      ]
+    },
+    "18": {
+      "score": 8,
+      "explain_back": "My question traveled as bits to a data center. A computer split it into tokens. GPUs used learned numbers and tiny switches to do math. The model used clues like capital and France to choose Paris, a piece at a time. I’m left to infer how that answer got back to me.",
+      "prediction": "If I change France to Italy, the clues change and I’d expect Rome to get a better score.",
+      "confusing_lines": [
+        {"line":"18.08–18.09","confusion":"What travels left is followed by another question. I want to check my guess.","fix":"A carry can travel left from the ones all the way to the eights."},
+        {"line":"18.11–18.12","confusion":"Where can the result wait? The next sentence only says the chip holds it.","fix":"A register saves the result until the chip needs it again."},
+        {"line":"18.14–18.15","confusion":"I guessed France, but did it really copy it?","fix":"The model picks “France” for the reply. That piece joins the clues for the next guess."},
+        {"line":"18.16–18.17","confusion":"I see the answer but the return trip is missing.","fix":"The reply comes back over the network in pieces. Your phone shows “The capital of France is Paris.”"}
+      ]
+    }
+  },
+  "finale": {
+    "statement": "I understand what happened when I pressed Enter.",
+    "score": 8,
+    "reason": "I can tell the main story, but I need help connecting the math to the word choice and checking the guesses about what moved left, where the result waited and what came back."
+  },
+  "below_threshold": ["05","08","14","15","16a","16b","17","18"],
+  "passed": false
+}
