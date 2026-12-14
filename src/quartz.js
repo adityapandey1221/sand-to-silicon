@@ -118,3 +118,5 @@ export function setup(scene,camera){
  }
  return {pose,labels,stageName,sources}
 }
+
+export const compilePoses=[48,0]

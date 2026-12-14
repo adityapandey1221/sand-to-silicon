@@ -34,8 +34,12 @@ async function main(){
    const {pose,...presentation}=mod.setup(scene,camera)
    const draw=t=>{pose(t,orbit);renderer.render(scene,camera)}
    const compileStart=performance.now()
-   pose(0,orbit)
-   await renderer.compileAsync(scene,camera)
+   // Three gathers visible lights even when compiling hidden materials.
+   // The two hot tools add one point light. Compile that variant as well.
+   for(const t of mod.compilePoses??[0]){
+     pose(t,orbit)
+     await renderer.compileAsync(scene,camera)
+   }
    const compileMs=performance.now()-compileStart
    return {scene,...presentation,steps:mod.steps,draw,dispose:()=>release(scene),compileMs,
      textureBytes:256*128*8+3*112*4*64*8}
