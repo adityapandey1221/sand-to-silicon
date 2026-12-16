@@ -45,17 +45,18 @@ function timer(gl){
   }
 }
 
-export async function benchmark(renderer,options,load,progress){
+export async function benchmark(renderer,options,load,progress,paths=shots){
   const gl=renderer.getContext()
   const report={...options,browser:navigator.userAgent,devicePixelRatio,chapters:[]}
   for(const name of options.tests){
-    const {seconds,chapter}=shots[name]
+    const {seconds,chapter}=paths[name]
     const count=Math.max(2,options.samples||seconds*60)
     const resolution=[],samples=[],cost=[],slowFrames=[]
     const start=performance.now()
     // Duration and clip planes belong to this scene only.
-    const {draw,compileMs,textureBytes,dispose,loadStart=start}=await load(name)
-    const loadMs=performance.now()-loadStart
+    const loaded=await load(name)
+    const {draw,compileMs,textureBytes,dispose,loadStart=start}=loaded
+    const loadMs=loaded.loadMs??performance.now()-loadStart
     for(let i=0;i<=8;i++){draw(seconds*i/8);await frame()}
     gl.finish()
     const gpu=timer(gl)
@@ -91,11 +92,12 @@ export async function benchmark(renderer,options,load,progress){
     const timing=stats(samples)
     const calls=peak('calls'),triangles=peak('triangles')
     const target=resolution.length===1&&resolution[0].w===2940&&resolution[0].h===1666
-    report.chapters.push({name,chapter,includesOverlay:name==='journey',loadMs:round(loadMs),shaderCompileMs:round(compileMs),
-      frameMs:timing,slowestOver33:slowFrames.sort((a,b)=>b.ms-a.ms).slice(0,8),resolution,drops,calls,triangles,textureBytes,
+    report.chapters.push({name,chapter,includesOverlay:paths!==shots||name==='journey',loadMs:round(loadMs),shaderCompileMs:round(compileMs),
+      frameMs:timing,slowestOver33:slowFrames.sort((a,b)=>b.ms-a.ms).slice(0,8),resolution,drops,calls,triangles,
+      textureBytes:typeof textureBytes==='function'?textureBytes():textureBytes,
       gpuMs:await gpu.results(),hidden,atTargetSize:target,
       fullTest:!options.samples&&!hidden&&target,
-      withinLimits:timing.p95<=16.7&&timing.worst<=33&&timing.over33_3===0&&!drops&&calls<=400&&triangles<=1500000,
+      withinLimits:!options.samples&&!hidden&&target&&timing.p95<=16.7&&timing.worst<=33&&timing.over33_3===0&&!drops&&calls<=400&&triangles<=1500000,
       checkpoints:cost.filter((_,i)=>i%Math.ceil(count/16)===0||i===count-1)})
     dispose()
   }
