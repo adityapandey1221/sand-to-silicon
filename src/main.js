@@ -81,7 +81,7 @@ async function main(){
  if(journey){
    document.body.classList.add('journey')
    document.title='How does ChatGPT answer? · Sand to Silicon'
-   $('#mode').href='?chapter=1'
+   $('#mode').href='?scene=quartz'
    $('#mode span').textContent=$('#mode').ariaLabel='Quartz chapter'
    $('#copy').setAttribute('aria-live','polite')
  }

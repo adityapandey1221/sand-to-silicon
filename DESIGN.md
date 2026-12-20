@@ -4,9 +4,42 @@
 
 **What is the capital of France?** A thumb presses Enter. Three dots pulse once. We leave the answer hanging while we learn how to make one electrical decision and how to combine billions of them. The same phone, question and unfinished pulse return for the final descent. The answer arrives a piece at a time. Only then does the glass dissolve into the sand we started with.
 
-[Scene index](#scene-index) · [How to read a scene](#how-to-read-a-scene) · [One addition](#one-addition) · [TinyQV source and layout](#the-real-chip) · [The Paris calculation](#the-paris-replay) · [Build and review order](#build-and-review-order) · [Reference frames](REFS.md)
+[Implemented preview](#implemented-preview) · [Scene index](#scene-index) · [How to read a scene](#how-to-read-a-scene) · [One addition](#one-addition) · [TinyQV source and layout](#the-real-chip) · [The Paris calculation](#the-paris-replay) · [Build and review order](#build-and-review-order) · [Reference frames](REFS.md)
 
 This replaces the earlier storyboard and narration plan. It describes the proposed experience. The [previous release](https://github.com/adityapandey1221/sand-to-silicon/tree/82328a68045cd99b003e5bd55323fbd6e603e6b7) remains available for comparison.
+
+## Implemented preview
+
+The first review covers sections 01–03, from 0:00 to 4:47 across 24 scenes and 48 fixed views. Section 02 still starts at 0:58, section 03 at 2:56, and the preview ends at the handoff to section 04 at 4:47. Native vertical scroll advances the pinned stage. The camera follows the same path in reverse, while local animation such as the waiting dots can continue at a fixed timeline position. [Preview routes and capture commands](README.md)
+
+**Opening and freeze.** The hero starts on the submitted question and waiting dots, on a phone above a ridge of sand. As the reader leaves the hero, the preview rewinds the visible question to an empty composer. The next scene types the default question, sends it, and restores the dots. The following scene freezes the chat, magnifies the dots, and uses the screen-to-sand transition to begin the hardware lesson. The hand scene identifies the enlarged quartz grain and follows it to silicon and the switches used to answer the question. The phone displays a local simulation. The answer remains pending for the planned finale.
+
+**Electricity and Bits.** The atom model shows the highlighted electron and its attraction to the positive center. The material comparison keeps the copper and glass strips in view together and explains that some electrons drift between the fixed atoms in copper. The circuit and water analogy label their corresponding measurements. The final lock lifts the switch, extinguishes the bulb, and shuts the water valve. Closing the switch restores both flows. The ladder keeps Sand as the physical scale and shows Electricity or Bits as the active lesson. Each new switch splits the previous patterns into an off copy and an on copy, up to a board of 256 patterns. In Bits, the viewer sees place values 1, 2, and 4 before combining them into 5, then uses those places to cross from 011 to 100. The text demo uses the typed name’s bytes and gives the worked ASCII example for A. The pixel grid reads the same bits from left to right, row by row. The last scene returns to one grain as a scale transition.
+
+The captions below reflect the rendered preview. The original text-only review still uses its own [caption transcript](evidence/paris/text/captions.txt).
+
+| Scene | Start | On-screen caption |
+| --- | ---: | --- |
+| 01.05 Catch the grains | 0:47 | Look closer at one quartz grain. We refine quartz from sand into silicon for the tiny switches that help answer your question. |
+| 02.01 A lamp and a gap | 0:58 | Wires connect the battery to the bulb. Close the switch to complete the loop and light the bulb. |
+| 02.02 Inside matter | 1:12 | Look inside the wire and you’ll find tiny building blocks called atoms. |
+| 02.03 A movable charge | 1:24 | An electron is a tiny particle with negative charge. Charge is what makes it respond to an electric push or pull. |
+| 02.04 Two materials | 1:36 | The dots model electrons. In copper, some drift between atoms while the atoms stay put. In glass, the electrons stay close to their atoms. |
+| 02.05 Give the flow a reason | 1:47 | The water loop is a comparison. A pump creates a pressure difference that drives water. A battery creates a voltage that drives charge. |
+| 02.06 Voltage | 1:59 | A greater pressure difference moves more water through the same pipe. A higher battery voltage moves more charge through the same circuit. |
+| 02.07 Current | 2:10 | Voltage is the electric push. Current is how much charge passes a point each second, like the amount of water flowing past a marker. |
+| 02.08 Resistance | 2:21 | A narrow pipe reduces water flow. A resistor limits current. Keep the voltage fixed and turn up resistance to see the current drop. |
+| 02.09 A fast push | 2:32 | The battery’s electric push spreads quickly through the loop. Electrons already at the bulb respond before any one electron travels around the loop. |
+| 02.10 Break the loop | 2:44 | Shut the valve and water stops. Open the switch and current stops. Both need an unbroken path all the way around. |
+| 03.01 Agree on two states | 2:56 | A switch can send two messages, on or off. |
+| 03.02 Name one choice | 3:09 | A bit is a choice between zero for off and one for on. |
+| 03.03 Double the patterns | 3:21 | For every pattern, a new switch can be off or on. That makes two copies of every pattern and doubles the total. |
+| 03.04 Count by place | 3:33 | Start at 1 on the right. Each place to the left is worth double. Add the places that are on. |
+| 03.05 Cross a boundary | 3:45 | 011 lights 2 and 1, so it means 3. One higher is 100: only the switch worth 4 is lit. |
+| 03.06 Enough for a letter | 3:58 | Each added switch makes two copies of every pattern, one off and one on. Double eight times from one and you get 256 patterns. |
+| 03.07 Give a pattern meaning | 4:11 | ASCII is an agreed code that matches numbers to characters. Here the 64 and 1 lamps are lit. Their sum, 65, means A. |
+| 03.08 Draw with bits | 4:23 | We can read the same bits as a number, a letter or a picture. |
+| 03.09 Run out of room | 4:35 | To fit so many switches inside a phone, we’ll have to shrink them. |
 
 ## Scene index
 

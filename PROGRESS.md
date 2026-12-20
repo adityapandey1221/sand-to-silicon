@@ -1,5 +1,67 @@
 # From Sand to Silicon · Progress
 
+## Paris implementation checkpoint · Sections 01–03
+
+The preview covers 24 interactive scenes and 48 fixed review views across 4:47. It follows the staged phone question through sand, electricity and bits. Sections 04 onward remain at the storyboard stage. Stop at this slice for review and the physical M5 result before building Section 04. The R2 visual and clarity scores below remain open against the [review criteria](DESIGN.md#evidence-for-every-render-round).
+
+### R3 · Pending
+
+Add the final R3 capture links, simulated judge scores, measured checks and decision here after review.
+
+### R1 → R2 · Rendered reviews
+
+Separate simulated judges assessed visual quality, factual accuracy and clarity. The visual reviews compared contact sheets and sampled motion with Branch reference frames. The accuracy reviews used rendered screenshots. The clarity reviews used rendered scenes and a simulated 16-year-old with no background. These scores are review estimates. Student comprehension has yet to be measured.
+
+| Rating | R1 | R2 |
+| --- | ---: | ---: |
+| Visual overall | 7 | 7.6 |
+| Lighting | 8 | 8 |
+| Materials | 7 | 8 |
+| Composition | 7 | 8 |
+| Motion | 7 | 7 |
+| Labels | 7 | 6 |
+| Atmosphere | 8 | 8 |
+| Accuracy overall | 8 | 9 |
+| Accuracy by section 01 / 02 / 03 | 8 / 8 / 8 | 9 / 8 / 10 |
+| Clarity by section 01 / 02 / 03 | 8 / 7 / 8 | 8 / 9 / 8 |
+
+The visual reports give category scores for the slice as a whole. The clarity reports score each section individually. Accuracy passed both rounds. Visual remained below 8 in both, with labels falling by one point in R2. Section 02 reached the 9-point clarity target in R2. Sections 01 and 03 remain at 8. [R1 visual](evidence/paris/r1/review-r1-visual.json) · [R1 accuracy](evidence/paris/r1/review-r1-accuracy.json) · [R1 clarity](evidence/paris/r1/review-r1-clarity.json) · [R2 visual](evidence/paris/r2/review-r2-visual.json) · [R2 accuracy](evidence/paris/r2/review-r2-accuracy.json) · [R2 clarity](evidence/paris/r2/review-r2-clarity.json)
+
+- **R1 findings.** The typed question lacked contrast. Atom and glass strips crowded the heading or controls, the open circuit needed a clearer gap and dark bulb, and the repeated switch plates needed more depth. The learner needed bridges from the waiting dots to silicon, from charge to current and from counting switches to place values and ASCII.
+- **R2 findings.** The circuit-to-atom transition still crosses the copy. Electricity labels and the eight-switch pattern grid need more space and contrast. Mark the atom beads as simplified and explain that mobile electrons drift through a conductor. The learner still needs the sand-to-silicon bridge, current as charge per second, worked place values and a definition of ASCII. The judge flagged the persistent Sand marker. It identifies the physical ladder rung shared by these introductory scenes.
+
+| Round | Screenshots | 48 locked views | Motion |
+| --- | --- | --- | --- |
+| R1 | [Landing](evidence/paris/r1/landing.jpg) · [Mobile](evidence/paris/r1/mobile.jpg) | [1](evidence/paris/r1/locks-sheet-1.jpg) · [2](evidence/paris/r1/locks-sheet-2.jpg) · [3](evidence/paris/r1/locks-sheet-3.jpg) · [4](evidence/paris/r1/locks-sheet-4.jpg) · [5](evidence/paris/r1/locks-sheet-5.jpg) · [6](evidence/paris/r1/locks-sheet-6.jpg) · [Lock index](evidence/paris/r1/locks.json) | [Clip](evidence/paris/r1/slice.mp4) · [Frame index](evidence/paris/r1/clip.json) |
+| R2 | [Landing](evidence/paris/r2/landing.jpg) · [Electricity](evidence/paris/r2/electric.jpg) · [Bits](evidence/paris/r2/bits.jpg) · [Mobile](evidence/paris/r2/mobile.jpg) | [1](evidence/paris/r2/locks-sheet-1.jpg) · [2](evidence/paris/r2/locks-sheet-2.jpg) · [3](evidence/paris/r2/locks-sheet-3.jpg) · [4](evidence/paris/r2/locks-sheet-4.jpg) · [5](evidence/paris/r2/locks-sheet-5.jpg) · [6](evidence/paris/r2/locks-sheet-6.jpg) · [Lock index](evidence/paris/r2/locks.json) | [Clip](evidence/paris/r2/slice.mp4) · [Frame index](evidence/paris/r2/clip.json) |
+
+Both clips are 29.5-second low-resolution review captures at 864 × 540. R1 sampled 236 frames at 8 fps and R2 sampled 295 at 10 fps. The fixed-time samples show poses and selected live controls. A full-resolution video export and native playback timing are separate deliverables.
+
+### R2 · Build, tests and cloud fixture
+
+The production build succeeded and each of the five Paris review assets was verified byte for byte in `dist/review`. All ten tests passed across the serial run and a standalone retry. The sole initial failure was a port 4195 collision. The retry passed the legacy journey test. The new preview test exercises magnify, reverse scroll, circuit cut and reclose, and a per-chapter benchmark. The archived quartz test confirms the hover tooltip and the correct route stylesheet.
+
+The fixture ran all three sections in Headless Chrome 156 with software rendering and no page errors. Native preset, seed 130571, scale 0.25, eight samples per section, 735 × 417 throughout. GPU timer queries were unavailable. The run overlapped other QA work, so the frame intervals are diagnostic only. [Fixture JSON](evidence/paris/r2/cloud.json)
+
+| Section | Peak calls | Peak triangles | Estimated texture bytes | Load / shader compile (ms) | p50 / p95 / p99 / worst (ms) | Average fps | Resolution drops |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01 Hook | 35 | 474,096 | 7,503,872 | 480.4 / 626.1 | 1,749.6 / 4,301.8 / 4,301.8 / 4,301.8 | 0.427 | 0 |
+| 02 Electricity | 140 | 73,038 | 4,603,931 | 243.0 / 527.9 | 262.8 / 365.9 / 365.9 / 365.9 | 3.529 | 0 |
+| 03 Bits | 44 | 99,768 | 8,126,464 | 118.5 / 404.5 | 544.1 / 1,123.2 / 1,123.2 / 1,123.2 | 1.763 | 0 |
+
+All eight samples in each section exceeded 16.7 ms and 33.3 ms. The measured geometry stayed within the 400-call and 1.5-million-triangle budgets. The texture estimates are recorded pending an agreed cap. The scaled fixture does not clear the physical M5 gate.
+
+## BENCH NEEDED
+
+The production preview exercised the new full-slice route and individual Chapter 2 route through the JSON result screen. The Paris benchmark is awaiting a physical M5 result. Use Chrome on the M5 MacBook Air at 100% zoom, with Low Power Mode off, a 60 Hz display and graphics acceleration on. Keep the tab in the foreground and DevTools closed. Use the native preset and scale 1 for a 2940 × 1666 render buffer. Run one link at a time once the Paris preview is deployed.
+
+1. Run the [complete Paris slice](https://sand-to-silicon.vercel.app/?bench=1). The results should list Hook, Electricity and Bits.
+2. Run [01 Hook](https://sand-to-silicon.vercel.app/?bench=1&chapter=1), [02 Electricity](https://sand-to-silicon.vercel.app/?bench=1&chapter=2) and [03 Bits](https://sand-to-silicon.vercel.app/?bench=1&chapter=3) individually.
+3. Run the [standalone metal-stack control](https://sand-to-silicon.vercel.app/?bench=1&scene=stack) separately. The Paris chapter numbers now select the new preview sections.
+4. Choose **Copy results** after each run. Send all five complete JSON reports with the deployed commit, Chrome version and power setting. Keep any scaled or sampled diagnostics separate.
+
+Check `fullTest`, `hidden` and the reported resolution. The gate requires 60 fps, p95 ≤ 16.7 ms, worst ≤ 33 ms, zero frames over 33.3 ms and zero resolution drops at 2940 × 1666. Include all counts and timings, including GPU timing and disjoint status when available. Keep any stalls in the submitted results. Earlier Safari results remain in the release history below.
+
 ## Paris revision · Text review
 
 The approved base is [archived at c9f17df](https://github.com/adityapandey1221/sand-to-silicon/blob/c9f17df/DESIGN.md). The [revised storyboard](DESIGN.md) has 211 scenes, 449 fixed views and a 47:11 reference clock. Section 16 has two separate stops. Three scenes follow a mistake back through six weights. The finale runs 6:06 with a chance to guess before each zoom. The first implementation checkpoint covers 24 scenes and 4:47.
@@ -50,7 +112,7 @@ The new 18-section brief replaces the previous story. Keep [PROMPT.md](PROMPT.md
 
 ## Previous release history
 
-**Step 3 · [Question-to-answer overview](https://sand-to-silicon.vercel.app/) · [Chapter 1](https://sand-to-silicon.vercel.app/?chapter=1) · [BENCH NEEDED](#bench-needed)** · The user approved continuing after the Safari report. Its p95 misses remain recorded. This history follows the [earlier storyboard](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md). [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
+**Step 3 · [Question-to-answer overview](https://sand-to-silicon.vercel.app/) · [Chapter 1](https://sand-to-silicon.vercel.app/?chapter=1) · [Previous benchmark instructions](#previous-overview-benchmark-instructions)** · The user approved continuing after the Safari report. Its p95 misses remain recorded. This history follows the [earlier storyboard](https://github.com/adityapandey1221/sand-to-silicon/blob/82328a68045cd99b003e5bd55323fbd6e603e6b7/DESIGN.md). [PROMPT.md](PROMPT.md) is the production brief. [REFS.md](REFS.md) indexes the internal visual references.
 
 ## Round 00 · 2026-12-14 · Storyboard and reference baseline
 
@@ -312,7 +374,7 @@ The visuals retain the approved quartz and polished wafer materials. Facets and 
 
 Production build and nine tests passed. Pre-cull bounds hold at 131 calls and 308,958 triangles across all 16,560 poses. SwiftShader at 588 × 333 and 24 samples, 6.228 → 6.146 fps, median 43.3 → 68.2 ms, p95 609.3 → 648 ms, p99 and worst 638.4 → 656.4 ms. Load 405.1 → 475.3 ms, compile 104 → 163.9 ms. Same 68 sampled calls, 273,928 triangles, 950,272 estimated texture bytes and zero drops. Keep the contrast and terminology corrections for readability and accuracy. The small software sample misses timing limits and cannot isolate the cost of the gradient from run variation. No native pass claimed.
 
-## BENCH NEEDED
+## Previous overview benchmark instructions
 
 Use the M5 MacBook Air with Low Power Mode off and a 60 Hz display. Keep the tab visible, browser zoom at 100%, graphics acceleration on and DevTools closed. Run one link at a time.
 

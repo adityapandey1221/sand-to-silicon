@@ -7,7 +7,9 @@
 <title>Sand to Silicon · Interactive 3D study</title>
 <link rel="icon" href="data:,">
 </head>
-<body>
+<body style="margin:0;background-color:#070a10">
+<output id="startup" style="position:fixed;top:12%;width:100%;text-align:center;color:#f9f6f1;font:14px system-ui">Preparing the story…</output>
+<template id="archive">
 <canvas id="world" aria-label="Interactive silicon model. Drag to orbit, scroll to explore." tabindex="0"></canvas>
 <div class="shade"></div>
 <header>
@@ -67,5 +69,6 @@
  <textarea readonly aria-label="Benchmark JSON"></textarea>
  <a href="/">Return to the journey</a>
 </dialog>
-<script type="module" src="/src/main.js"></script>
+</template>
+<script type="module" src="/src/boot.js"></script>
 </body></html>

@@ -1,0 +1,52 @@
+{
+  "scores": {
+    "lighting": 8,
+    "materials": 7,
+    "composition": 7,
+    "motion": 7,
+    "labels": 7,
+    "atmosphere": 8,
+    "overall": 7
+  },
+  "pass": false,
+  "references": [
+    "refs/01_00m05s.jpg",
+    "refs/03_00m40s.jpg"
+  ],
+  "evidence": [
+    "evidence/paris/r1/locks-sheet-1.jpg",
+    "evidence/paris/r1/locks-sheet-2.jpg",
+    "evidence/paris/r1/locks-sheet-3.jpg",
+    "evidence/paris/r1/locks-sheet-4.jpg",
+    "evidence/paris/r1/locks-sheet-5.jpg",
+    "evidence/paris/r1/locks-sheet-6.jpg",
+    "evidence/paris/r1/slice.mp4",
+    "../work/r1-visual-sequence.jpg"
+  ],
+  "findings": [
+    {
+      "scene": "01.02",
+      "fix": "Increase phone question bubble contrast."
+    },
+    {
+      "scene": "02.03",
+      "fix": "Move or scale atom strip right to avoid covering heading and body."
+    },
+    {
+      "scene": "02.04",
+      "fix": "Keep lower glass strip above playback controls during transition."
+    },
+    {
+      "scene": "02.10",
+      "fix": "Show an unmistakable open circuit and extinguished bulb in broken state."
+    },
+    {
+      "scene": "03.01\u201303.09",
+      "fix": "Add perspective and restrained material variation to repeated switch plates."
+    },
+    {
+      "scene": "motion",
+      "fix": "Smooth abrupt changes between phone, hand, and circuit; preserve readable framing throughout transitions. Frame sequences show changing states, but sparse sampling limits assessment of smoothness."
+    }
+  ]
+}

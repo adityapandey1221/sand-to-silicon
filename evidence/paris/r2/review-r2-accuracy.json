@@ -1,0 +1,20 @@
+{
+  "review": "blind factual accuracy",
+  "scope": "From Sand to Silicon, sections 1–3 (24 scenes)",
+  "evidence": [
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-1.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-2.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-3.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-4.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-5.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-6.jpg"
+  ],
+  "sections": {
+    "1": {"accuracy": 9, "issues": []},
+    "2": {"accuracy": 8, "issues": [{"scenes": ["02.03", "02.04"], "severity": "minor", "finding": "Electron-as-bead illustrations placed on atom-like spheres can imply conduction electrons are fixed on individual atoms.", "fix": "Clarify in narration/caption that these dots are a simplified model and that mobile electrons drift through a conductor; otherwise the model is acceptable for an introductory analogy."}]},
+    "3": {"accuracy": 10, "issues": []}
+  },
+  "overall_accuracy": 9,
+  "pass": true,
+  "summary": "No unresolved factual errors identified. Electrical water-flow analogy is appropriately limited; displayed Ohm's law values and binary/ASCII examples are correct. The atom/electron visual is a simplification that merits a short clarifier, not a substantive error."
+}

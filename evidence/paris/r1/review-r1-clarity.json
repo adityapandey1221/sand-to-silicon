@@ -1,0 +1,30 @@
+{
+  "review": "Blind clarity review of rendered scenes, read as a 16-year-old with no background",
+  "sections": [
+    {
+      "section": 1,
+      "score": 8,
+      "teachback": "A question gets typed into ChatGPT, and inside the phone tiny switches somehow change from sand into a pattern that can carry information. Zooming in makes the switches look like dots or grains. I understand this is a metaphor for how a computer can turn a question into bits, but I don't yet see how the sand actually becomes a switch.",
+      "unclear_terms_or_jumps": ["'Freeze the dots' and 'empty ladder' do not explain what a switch is or how sand is involved.", "The glowing pixel grid is visually striking but the jump from a single dot to a hand catching sand and then a crystal has no stated causal link.", "The ChatGPT prompt and later switches feel related by analogy, but the narration doesn't show what connects them."],
+      "improvements": ["01.03: label the zoomed dot as one transistor/switch and say explicitly that the grid is a simplified view of the chips inside the phone.", "01.04–01.05: add a short bridge: sand is refined into silicon; silicon is used to make tiny switches. Clarify that the hand/crystal image is a scale transition, not grains literally turning into a crystal in the hand.", "01.02: show the typed question being sent and receiving a response, so the opening question has a payoff before the explanation moves to hardware."]
+    },
+    {
+      "section": 2,
+      "score": 7,
+      "teachback": "A battery makes something move around a complete loop, which lights a bulb. The lesson compares electricity to water pressure and flow. Voltage is the push, current is how much charge passes each second, and resistance makes the flow harder. I can follow the bulb circuit, but the switch between water and electric charge is confusing, and the charged balls don't make the movement very clear.",
+      "unclear_terms_or_jumps": ["'Charge' is used like a moving thing without first saying that electrons are tiny particles with electric charge.", "The water loop and the electric loop appear side by side without explaining which parts are being compared; pump, pressure, and flow could be mistaken for literal water in the wire.", "The changing numerical readings (4 V, 6 V, 2 A, 1.95 A, 6.0 A) are not explained, so it is unclear why current changes when resistance changes.", "In 02.09 the narration says each electron drifts slowly while the bulb responds fast; the visual fast-motion control alone doesn't explain how the bulb lights quickly."],
+      "improvements": ["02.01: name the battery, wires, switch, and bulb, and show that the switch gap stops the loop.", "02.03–02.04: define electron and charge before animating the balls; use a single highlighted particle and an arrow to establish what moves and which way.", "02.05–02.08: put the water analogy in a labeled inset and explicitly map pressure to voltage, flow rate to current, and a narrow pipe to resistance. Show a fixed voltage and explain that adding resistance lowers current.", "02.09: add one sentence that the electric push spreads through the circuit quickly even though individual electrons drift slowly."]
+    },
+    {
+      "section": 3,
+      "score": 8,
+      "teachback": "A switch has two states: off is 0 and on is 1. Several switches together can make more patterns; with three there are eight possibilities. A group of eight bits can encode a letter, and the bit pattern can be drawn as pixels. There isn't much room inside a phone, so the switches need to be tiny. I can see the basic idea, but I don't know how the particular pattern turns into the letter A or why the pixel drawing uses the same pattern.",
+      "unclear_terms_or_jumps": ["The switch states are clear, but 'bit' arrives without a plain-language definition that it is one 0-or-1 choice.", "03.04 counting by place assumes binary place values 4, 2, 1; the scene shows them but doesn't explain why the left switch is worth more.", "03.06 says eight bits give 256 patterns but doesn't show why; 03.07 then jumps directly to ASCII value 65 for A without defining ASCII or showing the conversion.", "03.08 links the bit pattern to a picture, but the visual relationship between binary rows and lit pixels is hard to infer."],
+      "improvements": ["03.02: define a bit as one switch choice, off=0/on=1, and retain that wording in later scenes.", "03.04: demonstrate 001 = 1, 010 = 2, 100 = 4, then combine 101 = 4+1, with the place values visibly attached to each switch.", "03.06–03.07: add the intermediate conversion: 01000001 = 64+1 = 65; explain that ASCII is a shared lookup table that assigns 65 to A.", "03.08: highlight each bit as it maps to a pixel, and distinguish a simple demo drawing from the way normal image files are encoded.", "03.09: end by returning to the phone/question and state that tiny on/off switches store and process the patterns; the current 'run out of room' scene has no takeaway."]
+    }
+  ],
+  "landing_pages": {
+    "desktop": "The screenshot shows the hero clearly, then a very long blank dark page. If this is the intended landing view, a new visitor gets no visible path into the story beyond 'Scroll to explore'.",
+    "mobile": "Same blank expanse after the hero; the title and controls are very small at the full-page scale. Add a visible next-section cue and ensure the first scroll reveals the next scene promptly."
+  }
+}

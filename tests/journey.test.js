@@ -15,7 +15,7 @@ test('Overview follows one question in both directions and preserves standalone 
  try{
    const page=await b.newPage({viewport:{width:390,height:844},hasTouch:true})
    const errors=observe(page)
-   await page.goto('http://127.0.0.1:4195/')
+   await page.goto('http://127.0.0.1:4195/?scene=journey')
    await page.waitForFunction(()=>window.study!==undefined)
    const seek=t=>page.evaluate(t=>window.study.seek(t),t)
    assert.equal(await page.textContent('h1'),steps[0][1])

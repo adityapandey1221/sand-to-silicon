@@ -1,0 +1,514 @@
+{
+  "chapters": [
+    {
+      "name": "hook",
+      "title": "The question",
+      "opening": "What happens when you ask ChatGPT a question?",
+      "links": [
+        [
+          "Apple product motion",
+          "https://www.apple.com/iphone/"
+        ],
+        [
+          "Ciechanowski",
+          "https://ciechanow.ski/"
+        ]
+      ],
+      "quiz": "Where did we pause, and which things must already exist at that moment?",
+      "chapter": 1,
+      "start": 0,
+      "end": 58,
+      "seconds": 58
+    },
+    {
+      "name": "electricity",
+      "title": "Electricity",
+      "opening": "What makes a bulb light up?",
+      "links": [
+        [
+          "OpenStax · current and resistance",
+          "https://openstax.org/books/physics/pages/19-1-ohms-law"
+        ],
+        [
+          "PhET circuit kit",
+          "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc"
+        ],
+        [
+          "Falstad",
+          "https://www.falstad.com/circuit/"
+        ],
+        [
+          "visual reference",
+          "https://www.youtube.com/watch?v=3KePcASD0NQ"
+        ],
+        [
+          "water analogy",
+          "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all"
+        ]
+      ],
+      "quiz": "What is already in the wire, what reaches the bulb quickly and why does a gap stop sustained flow?",
+      "chapter": 2,
+      "start": 58,
+      "end": 176,
+      "seconds": 118
+    },
+    {
+      "name": "bits",
+      "title": "Bits",
+      "opening": "How can a switch spell your name?",
+      "links": [
+        [
+          "Sebastian Lague",
+          "https://www.youtube.com/watch?v=QZwneRb-zqA"
+        ],
+        [
+          "ASCII table",
+          "https://www.rfc-editor.org/rfc/rfc20"
+        ],
+        [
+          "UTF-8",
+          "https://www.rfc-editor.org/rfc/rfc3629"
+        ]
+      ],
+      "quiz": "How many patterns can three switches make, and how would you light five or spell A?",
+      "chapter": 3,
+      "start": 176,
+      "end": 287,
+      "seconds": 111
+    }
+  ],
+  "beats": [
+    {
+      "id": "01.01",
+      "ch": 1,
+      "i": 0,
+      "title": "The question",
+      "start": 0,
+      "end": 15,
+      "locks": [
+        1,
+        13
+      ],
+      "views": [
+        "W",
+        "F"
+      ],
+      "caption": "Follow one question from your phone down to a grain of sand.",
+      "note": "Use a local staged conversation with no live request."
+    },
+    {
+      "id": "01.02",
+      "ch": 1,
+      "i": 1,
+      "title": "Press Enter",
+      "start": 15,
+      "end": 25,
+      "locks": [
+        16,
+        23
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "What is the capital of France?",
+      "note": "The question itself is the only line and the default path types it automatically."
+    },
+    {
+      "id": "01.03",
+      "ch": 1,
+      "i": 2,
+      "title": "Freeze the dots",
+      "start": 25,
+      "end": 37,
+      "locks": [
+        26,
+        35
+      ],
+      "views": [
+        "F",
+        "C"
+      ],
+      "caption": "In the next second, billions of tiny switches will flip to help answer you.",
+      "note": "Opening scale cue in a representative scenario, with no timing guarantee or measured event count. Dots indicate waiting."
+    },
+    {
+      "id": "01.04",
+      "ch": 1,
+      "i": 3,
+      "title": "An empty ladder",
+      "start": 37,
+      "end": 47,
+      "locks": [
+        38,
+        45
+      ],
+      "views": [
+        "C",
+        "M"
+      ],
+      "caption": "Let’s build those switches from sand.",
+      "note": "A visual invitation to build the principle of the switch. This is a rewind to before the question."
+    },
+    {
+      "id": "01.05",
+      "ch": 1,
+      "i": 4,
+      "title": "Catch the grains",
+      "start": 47,
+      "end": 58,
+      "locks": [
+        48,
+        56
+      ],
+      "views": [
+        "M",
+        "W"
+      ],
+      "caption": "Look closer at one quartz grain. We refine quartz from sand into silicon for the tiny switches that help answer your question.",
+      "note": "Use a recorded reversible particle path with fixed seed. Pixels turning to sand is a visual rhyme."
+    },
+    {
+      "id": "02.01",
+      "ch": 2,
+      "i": 0,
+      "title": "A lamp and a gap",
+      "start": 58,
+      "end": 72,
+      "locks": [
+        59,
+        70
+      ],
+      "views": [
+        "W",
+        "M"
+      ],
+      "caption": "Wires connect the battery to the bulb. Close the switch to complete the loop and light the bulb.",
+      "note": "Low-voltage direct-current example throughout this section."
+    },
+    {
+      "id": "02.02",
+      "ch": 2,
+      "i": 1,
+      "title": "Inside matter",
+      "start": 72,
+      "end": 84,
+      "locks": [
+        73,
+        82
+      ],
+      "views": [
+        "M",
+        "C"
+      ],
+      "caption": "Look inside the wire and you’ll find tiny building blocks called atoms.",
+      "note": "The clouds depict possible locations and the centers are enlarged."
+    },
+    {
+      "id": "02.03",
+      "ch": 2,
+      "i": 2,
+      "title": "A movable charge",
+      "start": 84,
+      "end": 96,
+      "locks": [
+        85,
+        94
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "An electron is a tiny particle with negative charge. Charge is what makes it respond to an electric push or pull.",
+      "note": "Force arrows are qualitative. Avoid planetary orbits."
+    },
+    {
+      "id": "02.04",
+      "ch": 2,
+      "i": 3,
+      "title": "Two materials",
+      "start": 96,
+      "end": 107,
+      "locks": [
+        97,
+        105
+      ],
+      "views": [
+        "X",
+        "H"
+      ],
+      "caption": "The dots model electrons. In copper, some drift between atoms while the atoms stay put. In glass, the electrons stay close to their atoms.",
+      "note": "Metal electrons occupy shared states. Glass polarizes and normally leaks very little."
+    },
+    {
+      "id": "02.05",
+      "ch": 2,
+      "i": 4,
+      "title": "Give the flow a reason",
+      "start": 107,
+      "end": 119,
+      "locks": [
+        108,
+        117
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "The water loop is a comparison. A pump creates a pressure difference that drives water. A battery creates a voltage that drives charge.",
+      "note": "The pipe is an analogy with its own units and an unbroken return."
+    },
+    {
+      "id": "02.06",
+      "ch": 2,
+      "i": 5,
+      "title": "Voltage",
+      "start": 119,
+      "end": 130,
+      "locks": [
+        120,
+        128
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "A greater pressure difference moves more water through the same pipe. A higher battery voltage moves more charge through the same circuit.",
+      "note": "Voltage measures energy per unit charge. Only differences matter here."
+    },
+    {
+      "id": "02.07",
+      "ch": 2,
+      "i": 6,
+      "title": "Current",
+      "start": 130,
+      "end": 141,
+      "locks": [
+        131,
+        139
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "Voltage is the electric push. Current is how much charge passes a point each second, like the amount of water flowing past a marker.",
+      "note": "Count net charge. Positive current and electron drift in metal point opposite ways."
+    },
+    {
+      "id": "02.08",
+      "ch": 2,
+      "i": 7,
+      "title": "Resistance",
+      "start": 141,
+      "end": 152,
+      "locks": [
+        142,
+        150
+      ],
+      "views": [
+        "F",
+        "X"
+      ],
+      "caption": "A narrow pipe reduces water flow. A resistor limits current. Keep the voltage fixed and turn up resistance to see the current drop.",
+      "note": "Use the linear comparison I = V/R at fixed temperature. Pipe width and wire resistance have different laws."
+    },
+    {
+      "id": "02.09",
+      "ch": 2,
+      "i": 8,
+      "title": "A fast push",
+      "start": 152,
+      "end": 164,
+      "locks": [
+        153,
+        162
+      ],
+      "views": [
+        "X",
+        "W"
+      ],
+      "caption": "The battery’s electric push spreads quickly through the loop. Electrons already at the bulb respond before any one electron travels around the loop.",
+      "note": "Separate field propagation from drift. Time magnification is labeled and the lamp response is idealized."
+    },
+    {
+      "id": "02.10",
+      "ch": 2,
+      "i": 9,
+      "title": "Break the loop",
+      "start": 164,
+      "end": 176,
+      "locks": [
+        165,
+        174
+      ],
+      "views": [
+        "W",
+        "F"
+      ],
+      "caption": "Shut the valve and water stops. Open the switch and current stops. Both need an unbroken path all the way around.",
+      "note": "After a brief transient the open circuit carries negligible steady current. Energy comes from the battery."
+    },
+    {
+      "id": "03.01",
+      "ch": 3,
+      "i": 0,
+      "title": "Agree on two states",
+      "start": 176,
+      "end": 189,
+      "locks": [
+        177,
+        187
+      ],
+      "views": [
+        "W",
+        "F"
+      ],
+      "caption": "A switch can send two messages, on or off.",
+      "note": "Choose this particular convention explicitly."
+    },
+    {
+      "id": "03.02",
+      "ch": 3,
+      "i": 1,
+      "title": "Name one choice",
+      "start": 189,
+      "end": 201,
+      "locks": [
+        190,
+        199
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "A bit is a choice between zero for off and one for on.",
+      "note": "The lamp displays a bit. A bare lamp cannot remember it."
+    },
+    {
+      "id": "03.03",
+      "ch": 3,
+      "i": 2,
+      "title": "Double the patterns",
+      "start": 201,
+      "end": 213,
+      "locks": [
+        202,
+        211
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "For every pattern, a new switch can be off or on. That makes two copies of every pattern and doubles the total.",
+      "note": "Enumerate every state, including all off."
+    },
+    {
+      "id": "03.04",
+      "ch": 3,
+      "i": 3,
+      "title": "Count by place",
+      "start": 213,
+      "end": 225,
+      "locks": [
+        214,
+        223
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "Start at 1 on the right. Each place to the left is worth double. Add the places that are on.",
+      "note": "Unsigned positional notation, largest place on the left."
+    },
+    {
+      "id": "03.05",
+      "ch": 3,
+      "i": 4,
+      "title": "Cross a boundary",
+      "start": 225,
+      "end": 238,
+      "locks": [
+        226,
+        236
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "011 lights 2 and 1, so it means 3. One higher is 100: only the switch worth 4 is lit.",
+      "note": "Only display settled counts here. Section 8 opens the carry."
+    },
+    {
+      "id": "03.06",
+      "ch": 3,
+      "i": 5,
+      "title": "Enough for a letter",
+      "start": 238,
+      "end": 251,
+      "locks": [
+        239,
+        249
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "Each added switch makes two copies of every pattern, one off and one on. Double eight times from one and you get 256 patterns.",
+      "note": "The values run from 0 through 255 inclusive."
+    },
+    {
+      "id": "03.07",
+      "ch": 3,
+      "i": 6,
+      "title": "Give a pattern meaning",
+      "start": 251,
+      "end": 263,
+      "locks": [
+        252,
+        261
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "ASCII is an agreed code that matches numbers to characters. Here the 64 and 1 lamps are lit. Their sum, 65, means A.",
+      "note": "ASCII assigns numbers to characters. Its seven-bit value for A is 1000001, stored here in a byte as 01000001. UTF-8 uses the same byte for ASCII and can use multiple bytes for other characters."
+    },
+    {
+      "id": "03.08",
+      "ch": 3,
+      "i": 7,
+      "title": "Draw with bits",
+      "start": 263,
+      "end": 275,
+      "locks": [
+        264,
+        273
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "We can read the same bits as a number, a letter or a picture.",
+      "note": "Monochrome bitmap with a stated scan order. Encoding gives the pattern meaning."
+    },
+    {
+      "id": "03.09",
+      "ch": 3,
+      "i": 8,
+      "title": "Run out of room",
+      "start": 275,
+      "end": 287,
+      "locks": [
+        276,
+        285
+      ],
+      "views": [
+        "P",
+        "W"
+      ],
+      "caption": "To fit so many switches inside a phone, we’ll have to shrink them.",
+      "note": "Visual size comparison only. No one-switch-per-pixel claim."
+    }
+  ]
+}

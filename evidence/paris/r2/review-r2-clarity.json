@@ -1,0 +1,43 @@
+{
+  "review": "Clarity review from rendered screenshots only; read as a 16-year-old with no background.",
+  "evidence": [
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-1.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-2.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-3.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-4.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-5.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-6.jpg"
+  ],
+  "sections": [
+    {
+      "section": 1,
+      "clarity": 8,
+      "pass": false,
+      "explanation": "A question is sent to a phone, and the lesson zooms from sand grains to tiny switches. The phone needs many switches packed inside it, and a switch is the key idea linking sand to silicon.",
+      "fixes": [
+        "At 01.05-2, label the white crystal-like object and show how it relates to a grain of sand or a switch; its appearance currently reads as an unexplained transformation.",
+        "State explicitly that silicon is made from sand-derived material and that tiny switches are built from silicon."
+      ]
+    },
+    {
+      "section": 2,
+      "clarity": 9,
+      "pass": true,
+      "explanation": "A battery pushes charge around a closed circuit and lights a bulb. A water loop is used as a comparison: pressure is like voltage, flow is like current, and a narrow pipe is like resistance. Opening the loop stops the flow.",
+      "fixes": [
+        "When introducing current, say directly that current means how much charge passes a point each second; the water analogy can otherwise make voltage and flow easy to mix up."
+      ]
+    },
+    {
+      "section": 3,
+      "clarity": 8,
+      "pass": false,
+      "explanation": "A bit is a switch with two possible states, 0 or 1. More switches make more patterns; place values let patterns represent numbers, letters, and pictures, but a phone has limited room for switches.",
+      "fixes": [
+        "Explain in one line that each added switch doubles the possible patterns, so 8 switches make 256 patterns.",
+        "Define ASCII as a lookup system that assigns number patterns to letters before using it.",
+        "Clarify the place-value labels in 03.04–03.05, and explicitly connect 011 to 3 and 100 to 4."
+      ]
+    }
+  ]
+}

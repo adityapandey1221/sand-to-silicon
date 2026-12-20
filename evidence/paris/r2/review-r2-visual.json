@@ -1,0 +1,30 @@
+{
+  "evidence": [
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-1.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-2.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-3.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-4.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-5.jpg",
+    "sand-to-silicon/evidence/paris/r2/locks-sheet-6.jpg",
+    "sand-to-silicon/evidence/paris/r2/slice.mp4"
+  ],
+  "scores": {
+    "lighting": 8,
+    "materials": 8,
+    "composition": 8,
+    "motion": 7,
+    "labels": 6,
+    "atmosphere": 8
+  },
+  "overall": 7.6,
+  "pass": false,
+  "motion_status": "Sampled slice.mp4: animated transitions and state changes are present, but the rapid circuit-to-atom zoom temporarily obscures text.",
+  "fixes": [
+    "Enlarge and separate object labels in electricity diagrams; several overlap or are difficult to read.",
+    "Increase legibility of eight-switch and 256-pattern views in section 3.",
+    "Update persistent chapter marker from Sand for Electricity and Bits.",
+    "Compared with Branch references, add more tactile detail and depth to instructional materials where feasible.",
+    "Keep the circuit-to-atom zoom within the illustration region so it does not cross the copy."
+  ],
+  "post_review_context": "The Sand marker intentionally remains active as the physical ladder rung containing Electricity and Bits; blind scores and initial observation are preserved."
+}
