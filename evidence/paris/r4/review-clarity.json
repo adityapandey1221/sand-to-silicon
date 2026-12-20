@@ -1,0 +1,79 @@
+{
+  "review": "R4 clarity: independent first-time 16-year-old read of the supplied landing, Bits, Electricity, and lock-frame screenshots",
+  "score_out_of_10": 7.75,
+  "overall_judgment": "The sequence is visually engaging and most explanations are short enough to follow. A novice can likely learn the basic path from a switch to 0/1, binary place values, and a letter code. The strongest weakness is that some analogies and transitions invite a more literal or incomplete mental model than the intended lesson. The corrected final pixel example now visibly maps each row to its four-bit pattern, including the final white pixel, so the drawing demonstration is easier to verify.",
+  "explain_back_test": {
+    "what_i_could_explain_after_viewing": "A switch has two states. The lesson calls off 0 and on 1; a row of switches makes a pattern. In the counting demo the places are worth 4, 2, and 1, so 101 means 4 + 0 + 1 = 5. With eight places, 01000001 totals 65, which the ASCII code maps to A. Chips use much tinier switches called transistors. In a circuit, a battery pushes charge around a closed loop; opening the switch breaks the path. A resistor limits current.",
+    "where_my_explanation_would_stumble": "I would not confidently explain how sand becomes the tiny switches in a chip: the sequence jumps from quartz/silicon to switches/transistors without showing the intermediate steps. I could also mistake the water picture for a literal explanation of voltage/current because the boundary of the comparison is not stated. The line ‘On lets current flow’ reads awkwardly and could blur whether ‘on’ refers to the switch, current, or lamp.",
+    "confidence": "Moderate. The concrete examples are memorable, but the connection from the physical circuit to information in a computer needs one more explicit bridge."
+  },
+  "prediction_tests": [
+    {
+      "prompt": "If the middle 2-place switch changes from off to on in 101, what number should the pattern represent?",
+      "prediction_from_lesson": "7, because the 2-place adds two to the existing 5.",
+      "clarity": "Strong: the 4/2/1 labels and worked sums make this predictable."
+    },
+    {
+      "prompt": "If an extra switch is added to a set of patterns, how many patterns are possible?",
+      "prediction_from_lesson": "Twice as many, since the new switch can be off or on for every old pattern.",
+      "clarity": "Strong: the visual sequence shows 1 to 2, then 4 to 8, and eventually 128 to 256."
+    },
+    {
+      "prompt": "If the circuit switch is opened, what happens to the lamp and current?",
+      "prediction_from_lesson": "The loop is broken, current stops, and the lamp goes out.",
+      "clarity": "Mostly strong: stated directly and shown, though controls/labels can be confusing in the intermediate state."
+    },
+    {
+      "prompt": "If resistance increases while voltage stays at 6 V, what happens to current?",
+      "prediction_from_lesson": "Current decreases; the shown values change from 2.00 A at 3 ohms to 0.60 A at 10 ohms.",
+      "clarity": "Good: the changing values support the direction, but the relationship is not summarized in plain language beside the demo."
+    },
+    {
+      "prompt": "Does a quartz grain itself become a working computer switch?",
+      "prediction_from_lesson": "I could wrongly answer yes or assume the conversion is direct, because the transition from sand/silicon to transistor switches is compressed.",
+      "clarity": "Weak: this is the main explain-back gap."
+    }
+  ],
+  "priority_issues": [
+    {
+      "priority": 1,
+      "issue": "Make the sand-to-chip jump explicit.",
+      "evidence": "Chapter 1 moves from quartz/sand and ‘tiny switches’ to chapter 3’s statement that chips use tiny switches called transistors, but does not explain that silicon is refined and processed into a chip; a quartz grain is not itself a switch.",
+      "suggestion": "Add one short bridge sentence and a simple sequence image: quartz contains silicon; silicon is purified and made into a chip; patterned transistors act as switches."
+    },
+    {
+      "priority": 2,
+      "issue": "Clarify what the water analogy represents and where it stops.",
+      "evidence": "The circuit section places a water loop alongside the electric circuit and says ‘Shut the valve and water stops. Open the switch and current stops. Both need an unbroken path all the way around.’ Nearby ‘voltage is electric push; current is how much charge passes a point each second’ is useful but easy to conflate with water speed/amount.",
+      "suggestion": "Label the analogy’s mapping (battery/pump, voltage/pressure, current/flow) and state that it is a comparison, not literal water in a wire."
+    },
+    {
+      "priority": 3,
+      "issue": "Tighten the switch-state wording and interaction labels.",
+      "evidence": "‘On lets current flow and lights the lamp’ is awkward; the circuit controls show ‘Cut wire’ while the switch looks closed and then ‘Close switch’ when the switch is visibly open in another frame.",
+      "suggestion": "Use ‘When the switch is on, current can flow and the lamp lights’ and make the button describe the action it will perform consistently."
+    },
+    {
+      "priority": 4,
+      "issue": "Introduce binary place-value order before scaling to ASCII.",
+      "evidence": "The 4/2/1 example is quite clear, but the next jump to eight places and ASCII 65 assumes the learner will carry the doubling pattern through 8, 16, 32, 64, 128.",
+      "suggestion": "Show one compact row of place values doubling from right to left before the 8-bit example, and say that ASCII is one agreed code among others."
+    },
+    {
+      "priority": 5,
+      "issue": "Explain what the ‘256 patterns’ conclusion means.",
+      "evidence": "The interface says ‘Enough for a letter’ and shows 256 patterns after eight switches, then gives ASCII 65 = A. A novice may infer every 8-bit pattern is a letter.",
+      "suggestion": "Say that eight bits make 256 possible values and a text code assigns meanings to some values; some values have other uses."
+    }
+  ],
+  "method": "Read the supplied landing, bits, electric, and individual high-resolution lock-frame screenshots as a first-time learner; checked the small sequence sheets for order. No source code, implementation, git history, or prior reports were consulted.",
+  "correction_recheck": {
+    "files_viewed": [
+      "locks/03.08-1.jpg",
+      "locks/03.08-2.jpg",
+      "locks-sheet-6.jpg"
+    ],
+    "finding": "The corrected pair consistently maps white pixels to 1 and dark pixels to 0, read left to right, top row first. The second frame adds the bottom-right white pixel and the final bit changes from 0 to 1. Sheet 6 matches these individual frames.",
+    "effect_on_score": "Raised from 7.5 to 7.75. The repair removes a confusing/mismatched final-row example; the original priority issues about the silicon transition, analogy limits, wording, binary place-value bridge, and 256-pattern explanation remain."
+  }
+}

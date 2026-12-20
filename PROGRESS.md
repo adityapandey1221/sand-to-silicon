@@ -1,5 +1,17 @@
 # From Sand to Silicon · Progress
 
+### R4 · Corrected review slice
+
+R4 evidence: [lock frames](evidence/paris/r4/locks/), [six lock sheets](evidence/paris/r4/locks-sheet-1.jpg) through [sheet 6](evidence/paris/r4/locks-sheet-6.jpg), [landing](evidence/paris/r4/landing.jpg), [electricity](evidence/paris/r4/electric.jpg), [bits](evidence/paris/r4/bits.jpg), [mobile](evidence/paris/r4/mobile.jpg), [29.5-second 10 fps clip](evidence/paris/r4/slice.mp4), and [cloud fixture](evidence/paris/r4/cloud.json). The corrected 03.08 still pair and rebuilt clip show the pixel grid and matching row-major bits. The deployed cloud fixture used eight samples per chapter at 735 × 417: calls/triangles were 35/474,096, 140/73,038 and 44/99,768; p95 was 516.8/167.3/245.8 ms. All eight sampled frames per chapter exceeded 33.3 ms. Compared with R3 (p95 2207.6/584.7/1112.4 ms at the same size), R4 sampled p95 decreased in all three chapters, but remains far above the 16.7 ms gate; this sampled result is not a physical M5 test.
+
+The [visual/motion review](evidence/paris/r4/review-visual.json) scored lighting 7.5, materials 7, composition 8, labels 7.5, atmosphere 8, motion 6.5, overall 7.5. It praises the coherent layout and focal contrast, while noting simplified atom/quartz materials, repeated layouts, small annotations, and abrupt scene swaps. Motion was judged from accelerated cuts before the bitmap frame replacements; the clip is 10 fps and cannot establish natural playback smoothness. The corrected 03.08 motion transition still needs verification.
+
+The [clarity review](evidence/paris/r4/review-clarity.json) scored 7.75, below the earlier R3 short clarity score of 9. It confirms improved pixel-to-bit row mapping and strong binary examples, but says the sand-to-chip transformation and water analogy boundaries remain unclear. Follow-up: explain the quartz refinement/patterned transistor steps; clarify pressure/voltage and flow/current as a limited comparison; tighten the switch-state wording; and summarize resistance/current beside the demo.
+
+The [accuracy review](evidence/paris/r4/review-accuracy.json) scored 8. It confirms the corrected 03.08 pixel mapping and accurate binary arithmetic. Its main qualification is 02.05/02.06/02.08: specify fixed resistance when stating higher voltage produces more current, distinguish current (charge per second) from voltage, and state the limits of the water analogy. Other limitations include the simplified mobile-electron model, conventional-current direction, and the illustrative rather than literal phone/64-switch scale. These are simulated review scores, not student-study results.
+
+Production deployments were verified READY at `74b92690ffd2aa9693fa8855f038e558d885d717` and `487c325`; Chromium chapter 1/2/3 checks confirmed chapter selection and pixel geometry. R4 completed ten tests across the serial run and retry, including the Paris camera fix, new labels, and review stop for sections 1–3. Section 4 was not built.
+
 ## Paris implementation checkpoint · Sections 01–03
 
 The preview covers 24 interactive scenes and 48 fixed review views across 4:47. It follows the staged phone question through sand, electricity and bits. Sections 04 onward remain at the storyboard stage. Stop at this slice for review and the physical M5 result before building Section 04. The R2 visual and clarity scores below remain open against the [review criteria](DESIGN.md#evidence-for-every-render-round).

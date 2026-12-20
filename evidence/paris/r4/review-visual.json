@@ -1,0 +1,27 @@
+{
+  "review": "Independent R4 visual and motion review",
+  "scores_out_of_10": {
+    "lighting": 7.5,
+    "materials": 7.0,
+    "composition": 8.0,
+    "labels": 7.5,
+    "atmosphere": 8.0,
+    "motion": 6.5,
+    "overall": 7.5
+  },
+  "evidence": "Reviewed 48 lock stills, landing, electricity, bits and mobile views, corrected 03.08 pair, and Branch reference stills. Inspected the 29.5-second, 10 fps slice at its recorded frame cadence. The slice is an accelerated traversal, so it does not establish real-time playback smoothness; its 03.08 portion predates the corrected stills.",
+  "findings": {
+    "lighting": "Warm bulb emission, cool rim lighting and the hero's gold particles give good focal contrast. Some models are uniformly bright and their glow feels applied rather than illuminating nearby surfaces.",
+    "materials": "Hero sand and phone read convincingly; the metal switch faces and glass bulbs have attractive specular detail. Atom arrays and the enlarged quartz look simpler and more plastic or faceted than the more technically detailed Branch examples.",
+    "composition": "Consistent left explanatory column and right visual make the sequence easy to scan; the landing and mobile hero are especially strong. Repeated split layouts and empty space reduce the variety and spatial depth seen in the references.",
+    "labels": "Large headings and the main diagram labels are clear at desktop capture size. Small annotations, eight-switch values and dense pattern tables become hard to read as the models shrink; labels could benefit from stronger hierarchy and spacing.",
+    "atmosphere": "The dark navy, honeycomb texture and amber/cyan palette create a coherent identity. Branch references use richer scene-specific context and dimensional depth, whereas the repeated background makes later scenes feel more alike.",
+    "motion": "The recorded traversal shows purposeful phone alignment, falling grains, a bulb responding, and pattern expansion. Several scene changes read as sudden swaps, notably circuit to atoms at about 9.3–9.4 seconds, atoms to circuit at 11.8–11.9 seconds, and circuit to switch at 16.9–17.0 seconds. The capture's accelerated timing and 10 fps constrain judgments about natural playback cadence."
+  },
+  "priority_issues": [
+    "Improve continuity across major object changes with an intelligible visual bridge or staged handoff; several adjacent frames swap the entire subject abruptly.",
+    "Bring materials and dimensional lighting closer to the reference's technical specificity, especially the atom arrays and quartz; reduce the toy-like appearance and ground bright objects with local light and shadows.",
+    "Enlarge or simplify dense labels and switch banks in late bits scenes so the visual explanation remains readable at normal viewport scale.",
+    "Original 03.08 stills and the motion clip showed a blank visualization. Corrected 03.08 stills now display the pixel grid and switches; the corrected transition was not represented in the inspected clip and needs motion verification."
+  ]
+}

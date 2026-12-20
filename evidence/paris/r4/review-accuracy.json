@@ -1,0 +1,61 @@
+{
+  "review_type": "independent blind scientific accuracy grading",
+  "score_out_of_10": 8,
+  "scope": "Visual review of landing, electricity and bits sheets, mobile sheet, and the 48 paired chapter lock screenshots in evidence/paris/r4. Grading is based on visible claims and diagrams only.",
+  "overall": "A coherent introductory sequence that mostly gets the big ideas right: electrical current is a moving charge, voltage is a potential difference that can drive current, binary digits have positional weights, and 8-bit patterns can encode characters. The main accuracy risk is presenting the water analogy as a literal mapping and making a few broad causal statements without conditions. Several important qualifications are omitted, but this is reasonable for a short visual introduction if the analogy limits are stated.",
+  "priority_errors": [
+    {
+      "priority": "high",
+      "location": "02 Electricity, especially 02.05 Give the flow a reason, 02.06 Voltage, 02.08 Resistance",
+      "claim_or_visual": "The water-loop comparison pairs pressure with voltage, and says a higher battery voltage moves more charge through the same circuit. The animation appears to show water flow and electrical charge flow as parallel things.",
+      "issue": "Voltage is energy transferred per unit charge (potential difference), not a force or a quantity of charge. For a fixed resistance, raising voltage raises current and therefore charge passing per second; without specifying resistance and time, 'moves more charge' is underspecified. Water pressure/flow is useful but cannot be mapped one-for-one onto voltage/current, and electrons drift slowly while the circuit's electrical signal/energy transfer propagates much faster.",
+      "suggested_fix": "Say 'For the same resistance, a larger voltage produces more current, so more charge passes a point each second.' Add a brief caption that the water loop is only a comparison: pressure difference is like voltage, flow rate is like current, and the details differ."
+    },
+    {
+      "priority": "medium",
+      "location": "02 Electricity, 02.03 A movable charge and 02.04 Two materials",
+      "claim_or_visual": "Electrons are shown as little balls moving along a row in a copper conductor; glass is presented alongside copper as the contrasting material.",
+      "issue": "This is an acceptable beginner model but can suggest that all electrons are free to move in a conductor or that current is a stream of identical balls traversing the whole circuit. In metals, mobile conduction electrons move through a lattice of atoms; insulators have far fewer mobile charge carriers. The model does not show conventional current direction versus electron drift direction.",
+      "suggested_fix": "Label the electron beads as a simplified model of mobile conduction electrons, and mention that electrons drift opposite conventional current. Avoid implying glass has no charge or no electrons."
+    },
+    {
+      "priority": "medium",
+      "location": "03 Bits, 03.04 Count by place and 03.05 Cross a boundary",
+      "claim_or_visual": "The binary switches are summed as 4, 2, and 1, and the next rollover is illustrated with 011 = 3 and 100 = 4.",
+      "issue": "The shown arithmetic is correct. There is no specific numerical error in these examples; the teaching opportunity is to make clear that positional weights double (1, 2, 4, 8...) and a lit switch contributes that position value. The corrected pixel mapping also now matches its displayed row-major bit strings.",
+      "suggested_fix": "Explicitly say each position is worth a power of two (rightmost 1, then 2, 4, 8...) and a lit switch contributes that position's value."
+    },
+    {
+      "priority": "low",
+      "location": "03 Bits, 03.07 Give a pattern meaning and 03.09 Run out of room",
+      "claim_or_visual": "ASCII 65 is shown as A; the narrative says chips use transistors to work with bits, including bits representing the question, and 64 demo switches spill beyond a phone outline.",
+      "issue": "ASCII decimal 65 is uppercase A, and its 8-bit form 01000001 is correct. The 'bits representing your question' line is a broad but serviceable simplification: text is encoded into bytes, while a modern language model processes token IDs and numerical representations, not simply a row of character ASCII bits. The phone outline is illustrative rather than a scale-accurate physical comparison.",
+      "suggested_fix": "Keep the analogy but say the question is first encoded as data (text is commonly encoded with schemes such as UTF-8), then transformed into model tokens and numerical values. Clarify that the 64-switch panel is illustrative."
+    }
+  ],
+  "acceptable_simplifications": [
+    "Using 0/1 switches and powers of two to teach binary place value; 4+0+1=5 for 101 and 4+2+1=7 for 111 are correct.",
+    "Showing a repeating on/off pattern as a way to count possible states: n binary switches have 2^n possible patterns. The screenshots' 2^3=8 and 2^8=256 are correct.",
+    "Showing ASCII decimal 65 as uppercase A; this is accurate, though today's text encoding and model input pipeline are more involved.",
+    "Using a hand catching falling grains in the opening metaphor and using a water circuit as an analogy, provided neither is taken literally.",
+    "Describing a battery as creating a voltage that can drive charge around a complete circuit."
+  ],
+  "tests": {
+    "first_time_16_year_old_explain_back": {
+      "prompt": "Explain to a first-time 16-year-old what voltage, current, resistance and a binary number mean, using the pictured examples.",
+      "expected_explain_back": "Voltage is the energy difference per unit charge that can push charge around a closed circuit. Current is how much charge passes a point each second. Resistance makes it harder for current to flow; for a simple fixed resistor, increasing voltage increases current. The water picture is a comparison, not a literal identical mechanism. In binary, each switch is 0 or 1, and its place is worth 1, 2, 4, 8...; 101 means 4+0+1=5. An 8-bit pattern can encode a character, such as ASCII 01000001 for A.",
+      "assessment": "Likely to pass for binary and basic circuit vocabulary, but with a meaningful risk of describing voltage as water pressure in an exact sense or saying voltage itself is current. The visible captions support a basic account, yet a first-time learner needs the analogy caveat and the current-versus-voltage distinction made explicit."
+    },
+    "prediction": {
+      "prompt": "Predict what happens if voltage is increased while resistance stays fixed; then predict the value of binary 100 and the number of patterns available from four switches.",
+      "expected_prediction": "Current increases (Ohm's law for a fixed resistor); 100 is 4; four binary switches have 2^4=16 patterns.",
+      "assessment": "The sequence offers enough material to predict 100=4 and 16 patterns after the 2^3 and 2^8 examples. The voltage prediction is under-supported in the visible copy: the statement about 'more charge through the same circuit' is directionally right only under the fixed-resistance condition, which should be explicit."
+    }
+  },
+  "basis": "Observed caption and diagram review: landing frame; the two sheets for chapters 02 and 03; mobile landing; and paired screenshots 01.01–03.09. The visual examples are internally consistent except for the caveats noted above.",
+  "recheck_2026_12_19": {
+    "03.08_pair": "Reviewed corrected 03.08-1 and 03.08-2. The 4x4 pixel matrix and row-major binary strings now agree: 0100 0001 0100 0000 for the first frame and 0100 0001 0100 0001 for the second. Pixel-to-bit mapping is accurate; the prior mismatch concern is resolved.",
+    "sheet_6": "Rechecked the 03.06 Enough for a letter frames. 4 x 2 = 8 patterns and 128 x 2 = 256 patterns are correct, and the doubling explanation is sound.",
+    "revised_grade": "Raised from 7/10 to 8/10 because the bit-to-pixel example is now consistent and the patterns example checks out. Remaining main accuracy limitation is the voltage/current/water analogy qualification."
+  }
+}
