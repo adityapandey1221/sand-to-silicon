@@ -6,6 +6,8 @@ const on='#ff962f', off='#57616d', ink='#ebf1fa', quiet='#9bacbe'
 const binary=(x,n)=>x.toString(2).padStart(n,'0')
 const encoder=new TextEncoder()
 const countThresholds=[.014,.038,.066,.44,.88,.92,.96]
+const phoneWidth=3.75, bankWidth=5.5, bankColumns=8
+const switchCount=bankColumns**2
 export function bytesOf(text){
  const bytes=[]
  for (const ch of text){
@@ -66,9 +68,9 @@ function addition(c,value){
   word(c,w,x,y,86,yes?on:quiet)
   for(let k=0;k<w;k++)dot(c,x+43*(k+.5-w/2),266,16,yes?on:off)
  }
- const total=[4,2,1].filter(w=>w&value)
- const sum=total.length>1?total.join(' + ')+' = ':''
- word(c,binary(value,3)+' = '+sum+value,576,405,91,ink)
+ const sum=[4,2,1].map(w=>w&value).join(' + ')
+ word(c,binary(value,3)+' = '+sum+' = '+value,576,390,86)
+ word(c,'Off adds 0',576,492,51,quiet)
 }
 function letters(c,byte){
  const {ch,len,byte:value,i}=byte
@@ -77,8 +79,8 @@ function letters(c,byte){
  const total=places.filter(w=>w&value)
  const sum=total.length>1?total.join(' + ')+' = ':''
  word(c,sum+value,576,68,total.length>5?54:72)
- const mapping=value<128?value+'  →  '+symbol+'  in ASCII':symbol+'  ·  UTF-8 byte '+(i+1)+' of '+len
- word(c,mapping,576,174,58,quiet)
+ const mapping=value<128?'ASCII: '+value+' means '+symbol:symbol+'  ·  UTF-8 byte '+(i+1)+' of '+len
+ word(c,mapping,576,174,58)
  for(const [k,w] of places.entries()){
   const x=114+k*132,yes=value&w
   tile(c,x,333,115,114,'#0d161e',yes?on:off)
@@ -94,10 +96,18 @@ function paint(c,picture,mode){
   tile(c,x+(k%4-1.5)*116,308+(Math.floor(k/4)-1.5)*116,107,107,lit?ink:'#18222c','#465566')
  }
  const chars=[picture>>8,picture&255]
- const message=['Top → bottom',String(picture),chars.map(x=>x<32||x>126?'·':x===32?'␣':String.fromCharCode(x)).join(' ')][mode]
- word(c,['Read each row →','Number','ASCII letters'][mode],842,117,47,quiet)
- for(let k=0;k<16;k++)word(c,(picture>>(15-k))&1,842+(k%8-3.5)*58,213+Math.floor(k/8)*84,74,(picture>>(15-k))&1?on:quiet)
- word(c,message,842,442,mode===0?53:90)
+ if(mode===0){
+  word(c,'Pixels → bits',842,57,50)
+  for(let k=0;k<16;k++){
+   const bit=(picture>>(15-k))&1
+   word(c,bit,842+(k%4-1.5)*82,308+(Math.floor(k/4)-1.5)*116,76,bit?on:quiet)
+  }
+ }else{
+  const message=mode===1?String(picture):chars.map(x=>x<32||x>126?'·':x===32?'␣':String.fromCharCode(x)).join(' ')
+  word(c,mode===1?'Number':'ASCII letters',842,117,47,quiet)
+  for(let k=0;k<16;k++)word(c,(picture>>(15-k))&1,842+(k%8-3.5)*58,213+Math.floor(k/8)*84,74,(picture>>(15-k))&1?on:quiet)
+  word(c,message,842,442,90)
+ }
 }
 const cacheTexture=(parent,n)=>{
  const slot=display(parent,1,1,240,128)
@@ -122,7 +132,18 @@ export function create({scene,camera,controls,redraw}){
   numeral.material=numeral.material.clone()
   modules.push({unit,lamp,numeral,lever:unit.children[2],halo:unit.getObjectByName('Halo')})
  }
- const end=phone(board)
+ const end=phone(board,phoneWidth,bankWidth,bankColumns)
+ const phoneLabel=display(end.holder,3,.54,480,86)
+ phoneLabel.plane.position.set(0,2.91,.35)
+ phoneLabel.draw('phone',c=>word(c,'Phone outline',240,43,61))
+ const bankLabel=display(end.holder,4.1,.65,656,104)
+ bankLabel.draw('switches',c=>word(c,switchCount+' demo switches',328,52,66))
+ const grainLabel=display(end.sample,3,.65,480,104)
+ grainLabel.plane.position.set(0,-.64,.72)
+ grainLabel.draw('quartz',c=>{
+  word(c,'Quartz grain',240,38,61)
+  word(c,'Enlarged',240,91,33)
+ })
  const init=()=>({single:null,count3:null,count8:null,patterns:null,number:null,target:5,step:null,name:'A',byte:0,bytes:bytesOf('A'),picture:null,mode:0,size:null})
  let state=init(),current=-1,n=1,value=0
  function flip(k){
@@ -149,7 +170,7 @@ export function create({scene,camera,controls,redraw}){
    }
   }
  }
- let range,readout,buttons
+ let range,readout,buttons,fit
  function row(){
   const div=document.createElement('div')
   div.className='control-row'
@@ -178,7 +199,7 @@ export function create({scene,camera,controls,redraw}){
  }
  function mount(i){
   controls.replaceChildren()
-  range=readout=null;buttons=[]
+  range=readout=fit=null;buttons=[]
   if(i<2){
    const r=row()
    buttons.push(button(r,'',()=>flip(0)))
@@ -237,7 +258,13 @@ export function create({scene,camera,controls,redraw}){
    r2.append(input)
    button(r2,'Clear',()=>{state.picture=0;redraw()})
   }
-  if(i===8)slider('bits-shrink','Switch size',1,100,x=>state.size=x)
+  if(i===8){
+   slider('bits-shrink','Switch size',1,100,x=>state.size=x)
+   fit=document.createElement('output')
+   fit.htmlFor.add('bits-shrink')
+   fit.className='bits-fit'
+   row().append(fit)
+  }
  }
  function refresh(i,size){
   if(current!==i){mount(i);current=i}
@@ -282,7 +309,13 @@ export function create({scene,camera,controls,redraw}){
    const input=controls.querySelector('input')
    if(document.activeElement!==input)input.value=binary(value,16)
   }
-  if(i===8){range.value=size;readout.value=range.value+'%'}
+  if(i===8){
+   range.value=size;readout.value=range.value+'%'
+   const message=bankWidth*size/100>phoneWidth
+    ?'Switch bank spills past the phone edges'
+    :'Switch bank fits inside the outline'
+   if(fit.value!==message)fit.value=message
+  }
  }
 
  function update({i,p,orbit,mobile,reduced,t}){
@@ -302,7 +335,7 @@ export function create({scene,camera,controls,redraw}){
   const az=(orbit.x+(reduced?0:9*Math.cos(t*.137)))*Math.PI/180
   const tilt=(17-orbit.y+(reduced?0:7*Math.sin(t*.176)))*Math.PI/180
   const height=9.98/Math.min(mobile?.413:.70,camera.aspect*(mobile?.84:.472))
-  const distance=height/(2*Math.tan(18*Math.PI/180))*mix(1,.22,lensZoom)
+  const distance=height/(2*Math.tan(18*Math.PI/180))*mix(1,.84,lensZoom)
   camera.position.set(distance*Math.sin(az),distance*Math.cos(az)*Math.cos(tilt),distance*Math.cos(az)*Math.sin(tilt))
   camera.up.set(0,0,-1)
   camera.lookAt(0,0,0)
@@ -347,13 +380,13 @@ export function create({scene,camera,controls,redraw}){
   })
   end.holder.visible=i===8
   end.grid.scale.setScalar(size/100)
-  end.grid.visible=lensZoom<.48
-  end.grain.visible=lensZoom>0
-  end.grain.scale.setScalar(1.4*lensZoom)
+  bankLabel.plane.position.set(0,-bankWidth*size/200-.32,.35)
+  end.sample.visible=i===8&&lensZoom>.14
+  end.sample.position.set(3.42,-2.48,.35)
+  end.grain.scale.setScalar(1.3)
   end.grain.rotation.set(.3,.7,p*5)
-  end.grain.position.set(0,0,1)
-  if(i===8)return lensZoom>.32?{metres:.0005,distance}:{metres:.02,distance}
-  return i===7?{unit:'1 pixel'}:{metres:.02/scale,distance}
+  if(i===8)return {metres:.02,distance}
+  return i===7?{unit:'1 pixel',distance}:{metres:.02/scale,distance}
  }
  return {update,pick,reset(){state=init();current=-1}}
 }

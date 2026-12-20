@@ -1,0 +1,18 @@
+{
+  "evidence": [
+    "sand-to-silicon/evidence/paris/r3/locks-sheet-1.jpg",
+    "sand-to-silicon/evidence/paris/r3/locks-sheet-2.jpg",
+    "sand-to-silicon/evidence/paris/r3/locks-sheet-3.jpg",
+    "sand-to-silicon/evidence/paris/r3/locks-sheet-4.jpg",
+    "sand-to-silicon/evidence/paris/r3/locks-sheet-5.jpg",
+    "sand-to-silicon/evidence/paris/r3/locks-sheet-6.jpg"
+  ],
+  "sections": {
+    "1": {"accuracy": 9, "issues": []},
+    "2": {"accuracy": 8, "issues": ["The water-flow analogy for voltage/current is a useful simplification; it can imply literal electron flow like water. No material numerical/causal error visible in the scenes."]},
+    "3": {"accuracy": 9, "issues": []}
+  },
+  "overall": 9,
+  "pass": true,
+  "remedies": []
+}

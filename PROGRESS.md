@@ -4,9 +4,18 @@
 
 The preview covers 24 interactive scenes and 48 fixed review views across 4:47. It follows the staged phone question through sand, electricity and bits. Sections 04 onward remain at the storyboard stage. Stop at this slice for review and the physical M5 result before building Section 04. The R2 visual and clarity scores below remain open against the [review criteria](DESIGN.md#evidence-for-every-render-round).
 
-### R3 · Pending
+### R3 · Published review slice
 
-Add the final R3 capture links, simulated judge scores, measured checks and decision here after review.
+The R3 capture is archived in [evidence/paris/r3](evidence/paris/r3/): the landing, electricity, bits and mobile captures, six lock sheets, benchmark fixture, metadata, and [29.5-second review clip](evidence/paris/r3/slice.mp4). The archived clip matches `dist/review/slice.mp4` byte for byte (SHA-256 `4211e21db6f328a0d15798e7ccbc8d44fee7c29e2ec169c9a84423051b0ba387`). Deployment `74b92690ffd2aa9693fa8855f038e558d885d717` was verified READY, with the public homepage available.
+
+The simulated rendered-content reviews are archived as [accuracy](evidence/paris/r3/review-accuracy.json) and [clarity](evidence/paris/r3/review-clarity.json). Accuracy scored 9 overall and passed (sections 1–3: 9, 8, 9); the section 2 note says the water-flow analogy could suggest literal water-like electron motion, with no material numerical or causal error. Clarity scored 8, 9 and 7 for sections 1–3. Further polish is recommended for section 1's quartz-to-silicon transformation bridge and section 3's worked switch-to-binary example and explanation of the chip grid/boundary. The existing captions already address the first two teaching gaps; the chip-grid transition still merits a clearer line. These are simulated review scores, not student-study results.
+
+The archived cloud fixture used Headless Chrome 156, native preset, seed 130571, scale 0.25, eight samples per section at 735 × 417. Peak calls / triangles / estimated texture bytes were: Hook 35 / 474,096 / 7,503,872; Electricity 140 / 73,038 / 4,603,931; Bits 44 / 99,768 / 8,126,464. All sampled frames exceeded 16.7 ms and 33.3 ms; GPU timer queries were unavailable. Geometry stayed within the recorded 400-call and 1.5-million-triangle budgets, but this scaled diagnostic does not pass the physical M5 performance gate.
+
+The independent visual/motion review is archived as [visual and motion](evidence/paris/r3/review-visual-motion.json). Scores: lighting 7, materials 6.5, composition 7.5, labels 6.5, atmosphere 7.5, motion 6, overall visual 7. The judge praised the landing composition, granular sand and clear switch states, while recommending larger, more grounded chapter objects, differentiated materials, clearer labels and more legible scale transitions. Motion remains provisional because the clip is 29.5 seconds at 10 fps and was sampled at 1 fps. The judge noted that `electric.jpg` and `bits.jpg` show the landing at 0:02 and 0:03 rather than the named chapter scenes. Those two direct captures are not valid examples of the electricity or bits chapters and will be recaptured in R4; chapter assessment relies on the lock sheets.
+
+The broader first-time viewer review is archived as [full clarity](evidence/paris/r3/review-full-clarity.json), with an overall score of 7.5. It confirms the broad path from question to circuit to bits and successful worked number examples, while flagging the dense pixel-to-byte mapping and the brief transition from ASCII to pixel encoding. Sections 1 and 3 merit further polish: keep the quartz-to-silicon bridge explicit, and show the pixel rows mapping to bits one row at a time, with a plain explanation that a code chart assigns meanings to patterns. The chapter 2 review also recommends distinguishing fast circuit response from slow electron drift more strongly.
+
 
 ### R1 → R2 · Rendered reviews
 

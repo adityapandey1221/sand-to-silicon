@@ -165,8 +165,8 @@
         "M",
         "W"
       ],
-      "caption": "Look closer at one quartz grain. We refine quartz from sand into silicon for the tiny switches that help answer your question.",
-      "note": "Use a recorded reversible particle path with fixed seed. Pixels turning to sand is a visual rhyme."
+      "caption": "A grain of quartz contains silicon. We extract and purify that silicon, then build tiny electrical switches from it.",
+      "note": "The enlarged grain represents quartz, a silicon dioxide mineral. Manufacturers extract silicon and purify it before building transistors on wafers."
     },
     {
       "id": "02.01",
@@ -255,8 +255,8 @@
         "H",
         "F"
       ],
-      "caption": "The water loop is a comparison. A pump creates a pressure difference that drives water. A battery creates a voltage that drives charge.",
-      "note": "The pipe is an analogy with its own units and an unbroken return."
+      "caption": "Think of the water loop as a comparison. A pressure difference drives water. A voltage difference drives charge. The comparison shows what drives each flow.",
+      "note": "Pressure difference is like voltage, and water flow rate is like electric current. The loops illustrate what drives flow. Water and charge move by different mechanisms."
     },
     {
       "id": "02.06",
@@ -273,8 +273,8 @@
         "F",
         "F"
       ],
-      "caption": "A greater pressure difference moves more water through the same pipe. A higher battery voltage moves more charge through the same circuit.",
-      "note": "Voltage measures energy per unit charge. Only differences matter here."
+      "caption": "Keep the pipe and circuit settings fixed. More water passes a point each second when the pressure difference rises. More charge passes each second when the voltage rises.",
+      "note": "Voltage is the difference in energy per unit charge between two points. In this model, the resistance stays fixed. A larger voltage produces more current, so more charge passes a point each second."
     },
     {
       "id": "02.07",
@@ -309,8 +309,8 @@
         "F",
         "X"
       ],
-      "caption": "A narrow pipe reduces water flow. A resistor limits current. Keep the voltage fixed and turn up resistance to see the current drop.",
-      "note": "Use the linear comparison I = V/R at fixed temperature. Pipe width and wire resistance have different laws."
+      "caption": "Resistance limits current, like a narrow pipe limits water flow. Raise resistance to reduce current. With resistance fixed, a higher voltage moves more charge past a point each second.",
+      "note": "For a resistor at fixed temperature, current is voltage divided by resistance. Pipe width affects water flow in a different way."
     },
     {
       "id": "02.09",
@@ -327,7 +327,7 @@
         "X",
         "W"
       ],
-      "caption": "The battery’s electric push spreads quickly through the loop. Electrons already at the bulb respond before any one electron travels around the loop.",
+      "caption": "The battery’s push spreads quickly around the loop. The electrons drift slowly, but the ones already at the bulb respond as soon as the push reaches them.",
       "note": "Separate field propagation from drift. Time magnification is labeled and the lamp response is idealized."
     },
     {
@@ -417,7 +417,7 @@
         "H",
         "F"
       ],
-      "caption": "Start at 1 on the right. Each place to the left is worth double. Add the places that are on.",
+      "caption": "On lets current flow and lights the lamp. Read on as 1 and off as 0. Add only the lit place values.",
       "note": "Unsigned positional notation, largest place on the left."
     },
     {
@@ -471,7 +471,7 @@
         "P",
         "F"
       ],
-      "caption": "ASCII is an agreed code that matches numbers to characters. Here the 64 and 1 lamps are lit. Their sum, 65, means A.",
+      "caption": "The lit places add up to 65. ASCII is an agreed code for text. In that code, 65 means the letter A.",
       "note": "ASCII assigns numbers to characters. Its seven-bit value for A is 1000001, stored here in a byte as 01000001. UTF-8 uses the same byte for ASCII and can use multiple bytes for other characters."
     },
     {
@@ -489,7 +489,7 @@
         "F",
         "P"
       ],
-      "caption": "We can read the same bits as a number, a letter or a picture.",
+      "caption": "For this picture, 1 makes a square white and 0 makes it dark. Read each row from left to right, starting at the top.",
       "note": "Monochrome bitmap with a stated scan order. Encoding gives the pattern meaning."
     },
     {
@@ -507,8 +507,8 @@
         "P",
         "W"
       ],
-      "caption": "To fit so many switches inside a phone, we’ll have to shrink them.",
-      "note": "Visual size comparison only. No one-switch-per-pixel claim."
+      "caption": "Even 64 of these switches are too wide. Chips use tiny switches called transistors to work with bits, including the bits that represent your question.",
+      "note": "The grid shows 64 demo switches against the outline of a phone. It models their relative fit as the switch-size control moves. The quartz sample points to the starting material for silicon chips. A phone can send its question to a model running on chips in a data center. Text can be encoded as UTF-8 bytes for sending. The model splits the text into pieces called tokens and uses their numeric IDs to look up lists of numbers it can work with."
     }
   ]
 }

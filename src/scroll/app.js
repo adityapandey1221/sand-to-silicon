@@ -119,13 +119,31 @@ function copy(state){
 }
 function prepare(entry,state,time,reduced){
   const {camera,api}=entry
-  const {chapter,p,t,i}=state
+  const {beat,chapter,p,t,i}=state
   camera.aspect=w/h
   camera.clearViewOffset()
   const info=api.update({i,p,t,clock:time-chapter.start,mobile,orbit,reduced})
+
+  const desktopRoom=T.MathUtils.smoothstep(camera.aspect,1.24,1.65)
+  const framing=beat.ch===2?.055:beat.ch===3&&i<3?.10:0
+  camera.zoom*=1+framing*desktopRoom
+
+  let opacity=1
+  if(!reduced&&!bench){
+    const outgoing=beat.ch<3?1-T.MathUtils.smoothstep(chapter.end-state.time,0,1.8):0
+    const incoming=beat.ch>1?1-T.MathUtils.smoothstep(t,0,.95):0
+    if(Number.isFinite(info.distance)){
+      const travel=info.distance*(.027*incoming-.035*outgoing)
+      // Dolly along the view axis so the subject holds its screen position.
+      camera.translateZ(travel)
+      info.distance+=travel
+    }
+    // Keep the contact visible as each scene blends into the shared stage backdrop.
+    if(!capture)opacity=1-.30*Math.max(outgoing,incoming)
+  }
   camera.setViewOffset(w,h,w*(mobile?.01:-.17),h*(mobile?.17:0),w,h)
   camera.updateProjectionMatrix()
-  return info
+  return {info,opacity}
 }
 function draw(seconds,time=seconds){
   const state=pose(seconds),{beat,chapter,t,p}=state
@@ -134,7 +152,7 @@ function draw(seconds,time=seconds){
   current=state
   at=seconds
   const reduced=prefersReducedMotion()
-  const info=prepare(entry,state,time,reduced)
+  const {info,opacity}=prepare(entry,state,time,reduced)
   renderer.render(scene,camera)
   quartzLabel.hidden=beat.id!=='01.05'||p<.61||!entry.quartz?.visible
   if(!quartzLabel.hidden){
@@ -142,10 +160,7 @@ function draw(seconds,time=seconds){
     quartzLabel.style.left=clamp((labelPosition.x+1)*w/2,75,w-75)+'px'
     quartzLabel.style.top=Math.max(h*.12,(1-labelPosition.y)*h/2-h*.10)+'px'
   }
-  // Ease each world into the stage background before the scene changes.
-  const edge=Math.min(beat.ch>1?t:Infinity,beat.ch<3?chapter.end-seconds:Infinity)
-  const fade=reduced||capture?1:.56+.44*T.MathUtils.smoothstep(edge,0,1.35)
-  canvas.style.opacity=fade
+  canvas.style.opacity=opacity
   const [width,text]=scaleBar(h,camera.fov,camera.zoom,info)
   $('#ruler b').textContent=text
   $('#ruler i').style.width=width+'px'

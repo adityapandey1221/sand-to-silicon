@@ -1,0 +1,77 @@
+{
+  "review": "R3 full clarity review",
+  "audience": "First-time viewer, age 16, no prior report or implementation context",
+  "materials_reviewed": [
+    "landing.jpg, bits.jpg, electric.jpg",
+    "locks-sheet-1.jpg through locks-sheet-6.jpg",
+    "full-resolution selected locks from chapters 1–3",
+    "slice.mp4, sampled at 5-second intervals"
+  ],
+  "score_out_of_10": 7.5,
+  "overall": "The visual sequence is attractive and mostly understandable without outside context. A first-time teen can follow the broad path from a question, to electricity, to on/off switches, to binary patterns and a letter. The narration is mostly carried by short on-screen explanations and visual examples. Clarity drops in the late bits chapter, where several new ideas and controls arrive quickly and the small switch arrays/patterns become harder to parse.",
+  "explain_back_test": {
+    "likely_explanation_after_viewing": "A computer represents information with tiny switches that can be off or on. Each switch is a bit. With more switches, you can make more patterns; groups of bits can represent numbers and letters. The electricity section shows charge moving in a circuit and uses water flow as an analogy for voltage and resistance.",
+    "likely_successes": [
+      "A viewer can infer that off/on correspond to 0/1.",
+      "The rightmost switch is worth 1 and places to its left double (1, 2, 4), so 101 represents 5.",
+      "The 8-switch example demonstrates 65 as 64 + 1 and maps that number to A in ASCII.",
+      "The opening and end imply that lots of tiny switches fit inside a phone."
+    ],
+    "likely_gaps": [
+      "A viewer may not retain why a bit pattern counts as a particular letter; ASCII is named, but the idea of an agreed lookup table is only briefly stated.",
+      "The relationship between the small 4x4 pixel picture and its two 8-bit rows is not immediately obvious; it requires matching the highlighted squares to the digits.",
+      "The electricity section risks leaving the impression that electrons travel all the way around the circuit at the visible dot speed; the later 'fast push' wording helps, but does not strongly distinguish signal/energy propagation from individual electron drift."
+    ]
+  },
+  "prediction_test": {
+    "likely_correct_predictions": [
+      "Adding one switch doubles the number of possible on/off patterns.",
+      "Turning on the switch worth 4 while the 2 and 1 switches are off gives 100, meaning 4.",
+      "Turning on switches worth 4 and 1 gives 101, meaning 5.",
+      "If the circuit is broken, the bulb goes out / current stops."
+    ],
+    "uncertain_predictions": [
+      "A viewer may not independently predict that changing resistance while voltage is fixed changes current, because the water analogy and resistor are visually separated and the gauge/dots are busy.",
+      "A viewer may not infer how to read the pixel grid as bytes without closely inspecting the 'read each row' and 'top to bottom' instructions."
+    ]
+  },
+  "priority_issues": [
+    {
+      "priority": 1,
+      "location": "Chapter 3, 'Draw with bits' (03.08-1/2; 4:24–4:33)",
+      "issue": "The 4x4 pixel grid, two binary rows, and eight-switch byte are all shown together, but the link between each filled square and each 1/0 is easy to miss. 'Read each row →' and 'Top → bottom' are small relative to the main art, and the array is dense.",
+      "suggestion": "Animate or highlight one row at a time, briefly connect its four lit/unlit cells to the corresponding bits, and explicitly show that the second byte is the next row."
+    },
+    {
+      "priority": 2,
+      "location": "Chapter 3, 'Give a pattern meaning' to 'Draw with bits' (03.07 and 03.08)",
+      "issue": "The sequence moves from a single byte representing A to a pixel picture without a clear bridge that computers use agreed rules/encodings to decide what a pattern means. ASCII is present but may read as an unexplained acronym.",
+      "suggestion": "Add a plain-language sentence such as 'A code chart gives each number a meaning: here, 65 stands for A.' Then say that a different agreed rule can use groups of bits to draw pixels."
+    },
+    {
+      "priority": 3,
+      "location": "Chapter 2, 'Two materials' and 'A movable charge' (02.04–02.05)",
+      "issue": "The glowing blue dots stand in for electrons, but their movement can be mistaken for atoms moving or for electrons racing around the circuit. The text says atoms stay put, but this distinction is easy to miss amid the 3D animation.",
+      "suggestion": "Make the atoms visibly fixed and label one drifting electron; connect this to the later 'fast push' explanation that the whole circuit responds quickly even though individual electrons drift slowly."
+    },
+    {
+      "priority": 4,
+      "location": "Chapter 1, 'Press Enter' (01.02)",
+      "issue": "At small preview size, the phone's typed prompt is not legible; the interface text says 'Type the last word' while the phone types an incomplete question. The desktop-scale control is readable, but the phone's correspondence is weak.",
+      "suggestion": "Keep the typed message larger or add a clear synchronized highlight so viewers understand that the prompt is being entered on the phone."
+    },
+    {
+      "priority": 5,
+      "location": "Chapter 2, 'Give the flow a reason' / 'Voltage' (02.05–02.06)",
+      "issue": "Pressure/voltage is a useful analogy, but labels and moving dots compete for attention. A first-time viewer may struggle to tell what changed when the voltage slider moves.",
+      "suggestion": "Pause on a before/after state and call out the pressure and voltage gauges changing together, then explicitly state that this is an analogy rather than literal water inside a wire."
+    }
+  ],
+  "strengths": [
+    "Large headings and left-side copy stay readable at full resolution; chapter identity is clear.",
+    "The repeated layout gives viewers a stable place to look for title, explanatory copy, and interactive controls.",
+    "The 101 = 4 + 1 = 5 visual is an effective worked example that supports an actual prediction.",
+    "The close-up full-resolution stills are legible; the biggest text/readability risks occur in contact-sheet or small-preview viewing and in dense visual explanations, not in the main body copy."
+  ],
+  "limitations": "This is a visual clarity judgment from the provided stills and a 5-second sample of the 29.5-second slice. It is not a live usability session; interactions were not operated."
+}

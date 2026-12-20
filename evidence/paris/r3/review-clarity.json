@@ -1,0 +1,26 @@
+{
+  "reviewer": "16-year-old, no prior knowledge; blind image-only teachback",
+  "sections": [
+    {
+      "section": 1,
+      "evidence": ["sand-to-silicon/evidence/paris/r3/locks-sheet-1.jpg", "sand-to-silicon/evidence/paris/r3/locks-sheet-2.jpg"],
+      "teachback": "We start with a question typed into ChatGPT, then zoom in on tiny switches/dots. Sand is shown as material that can become silicon-like tiny switches, and a hand catches grains before the story turns to electricity.",
+      "clarity": 8,
+      "remedy": "State in one sentence how the sand/quartz grain becomes the silicon switch; the images imply a jump but do not explain the transformation."
+    },
+    {
+      "section": 2,
+      "evidence": ["sand-to-silicon/evidence/paris/r3/locks-sheet-2.jpg", "sand-to-silicon/evidence/paris/r3/locks-sheet-3.jpg", "sand-to-silicon/evidence/paris/r3/locks-sheet-4.jpg"],
+      "teachback": "A battery pushes charge around a closed wire loop and lights a bulb. The wire has atoms and movable electrons; copper lets them move while glass keeps them in place. Voltage is compared to water pressure, current to flow, and resistance to a narrow pipe that reduces flow. The battery's push spreads quickly, but opening the switch breaks the loop and stops current.",
+      "clarity": 9,
+      "remedy": null
+    },
+    {
+      "section": 3,
+      "evidence": ["sand-to-silicon/evidence/paris/r3/locks-sheet-4.jpg", "sand-to-silicon/evidence/paris/r3/locks-sheet-5.jpg", "sand-to-silicon/evidence/paris/r3/locks-sheet-6.jpg"],
+      "teachback": "A switch has two states, on and off, like a bit. Combining bits can make patterns and numbers; reading the pattern by place gives a value. The pictures then show a boundary and a grid of tiny elements, suggesting lots of switches together make a chip.",
+      "clarity": 7,
+      "remedy": "Show one worked example from switch states to a binary number and say what the chip boundary/grid represents; the pictures alone don't establish the mapping or transition."
+    }
+  ]
+}

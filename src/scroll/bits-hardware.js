@@ -141,16 +141,16 @@ export function display(parent,w,h,width,height){
  }
 }
 
-export function phone(parent){
+export function phone(parent,width,bankWidth,columns){
  const holder=group(parent)
- mesh(holder,round(3.75,7.5,.28,.125),material(0x8d9dab,.85,.26),'Frame',0,0,.09)
- mesh(holder,round(3.63,7.39,.19,.09),material(0x0d141d,.35,.17),'Glass',0,0,.151)
+ mesh(holder,round(width,7.5,.28,.125),material(0x8d9dab,.85,.26),'Frame',0,0,.09)
+ mesh(holder,round(width-.12,7.39,.19,.09),material(0x0d141d,.35,.17),'Glass',0,0,.151)
  mesh(holder,round(1.21,.22,.06,.03),material(0x030408),'Camera',0,3.38,.236)
- const grid=display(holder,5.5,5.5,768,768)
+ const grid=display(holder,bankWidth,bankWidth,columns*96,columns*96)
  grid.plane.position.z=.32
  grid.draw(true,ctx=>{
-  for(let i=0;i<64;i++){
-   const x=(i%8)*96+48,y=Math.floor(i/8)*96+48
+  for(let i=0;i<columns**2;i++){
+   const x=(i%columns)*96+48,y=Math.floor(i/columns)*96+48
    ctx.fillStyle='#3b4e63'
    ctx.beginPath();ctx.roundRect(x-45,y-45,90,90,7);ctx.fill()
    ctx.fillStyle='#09131d'
@@ -159,9 +159,9 @@ export function phone(parent){
    ctx.beginPath();ctx.arc(x,y,28,0,2*pi);ctx.fill()
   }
  })
- const grain=mesh(holder,new T.DodecahedronGeometry(.45,0),new T.MeshStandardMaterial({
-  color:0xffdc9c,metalness:.35,roughness:.23,flatShading:true
- }),'Grain',0,0,1)
- grain.scale.y=.71
- return {holder,grain,grid:grid.plane}
+ const sample=group(parent)
+ const grain=mesh(sample,new T.DodecahedronGeometry(.36,0),new T.MeshStandardMaterial({
+  color:0xe2eaf2,metalness:.24,roughness:.23,flatShading:true
+ }),'Quartz sample',0,0,.5)
+ return {holder,sample,grain,grid:grid.plane}
 }

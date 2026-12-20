@@ -1,0 +1,52 @@
+{
+  "review": "Independent blind R3 visual and motion review",
+  "scope": "Reviewed all six lock contact sheets, full-resolution landing and selected locks, three named captures, a one-frame-per-second sampling of slice.mp4, and Branch reference stills. The electric.jpg and bits.jpg captures show the landing at 0:02 and 0:03, respectively, so the lock stills provide the chapter evidence. The supplied video is 29.5 seconds at 10 fps; motion judgments are limited to this sampled, accelerated capture.",
+  "scores_out_of_10": {
+    "lighting": 7.0,
+    "materials": 6.5,
+    "composition": 7.5,
+    "labels": 6.5,
+    "atmosphere": 7.5,
+    "motion": 6.0,
+    "overall_visual": 7.0
+  },
+  "assessment": "The landing is an attractive, coherent editorial composition with a convincing sand bed, restrained warm highlights and strong hierarchy. The educational scenes sustain a readable dark-and-amber design system, and the switch bank communicates state clearly. Against the Branch references, however, the chapter objects generally feel small, glossy and toy-like, with less physical depth and material differentiation; repeated diagrams and the persistent interface reduce the cinematic sense of scale. The supplied 10 fps capture shows scene changes and evolving states but is insufficient to establish smooth full-rate motion.",
+  "priority_issues": [
+    {
+      "priority": 1,
+      "issue": "Increase scene scale and physical presence in electricity and bits.",
+      "evidence": "locks/02.05-1.jpg through 02.08-2.jpg pack two small loops, gauges and captions into the right side; locks/03.01-1.jpg through 03.02-2.jpg leave a single narrow switch floating in a large field. Branch refs/07_03m05s.jpg and refs/12_04m30s.jpg give the object most of the frame and use a clear foreground/background scale relationship.",
+      "recommendation": "Enlarge the active model, tighten camera framing, and stage secondary analogy or explanation in a separate beat where feasible."
+    },
+    {
+      "priority": 2,
+      "issue": "Give instructional objects more convincing differentiated materials and grounding.",
+      "evidence": "locks/02.01-2.jpg and 02.04-1.jpg show uniformly polished candy-like wires, spheres and plates with weak contact shadows; locks/03.04-2.jpg shows repeated identical switch plates. Branch refs/07_03m05s.jpg, 10_03m55s.jpg and 17_06m25s.jpg have richer fine structure, depth, shadow and distinct substrate/metal surfaces.",
+      "recommendation": "Add plausible roughness variation, occlusion/contact shadows, finer geometry and controlled edge lighting; reserve glow for active phenomena."
+    },
+    {
+      "priority": 3,
+      "issue": "Improve label hierarchy and separation from busy geometry.",
+      "evidence": "In locks/02.01-1.jpg and 02.05-1.jpg labels such as Gap, Pump and Battery sit directly over small wires and highlights; in locks/03.06-2.jpg the 256-pattern matrix is too dense to read at contact-sheet scale. Branch refs/12_04m30s.jpg and 07_03m05s.jpg use larger, isolated labels and a single dominant concept.",
+      "recommendation": "Place labels in clear space with short leaders, enlarge the key labels, and replace unreadable matrices with an intentional density cue or focused subset."
+    },
+    {
+      "priority": 4,
+      "issue": "Make transitions and changes in scale more legible and less abrupt.",
+      "evidence": "The 1 fps sample of slice.mp4 moves from a phone and magnifier to the hand, then directly to a circuit and atom model; the last sampled second changes the phone/switch matrix to a large polygonal grain. The sampled clip also jumps through many chapter states within 29.5 seconds, so this observation may partly reflect capture acceleration.",
+      "recommendation": "Verify the normal-speed experience at a higher frame rate; preserve visual continuity with motivated camera moves, holds and explanatory scale transitions."
+    },
+    {
+      "priority": 5,
+      "issue": "Reduce persistent background and chrome competition during explanation.",
+      "evidence": "The same bright hexagonal field, right-hand chapter dots and bottom transport remain across locks sheets 2–6, while the active diagrams are frequently modest in size. Branch refs/12_04m30s.jpg and 14_05m55s.jpg use background contrast to isolate a large focal object.",
+      "recommendation": "Subdue the grid and inactive chrome during scene beats and use localized light and contrast to direct the eye to the changing object."
+    }
+  ],
+  "strengths": [
+    "landing.jpg uses a strong type hierarchy, warm/cool contrast and detailed grounded sand; the phone is integrated into the composition.",
+    "locks/01.05-1.jpg provides a striking large hand and granular stream, with clear left/right reading order.",
+    "locks/03.04-2.jpg and 03.05-2.jpg clearly connect lit lamps, place values and the resulting number."
+  ],
+  "limitations": "Reference material consists of stills, not a reference video; direct motion fidelity cannot be graded against Branch motion. The supplied sample is 10 fps and sampled at 1 fps for inspection, so smoothness and micro-animation cannot be reliably assessed."
+}
