@@ -241,7 +241,7 @@ function circuitReadout(node){
   const outputs=[...readout.querySelectorAll('output')]
   return ({volts,resistance,current,closed})=>{
     readout.classList.toggle('electric-open',!closed)
-    const values=[volts+' V',resistance+' Ω',current.toFixed(2)+' A']
+    const values=[volts+(volts===1?' volt':' volts'),resistance+' ohms',current.toFixed(2)+' amps']
     outputs.forEach((output,i)=>{
       if(output.textContent!==values[i])output.textContent=values[i]
     })

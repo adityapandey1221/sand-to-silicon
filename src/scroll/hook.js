@@ -452,7 +452,7 @@ export function create({scene,camera,controls,redraw}){
       process.update(p,handTilt,reduced)
       syncRange(tilt??0,signed)
     }
-    return {metres:mix(.044,.0007,ramp(4.28,4.93,s)),distance,animate:!reduced}
+    return {metres:.044,distance,animate:!reduced}
   }
   return {update,reset,pick}
 }

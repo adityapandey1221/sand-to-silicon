@@ -1,4 +1,4 @@
-// ORIGIN=http://localhost:4173 OUT=evidence/paris/r5 node tests/paris-capture.js locks|quick|stills|quartz|clip|bench
+// ORIGIN=http://localhost:4173 OUT=evidence/paris/r5b node tests/paris-capture.js locks|quick|stills|quartz|clip|bench
 import {browser,observe,origin} from './browser.js'
 import {mkdirSync,writeFileSync,mkdtempSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -19,12 +19,12 @@ mkdirSync(out,{recursive:true})
 // Shots use scene progress so the edit follows retimed captions.
 function highlights(beats){
   const frames=[]
-  function shot(id,duration,start,end,{dissolve=false,inputs=[]}={}){
+  function shot(id,duration,start,end,{fade=false,inputs=[]}={}){
     const beat=beats.find(b=>b.id===id)
     const count=Math.round(duration*fps)
-    if(dissolve){
+    if(fade){
       const from=frames.length-1, steps=Math.round(.5*fps)
-      for(let k=1;k<steps;k++)frames.push({transition:'dissolve',from,to:from+steps})
+      for(let k=1;k<steps;k++)frames.push({transition:'fade-through-dark',from,to:from+steps})
     }
     for(let k=0;k<count;k++){
       const p=start+(end-start)*k/(count-1)
@@ -34,22 +34,22 @@ function highlights(beats){
     }
   }
   shot('01.01',2.2,0,.5)
-  shot('01.03',2.6,.23,.86,{dissolve:true})
-  shot('01.05',4.2,.06,.92,{dissolve:true})
-  shot('02.06',3.2,.32,.94,{dissolve:true,inputs:[
+  shot('01.03',2.6,.23,.86,{fade:true})
+  shot('01.05',4.2,.06,.92,{fade:true})
+  shot('02.06',3.2,.32,.94,{fade:true,inputs:[
     [0,'#volts','1.5'],[1,'#volts','3'],[2,'#volts','6']
   ]})
   shot('02.07',2.6,.01,.98,{inputs:[[.9,'#volts','3.6'],[1.65,'#volts','6']]})
   shot('02.08',2.9,.01,.87,{inputs:[[.4,'#resistance','3'],[1.2,'#resistance','6'],[2,'#resistance','10']]})
-  shot('02.10',2.7,.24,.8,{dissolve:true,inputs:[[.8,'#loop'],[1.8,'#loop']]})
-  shot('03.04',3.7,.18,.94,{dissolve:true})
-  shot('03.07',3.3,.35,.87,{dissolve:true,inputs:[
+  shot('02.10',2.7,.24,.8,{fade:true,inputs:[[.8,'#loop'],[1.8,'#loop']]})
+  shot('03.04',3.7,.18,.94,{fade:true})
+  shot('03.07',3.3,.35,.87,{fade:true,inputs:[
     [.65,'#bits-name','Ad'],[1.35,'#bits-name','Ada']
   ]})
   shot('03.08',3.1,.01,.92,{inputs:[
     [1.35,'[aria-label="Edit sixteen bits from top left to bottom right"]','0110100110010110']
   ]})
-  shot('03.09',2.3,.28,.94,{dissolve:true})
+  shot('03.09',2.3,.28,.94,{fade:true})
   return frames
 }
 
@@ -108,10 +108,12 @@ function encodeClip(folder,frames){
     const {from,to}=frames[index]
     if(from===undefined)continue
     const count=to-from-1
+    const midpoint=(count+1)/2
+    const fade=base=>`'${base}+(if(lt(N,${midpoint}),A,B)-${base})*abs(1-N/${midpoint})'`
     execFileSync('ffmpeg',['-v','error','-y','-filter_complex_threads','1',
       '-loop','1','-framerate',String(fps),'-i',path(from),
       '-loop','1','-framerate',String(fps),'-i',path(to),
-      '-filter_complex',`[0:v][1:v]blend=all_expr='A*(1-N/${count+1})+B*N/${count+1}'`,
+      '-filter_complex',`[0:v][1:v]blend=c0_expr=${fade(14)}:c1_expr=${fade(128)}:c2_expr=${fade(128)}`,
       '-frames:v',String(count),'-q:v','2','-start_number',String(index),pattern])
     index+=count-1
   }

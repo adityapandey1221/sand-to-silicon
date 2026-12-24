@@ -54,7 +54,7 @@ document.body.innerHTML=`<main>
     <button id="finish" hidden>Back to the question ${icon('rotate-ccw')}</button>
   </article>
   <button id="ladder" aria-label="Zoom ladder">${ladder.map(n=>`<i title="${n}"></i>`).join('')}<span><b></b><small></small></span></button>
-  <div id="quartz-label" hidden>Quartz grain · enlarged</div>
+  <div id="quartz-label" hidden>Quartz · enlarged</div>
   <div id="ruler"><b></b><i></i></div>
   <div id="tip" hidden></div>
   <footer>
@@ -200,7 +200,7 @@ function draw(seconds,time=seconds){
   stage.style.setProperty('--copy-offset',settling*6+'px')
   stage.style.setProperty('--copy-opacity',1-settling*.15)
   const [width,text]=scaleBar(h,camera.fov,camera.zoom,info)
-  $('#ruler b').textContent=text
+  $('#ruler b').textContent=beat.id==='01.05'?'Hand · '+text:text
   $('#ruler i').style.width=width+'px'
   $('time').textContent=fmt(seconds)
   $('#scrub').value=seconds

@@ -366,7 +366,7 @@ export function create({scene,camera,controls,redraw}){
    const id=k+'-'+i+'-'+n+'-'+lit
    if(unit.userData.id!==id){
     unit.traverse(o=>{
-     if(o.isMesh)o.userData={label:(i<=1?'Switch':weights?'Place worth '+(1<<k):'Bit '+(n-k))+(lit?' · On':' · Off'),bit:k,pickable:i<6||i===7}
+     if(o.isMesh)o.userData={label:(i<=1?'Switch':weights?'Place worth '+(1<<k):'Bit '+(i===7?16-k:n-k))+(lit?' · On':' · Off'),bit:k,pickable:i<6||i===7}
     })
     unit.userData.id=id
    }

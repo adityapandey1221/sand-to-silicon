@@ -129,14 +129,14 @@
         "F",
         "C"
       ],
-      "caption": "In the next second, billions of tiny switches will flip to help answer you.",
-      "note": "Opening scale cue in a representative scenario, with no timing guarantee or measured event count. Dots indicate waiting."
+      "caption": "The dots mean you’re waiting. On the chips running ChatGPT, electrical signals flip tiny switches as it works out an answer.",
+      "note": "The dots are the waiting indicator on the phone. The chips running the model can be in a data center."
     },
     {
       "id": "01.04",
       "ch": 1,
       "i": 3,
-      "title": "An empty ladder",
+      "title": "Rewind to sand",
       "start": 37,
       "end": 47,
       "locks": [
@@ -166,7 +166,7 @@
         "W"
       ],
       "caption": "Before you pressed Send, your phone already had tiny switches. They’re built on silicon, an element found in quartz sand.",
-      "note": "The enlarged grain represents quartz, a silicon dioxide mineral. Manufacturers extract silicon and purify it before building transistors on wafers."
+      "note": "The ruler measures the hand at both views. The floating grain is an enlarged model of quartz, a silicon dioxide mineral. Manufacturers extract silicon and purify it before building transistors on wafers."
     },
     {
       "id": "02.01",
@@ -291,7 +291,7 @@
         "F",
         "F"
       ],
-      "caption": "Current is how much charge passes the marker each second. In the water loop, flow rate tells you how much water passes its marker.",
+      "caption": "Amps count charge per second. The markers show how much charge or water passes each second.",
       "note": "Current measures net charge flow. Conventional current and electron drift in metal point in opposite directions."
     },
     {
@@ -489,8 +489,8 @@
         "F",
         "P"
       ],
-      "caption": "The same bits can make a picture with a different rule. Here 1 means white and 0 means dark. Read each row left to right, top row first.",
-      "note": "Monochrome bitmap with a stated scan order. Encoding gives the pattern meaning."
+      "caption": "The picture’s 16 pixels take 16 bits. White is 1 and dark is 0. The eight switches show one byte at a time, here the bottom two rows.",
+      "note": "Each pixel uses one bit. Read rows left to right, top row first. The eight switches show and edit the last byte."
     },
     {
       "id": "03.09",
@@ -507,7 +507,7 @@
         "P",
         "W"
       ],
-      "caption": "Even 64 of these switches are too wide. Chips use tiny switches called transistors to work with bits, including the bits that represent your question.",
+      "caption": "Tiny switches called transistors set voltages high for 1 or low for 0. Chips use those bits in the calculations that produce ChatGPT’s answer.",
       "note": "The grid shows 64 demo switches against the outline of a phone. It models their relative fit as the switch-size control moves. The quartz sample points to the starting material for silicon chips. A phone can send its question to a model running on chips in a data center. Text can be encoded as UTF-8 bytes for sending. The model splits the text into pieces called tokens and uses their numeric IDs to look up lists of numbers it can work with."
     }
   ]

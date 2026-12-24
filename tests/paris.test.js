@@ -19,6 +19,11 @@ test('Paris scroll story chapters, controls and benchmark',async()=>{
   assert.equal(await magnification.textContent(),'0%')
   await magnify.fill('0.7')
   assert.equal(await magnification.textContent(),'70%')
+  const quartzLocks=await page.evaluate(()=>window.paris.beats.find(b=>b.id==='01.05').locks)
+  for(const lock of quartzLocks){
+   await page.evaluate(t=>window.paris.seek(t),lock)
+   assert.equal(await page.locator('#ruler b').textContent(),'Hand · 2 cm')
+  }
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
   await page.waitForFunction(()=>document.querySelector('#chapterNo').textContent==='03')
   await page.evaluate(()=>window.scrollTo(0,0))
