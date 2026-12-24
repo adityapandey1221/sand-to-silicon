@@ -1,0 +1,74 @@
+{
+  "review": "Independent visual review of r5b introductory chapters",
+  "scale": "/10",
+  "scores": {
+    "lighting": 8,
+    "materials": 7,
+    "composition": 8,
+    "motion": 7,
+    "labels": 7,
+    "atmosphere": 8,
+    "overall": 7.5
+  },
+  "pass": false,
+  "assessment": "Overall 7.5/10, below the 8/10 pass criterion. Motion is assessed from the supplied 10 fps edited montage; the capture limits assessment of full-rate smoothness and omitted intervals.",
+  "strengths": [
+    {
+      "finding": "Consistent dark technical atmosphere, restrained orange and cyan accents, and clear left-to-right hierarchy.",
+      "evidence": [
+        "evidence/paris/r5b/locks/01.05-2.jpg",
+        "evidence/paris/r5b/locks/02.05-1.jpg",
+        "evidence/paris/r5b/locks/03.06-2.jpg"
+      ]
+    },
+    {
+      "finding": "The bulb, wire, switch and hand have dimensional highlights and a legible educational silhouette.",
+      "evidence": [
+        "evidence/paris/r5b/locks/02.01-2.jpg",
+        "evidence/paris/r5b/locks/01.05-2.jpg"
+      ]
+    },
+    {
+      "finding": "Within the continuous magnification sequence, the phone scales and the pixel inset fades in coherently as the slider advances.",
+      "evidence": [
+        "evidence/paris/r5b/slice.mp4#t=3.5,4.75"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "finding": "Relative to the detailed, physically grounded chip and process references, some objects look simplified or toy-like, especially the polygonal quartz and repeated switch bank; the glowing electronics are more illustrative than the reference materials.",
+      "evidence": [
+        "evidence/paris/r5b/locks/01.05-2.jpg",
+        "evidence/paris/r5b/locks/03.06-2.jpg",
+        "refs/07_03m05s.jpg",
+        "refs/14_05m55s.jpg"
+      ]
+    },
+    {
+      "finding": "Some annotations sit directly over geometry or close to other details: Pump and Battery crowd the circuit, and the enlarged quartz/phone labels compete with their silhouettes. At byte scale the pattern grids are too small to read individually.",
+      "evidence": [
+        "evidence/paris/r5b/locks/02.05-1.jpg",
+        "evidence/paris/r5b/locks/03.06-2.jpg",
+        "evidence/paris/r5b/locks/03.09-2.jpg"
+      ]
+    },
+    {
+      "finding": "The same hexagonal backdrop and repeated compositions across electricity and bits flatten the sense of progression compared with the references' changing scale, viewpoint, and material detail.",
+      "evidence": [
+        "evidence/paris/r5b/locks-sheet-3.jpg",
+        "evidence/paris/r5b/locks-sheet-5.jpg",
+        "refs/07_03m05s.jpg",
+        "refs/09_03m25s.jpg"
+      ]
+    },
+    {
+      "finding": "The edited montage jumps over underlying timeline intervals (for example 2:30 to 2:46 at montage 19.0\u201319.25 s and 3:44 to 4:15 at 26.25\u201326.5 s); these fades and jumps are montage edits, not evidence of broken scene transitions. Within continuous footage, the water loop rapidly scales into place and crosses the bulb around 19.5\u201320.25 s, producing a briefly crowded composite. The 10 fps sample limits fine smoothness assessment.",
+      "evidence": [
+        "evidence/paris/r5b/slice.mp4#t=19,20.5",
+        "evidence/paris/r5b/slice.mp4#t=26,26.75"
+      ]
+    }
+  ],
+  "coverage": "Six contact sheets and selected full-size 1200x750 lock frames compared with reference image contact sheet; 35.6-second, 10 fps r5b montage reviewed with denser samples at 3.5\u20135, 19\u201321 and 26\u201328 seconds."
+}

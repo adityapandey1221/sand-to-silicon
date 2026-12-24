@@ -1,12 +1,54 @@
 # From Sand to Silicon · Progress
 
+### R5.1 · Corrected ruler, captions and review clip
+
+The stage ruler now stays at hand scale throughout 01.05 and labels the hand separately from the enlarged quartz. The Paris browser regression checks `Hand · 2 cm` at both locks. The captions distinguish the phone’s waiting indicator from computing chips, spell out circuit units, identify the bitmap’s displayed byte as the bottom two rows and connect transistor voltage states to calculation. The new review clip fades through dark between selected shots, avoiding the earlier montage’s overlapping headlines. The source commit `3fd3d2ec13adbeb24194c4c8c307b602f7e5154f` was verified READY. The production build and all three targeted tests passed, including the ruler, cross-chapter controls and per-chapter benchmark. The ten-test serial suite passed in R5. [Live preview](https://sand-to-silicon.vercel.app/)
+
+The archive holds 48 fixed views at 1200 × 750, six contact sheets, five public JPEGs and the 864 × 540 clip (356 frames at 10 fps over 35.6 seconds). The six public review assets matched the local production build byte for byte. [Fixed views](evidence/paris/r5b/locks/) · [Lock manifest](evidence/paris/r5b/locks.json) · Contact sheets [1](evidence/paris/r5b/locks-sheet-1.jpg), [2](evidence/paris/r5b/locks-sheet-2.jpg), [3](evidence/paris/r5b/locks-sheet-3.jpg), [4](evidence/paris/r5b/locks-sheet-4.jpg), [5](evidence/paris/r5b/locks-sheet-5.jpg), [6](evidence/paris/r5b/locks-sheet-6.jpg) · [Clip manifest](evidence/paris/r5b/clip.json)
+
+[Landing](https://sand-to-silicon.vercel.app/review/landing.jpg) · [Quartz process](https://sand-to-silicon.vercel.app/review/quartz.jpg) · [Electricity](https://sand-to-silicon.vercel.app/review/electric.jpg) · [Bits](https://sand-to-silicon.vercel.app/review/bits.jpg) · [Mobile](https://sand-to-silicon.vercel.app/review/mobile.jpg) · [Clip](https://sand-to-silicon.vercel.app/review/slice.mp4)
+
+| Simulated review | R5.1 ratings out of 10 | Gate |
+| --- | --- | --- |
+| Visual and motion | Overall 7.5, lighting 8, materials 7, composition 8, motion 7, labels 7, atmosphere 8 | Open. Overall target 8 |
+| Accuracy | Overall 8.7, Hook 8.5, Electricity 8.5, Bits 9 | Passed in the capture review. No factual errors identified |
+| Beginner clarity | Hook 8.5, Electricity 8.5, Bits 9 | Bits passed. Hook and Electricity remain below the 9-per-chapter target |
+
+- **Visual.** Materials, repeated environments, small or overlapping labels and the water loop briefly crossing the bulb remain open. Montage jumps skip parts of the underlying scene timeline. The 10 fps edit limits claims about live motion. [Visual review](evidence/paris/r5b/review-visual.json)
+- **Accuracy.** The earlier hand-scale error was corrected and covered by the browser test. The reviewer confirmed the fixed-resistance circuit examples, binary arithmetic, ASCII and the lower-byte switch mapping. Suggested qualifications include the schematic glass model, voltage as potential difference, and unsigned interpretation of 0–255. [Accuracy review](evidence/paris/r5b/review-accuracy.json)
+- **Clarity.** The phone-to-server handoff and jump from magnified screen dots to chip switches can still confuse. The first equation arrives before resistance is explained. The 256-pattern grid remains small and the connection from voltage states to calculation is brief. The simulated beginner review used selected captures. No real learners, live interaction, audio or later mobile behavior were tested in that review. [Clarity review](evidence/paris/r5b/review-clarity.json)
+
+#### R5 → R5.1 cloud benchmark
+
+Both isolated fixtures used Headless Chrome 156, software rendering, native preset, seed 130571, eight samples per chapter and a fixed 735 × 417 buffer. At eight samples p95 equals the worst sample. R5.1 p95 rose in every chapter. Peak calls, triangles and estimated texture bytes stayed the same. All eight sampled frames per chapter exceeded 33.3 ms in both runs. There were zero resolution drops and GPU timer queries were unavailable. Peak estimates include any transition snapshot buffers hit by the sparse samples, and a new overlap can draw the destination once before caching it. These runs do not isolate the cause of timing variance or establish native performance. [R5 isolated fixture](evidence/paris/r5/cloud.json) · [R5.1 fixture](evidence/paris/r5b/cloud.json)
+
+| Section | p95 R5 → R5.1 (ms) | Peak calls | Peak triangles | Estimated texture bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Hook | 1131.7 → 2252.5 | 87 | 474,096 | 8,729,852 |
+| Electricity | 290.0 → 533.4 | 137 | 77,652 | 4,796,053 |
+| Bits | 401.1 → 672.8 | 44 | 99,768 | 8,976,726 |
+
+Section 04 remains at the storyboard stage. The visual gate, Hook and Electricity clarity gates, and physical M5 performance gate remain open at the Sections 01–03 checkpoint. [BENCH NEEDED](#bench-needed)
+
+
+## BENCH NEEDED
+
+The physical checkpoint for the R5.1 source at `3fd3d2ec13adbeb24194c4c8c307b602f7e5154f` is open. On an M5 MacBook Air, use Chrome at 100% zoom with hardware acceleration on, Low Power Mode off, and a 60 Hz display. Keep one benchmark tab in the foreground with DevTools closed. Run the native preset at scale 1, without the `samples` parameter, to measure the full path at 2940 × 1666.
+
+1. Run the [full Paris slice](https://sand-to-silicon.vercel.app/?bench=1&preset=native&scale=1).
+2. Run [Hook](https://sand-to-silicon.vercel.app/?bench=1&chapter=1&preset=native&scale=1), [Electricity](https://sand-to-silicon.vercel.app/?bench=1&chapter=2&preset=native&scale=1) and [Bits](https://sand-to-silicon.vercel.app/?bench=1&chapter=3&preset=native&scale=1) individually.
+3. Run the [standalone metal-stack control](https://sand-to-silicon.vercel.app/?bench=1&scene=stack&preset=native&scale=1).
+4. Use **Copy results** after each run. Keep the five JSON reports with the deployment commit, Chrome version and power setting.
+
+Verify `fullTest` is true, `hidden` is false and the resolution remains 2940 × 1666. The gate requires 60 fps, p95 ≤ 16.7 ms, worst ≤ 33 ms, no frames over 33.3 ms and zero resolution drops. Include geometry counts and GPU timing and disjoint status if available.
+
 ### R5 · Interactive review slice
 
 The preview still spans 24 scenes over 4:47. The opening now leads to a selectable quartz → silicon wafer → transistor inset. Electricity pairs the water and electrical loops, identifies fixed resistance in the voltage example, compares fast electrical response with slow electron drift, and displays live current as the switch opens and closes. Bits makes place values, the eight-bit pattern count, ASCII and row-by-row pixel encoding explicit. Selected scene handoffs blend in both scroll directions. The source deployment was verified READY at `c8409a0ef92dc1e11578123af4300a2e448cab0a`. The production build and all ten serial tests passed, including cross-chapter navigation, reverse seeks, switch controls and the four-sample Chapter 2 benchmark. Section 04 awaits review of this slice. [Live preview](https://sand-to-silicon.vercel.app/)
 
 The archive holds 48 fixed views at 1200 × 750 and six contact sheets. The highlight clip is 864 × 540 with 356 frames over 35.6 seconds at 10 fps. It uses selected live states, edited cuts and short montage blends. It cannot establish native playback performance. [Fixed views](evidence/paris/r5/locks/) · [Lock manifest](evidence/paris/r5/locks.json) · Contact sheets [1](evidence/paris/r5/locks-sheet-1.jpg), [2](evidence/paris/r5/locks-sheet-2.jpg), [3](evidence/paris/r5/locks-sheet-3.jpg), [4](evidence/paris/r5/locks-sheet-4.jpg), [5](evidence/paris/r5/locks-sheet-5.jpg), [6](evidence/paris/r5/locks-sheet-6.jpg) · [Clip manifest](evidence/paris/r5/clip.json)
 
-All six archived public media files matched the production build byte for byte. [Landing](https://sand-to-silicon.vercel.app/review/landing.jpg) · [Quartz process](https://sand-to-silicon.vercel.app/review/quartz.jpg) · [Electricity](https://sand-to-silicon.vercel.app/review/electric.jpg) · [Bits](https://sand-to-silicon.vercel.app/review/bits.jpg) · [Mobile](https://sand-to-silicon.vercel.app/review/mobile.jpg) · [Clip](https://sand-to-silicon.vercel.app/review/slice.mp4)
+All six R5 media files matched the R5 production build byte for byte. [Landing](evidence/paris/r5/landing.jpg) · [Quartz process](evidence/paris/r5/quartz.jpg) · [Electricity](evidence/paris/r5/electric.jpg) · [Bits](evidence/paris/r5/bits.jpg) · [Mobile](evidence/paris/r5/mobile.jpg) · [Clip](evidence/paris/r5/slice.mp4)
 
 | Simulated review | R5 ratings out of 10 | Gate |
 | --- | --- | --- |
@@ -29,18 +71,6 @@ The fixtures used Headless Chrome 156 with software rendering, native preset, se
 | Bits | 245.8 → 401.1 / 401.9 | 44 → 44 | 99,768 → 99,768 | 8,976,726 → 8,976,726 |
 
 R5 counts the extra WebGL draw when a transition destination is first rendered into the cached overlap canvas. Later blend frames reuse that canvas. The reported texture estimate includes the peak snapshot buffer encountered during the run. Sparse samples can miss transitions. The fixture does not isolate how much of the slowdown comes from the snapshot.
-
-## BENCH NEEDED
-
-The physical checkpoint for the R5 source at `c8409a0ef92dc1e11578123af4300a2e448cab0a` is open. On an M5 MacBook Air, use Chrome at 100% zoom with hardware acceleration on, Low Power Mode off, and a 60 Hz display. Keep one benchmark tab in the foreground with DevTools closed. Run the native preset at scale 1, without the `samples` parameter, to measure the full path at 2940 × 1666.
-
-1. Run the [full Paris slice](https://sand-to-silicon.vercel.app/?bench=1&preset=native&scale=1).
-2. Run [Hook](https://sand-to-silicon.vercel.app/?bench=1&chapter=1&preset=native&scale=1), [Electricity](https://sand-to-silicon.vercel.app/?bench=1&chapter=2&preset=native&scale=1) and [Bits](https://sand-to-silicon.vercel.app/?bench=1&chapter=3&preset=native&scale=1) individually.
-3. Run the [standalone metal-stack control](https://sand-to-silicon.vercel.app/?bench=1&scene=stack&preset=native&scale=1).
-4. Use **Copy results** after each run. Keep the five JSON reports with the deployment commit, Chrome version and power setting.
-
-Verify `fullTest` is true, `hidden` is false and the resolution remains 2940 × 1666. The gate requires 60 fps, p95 ≤ 16.7 ms, worst ≤ 33 ms, no frames over 33.3 ms and zero resolution drops. Include geometry counts and GPU timing and disjoint status if available.
-
 
 ### R4 · Corrected review slice
 

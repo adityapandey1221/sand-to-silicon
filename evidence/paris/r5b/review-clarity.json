@@ -1,0 +1,35 @@
+{
+  "review_scope": "Blind beginner clarity review of three introductory chapters using the six contact sheets and selected full-size frames; no interaction or audio was tested.",
+  "pass_rule": "Each chapter must score at least 9/10.",
+  "chapters": [
+    {
+      "chapter": "01 The question",
+      "score_out_of_10": 8.5,
+      "pass": false,
+      "teachback": "A question on a phone eventually involves tiny switches on chips. Silicon comes from quartz, and factories make switches on silicon wafers.",
+      "prediction": "If I follow the story, I expect to learn how electricity and switches turn my question into an answer.",
+      "issues": ["The magnified waiting dot looks like screen pixels, so the jump to switches on the chips running ChatGPT can feel like the dot itself contains those switches. The phone/server distinction is not made explicit.", "Quartz to wafer to transistor is an understandable overview, but 'pattern layers' and 'wafer' arrive quickly without showing how silicon is extracted or why a transistor is a switch."],
+      "evidence": ["locks/01.03-2.jpg", "locks/01.05-2.jpg"]
+    },
+    {
+      "chapter": "02 Electricity",
+      "score_out_of_10": 8.5,
+      "pass": false,
+      "teachback": "A closed loop lets charge move; a battery pushes charge already in the wire. More voltage gives more current at fixed resistance, while more resistance gives less current at fixed voltage.",
+      "prediction": "Opening the switch stops current and the bulb goes out; raising resistance at the same voltage makes the bulb dimmer.",
+      "issues": ["The voltage divided by resistance equation and ohms appear before resistance is explained, making the first numerical panel a jump for a beginner.", "The water analogy is useful, but the reason resistance limits electrical flow is mainly a narrower-pipe comparison; it remains hard to picture what the resistor does in the circuit."],
+      "evidence": ["locks/02.01-2.jpg", "locks/02.05-2.jpg", "locks/02.08-2.jpg", "locks/02.10-2.jpg"]
+    },
+    {
+      "chapter": "03 Bits",
+      "score_out_of_10": 9,
+      "pass": true,
+      "teachback": "A bit is one of two values, 0 or 1. Each extra bit doubles the possible patterns. Place values let the patterns represent numbers, and an agreed code can give a pattern a letter or pixel meaning.",
+      "prediction": "Three bits can make eight patterns; 110 represents 6 using 4, 2, and 1 place values. A white pixel becomes 1 in this example.",
+      "issues": ["The eight-bit pattern grid is very small in the full-size scene and the jump from three to eight switches is busy. The core headings and explanation are legible, but the individual grid entries are difficult to read.", "The final connection from voltage states to calculations is brief; I understand the representation better than how switches actually calculate."],
+      "evidence": ["locks/03.03-2.jpg", "locks/03.04-2.jpg", "locks/03.06-2.jpg", "locks/03.07-1.jpg", "locks/03.08-2.jpg", "locks/03.09-2.jpg"]
+    }
+  ],
+  "overall_pass": false,
+  "legibility": "At 1200 x 750, the main headings, body copy, values, and controls in the selected individual frames are readable. The dense 256-pattern grid and tiny secondary labels are substantially harder to read. Mobile behavior was not assessed from these desktop frames."
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "file": "landing.jpg",
+    "t": 0,
+    "title": "From Sand to Silicon",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "file": "electric.jpg",
+    "id": "02.06",
+    "t": 128,
+    "title": "Voltage",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "file": "bits.jpg",
+    "id": "03.04",
+    "t": 223,
+    "title": "Count by place",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  {
+    "file": "mobile.jpg",
+    "t": 0,
+    "title": "From Sand to Silicon",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  }
+]

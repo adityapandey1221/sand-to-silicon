@@ -1,0 +1,35 @@
+{
+  "scope": "Blind review of the three introductory chapters using the supplied r5b contact sheets and individual full-size frames; still frames cannot establish animation or interaction behavior between captures.",
+  "criterion": "8 or higher and no factual errors",
+  "chapters": [
+    {
+      "chapter": "01 The Question",
+      "score": 8.5,
+      "pass": true,
+      "factual_errors": [],
+      "acceptable_simplifications": ["Quartz contains silicon bonded to oxygen; the quartz-to-wafer-to-transistor sequence explicitly says many manufacturing steps are omitted (locks/01.05-1.jpg, locks/01.05-2.jpg).", "Switches and chips are an appropriate introductory account of computation (locks/01.03-1.jpg)."],
+      "issues": ["The phone-to-ChatGPT imagery can leave the location of the inference hardware ambiguous; the frames do not explicitly explain that the phone typically sends the request to remote servers (locks/01.03-1.jpg, locks/01.04-1.jpg). This is a clarity concern, not an explicit factual error."]
+    },
+    {
+      "chapter": "02 Electricity",
+      "score": 8.5,
+      "pass": true,
+      "factual_errors": [],
+      "acceptable_simplifications": ["Copper conduction electrons versus bound electrons in glass, and the water-flow analogy, are explicitly presented as models (locks/02.04-1.jpg, locks/02.05-1.jpg, locks/02.09-1.jpg).", "The fixed-resistance examples correctly apply I = V/R, including 6 V / 10 ohms = 0.60 A; closed-loop current stops when the switch opens (locks/02.08-2.jpg, locks/02.10-2.jpg)."],
+      "issues": ["The glass image resembles a regular single-element lattice; ordinary glass is amorphous and chemically more complex. This is a schematic simplification, but labeling the atom pictures as schematic would help (locks/02.04-1.jpg).", "Voltage as an electric push is a useful analogy, not its precise definition as electric potential difference; the model also treats resistance as fixed despite the bulb illustration (locks/02.05-1.jpg, locks/02.06-2.jpg)."]
+    },
+    {
+      "chapter": "03 Bits",
+      "score": 9,
+      "pass": true,
+      "factual_errors": [],
+      "acceptable_simplifications": ["A lamp state represents a bit; high voltage for 1 and low for 0 is one common logic convention, and transistor switching is simplified (locks/03.02-1.jpg, locks/03.09-2.jpg).", "The example uses one bit per pixel for a two-color image; other image formats need not use one bit per pixel (locks/03.08-2.jpg)."],
+      "issues": ["The eight-bit 0–255 range assumes unsigned interpretation; make that qualification explicit if presenting the range as numerical meaning (locks/03.06-2.jpg).", "The 256-pattern matrix is tiny in the full-size frame, although its headline and main explanatory text are legible (locks/03.06-2.jpg)."],
+      "verified_examples": ["101 = 5 and 011 to 100 = 3 to 4 (locks/03.04-2.jpg, locks/03.05-1.jpg, locks/03.05-2.jpg).", "01000001 = 65, assigned to capital A in ASCII (locks/03.07-1.jpg).", "The displayed 4 by 4 monochrome pattern and lower-byte switches agree (locks/03.08-2.jpg)."]
+    }
+  ],
+  "overall_score": 8.7,
+  "overall_pass": true,
+  "overall_issues": ["Primary body copy is legible in inspected 1200 x 750 frames; small annotations and dense pattern grids are harder to read. No factual error was identified in the captured states."],
+  "limitations": "Scores concern visible captured content only, not unobserved controls, transitions, sources, audio, or other chapters."
+}
