@@ -1,0 +1,30 @@
+.bits-controls .control-row {
+  flex-wrap: nowrap;
+}
+
+.bits-controls input[type='range'] {
+  min-width: 30px;
+  width: auto;
+}
+
+.bits-controls .bits-digit {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 48px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.bits-controls #bits-name,
+.bits-controls .bits-picture-input {
+  width: 100%;
+  max-width: 230px;
+}
+
+.bits-controls .bits-picture-input {
+  max-width: 192px;
+  font-family: monospace;
+}

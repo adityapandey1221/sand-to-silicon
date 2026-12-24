@@ -34,6 +34,23 @@ test('Paris scroll story chapters, controls and benchmark',async()=>{
   await close.click()
   await cut.waitFor()
   assert.match(await current.textContent(),/Current\s+0\.[1-9]\d A/)
+  await seekBeat('03.07')
+  const name=page.getByRole('textbox',{name:'Type a name'})
+  await name.fill('é')
+  assert.equal(await page.locator('#bits-byte').getAttribute('max'),'2')
+  await page.locator('#bits-byte').fill('2')
+  assert.equal(await page.getByRole('textbox',{name:'Type a name'}).inputValue(),'é')
+  await seekBeat('03.08')
+  const bitmap=page.getByRole('textbox',{name:'Edit sixteen bits from top left to bottom right'})
+  await bitmap.fill('0110100110010110')
+  const bitmapMetrics=await page.evaluate(()=>window.paris.metrics)
+  assert(bitmapMetrics.calls>0 && bitmapMetrics.triangles>0,'Expected visible bitmap geometry to render')
+  // Visit the adjacent camera beats in both directions and confirm each seek draws.
+  for(const id of ['03.07','03.08','03.07']){
+   await seekBeat(id)
+   const metrics=await page.evaluate(()=>window.paris.metrics)
+   assert(metrics.calls>0 && metrics.triangles>0,`Expected rendered geometry after seeking ${id}`)
+  }
   await page.evaluate(()=>window.paris.seek(0))
   await page.waitForFunction(()=>document.querySelector('#chapterNo').textContent==='01')
   assert.deepEqual(errors,[])

@@ -1,0 +1,102 @@
+.quartz-process{
+  width:100%;
+  min-width:0;
+  padding:10px 11px 8px;
+  border:1px solid #657b914f;
+  border-radius:14px;
+  background:linear-gradient(145deg,#202e3d 0%,#121c29 45%,#101721 100%);
+  box-shadow:inset 0 1px #e7f1ff0a,0 12px 28px #03081160;
+}
+.quartz-process-steps{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+.quartz-process .quartz-process-steps button{
+  position:relative;
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  gap:2px;
+  min-width:0;
+  padding:5px 0 7px;
+  border:1px solid #76899f38;
+  border-radius:8px;
+  background:radial-gradient(ellipse 95% 65% at 55% 36%,#293849,#151f2c);
+  white-space:nowrap;
+}
+.quartz-process .quartz-process-steps button:hover{
+  background:radial-gradient(ellipse 95% 70% at 55% 36%,#3c4d60,#1a2737);
+}
+.quartz-process .quartz-process-steps button[aria-pressed=true]{
+  color:#ffe5bc;
+  border-color:#e7af6a;
+  background:radial-gradient(ellipse 95% 70% at 55% 36%,#434453,#242632);
+  box-shadow:inset 0 0 14px #e8b57614,0 0 14px #e8b57617;
+}
+.quartz-process-steps button:not(:last-child)::after{
+  position:absolute;
+  content:'';
+  top:42%;
+  left:calc(100% + 5px);
+  width:5px;
+  height:5px;
+  border:solid #c8a47b;
+  border-width:1px 1px 0 0;
+  transform:rotate(45deg);
+}
+.quartz-process .quartz-process-steps svg{
+  display:block;
+  width:100%;
+  max-width:108px;
+  height:auto;
+  aspect-ratio:108/68;
+  filter:drop-shadow(0 0 6px #9bc2eb36);
+}
+.quartz-process .quartz-process-steps button:first-child svg{
+  transform:rotate(var(--quartz-tilt,0deg));
+}
+.quartz-process-steps strong{
+  font-size:clamp(11px,1.12vw,15px);
+  color:#edf0f6;
+}
+.quartz-process-steps button[aria-pressed=true] strong{
+  color:inherit;
+}
+.quartz-process-steps span{
+  font-size:clamp(10px,.94vw,12px);
+  color:#c3cdd9;
+}
+.quartz-process-detail,.quartz-process-note{
+  margin:0;
+  line-height:1.35;
+}
+.quartz-process-detail{
+  margin-top:8px;
+  min-height:2.7em;
+  font-size:clamp(12px,1.07vw,14px);
+  color:#e1e9f4;
+}
+.quartz-process-note{
+  margin-top:4px;
+  font-size:10px;
+  color:#aab9cb;
+}
+.compact article:has(.controls:not([hidden]) .quartz-process){
+  top:min(52%,calc(100% - 389px));
+}
+.compact:has(.controls:not([hidden]) .quartz-process) #ruler{
+  bottom:max(51.5%,414px);
+}
+.compact .quartz-process{
+  padding:7px 8px 6px;
+}
+.compact .quartz-process-steps strong{
+  font-size:12px;
+}
+.compact .quartz-process-steps span,.compact .quartz-process-note{
+  font-size:11px;
+}
+.compact .quartz-process .quartz-process-steps svg{
+  max-width:82px;
+}

@@ -3,6 +3,7 @@ import {floor, group, material, mesh, mix, ramp} from '../stage.js'
 import {colors} from './palette.js'
 import {ball, box, can, cell, glass, glow, interact, lamp, lever, pump, shadow, tag, tube,
   black, brass, cyan, orb, silver} from './electric-kit.js'
+import './electric.css'
 
 const smooth=(t,a,b)=>ramp(a,b,t)
 const clamp=x=>Math.max(0,Math.min(1,x))
@@ -77,8 +78,8 @@ function route(g,water){
   const y=water?.35:.247
   const way=[[1.5,y,-.95],[1.5,y,-1.05],[1.29,y,-1.22],[.6,y,-1.22],[-.6,y,-1.22],[-1.25,y,-1.22],[-1.5,y,-.98],[-1.5,y,-.54],[-1.5,y,.54],[-1.5,y,.99],[-1.27,y,1.22],[-.55,y,1.22],[.55,y,1.22],[1.28,y,1.22],[1.5,y,1.035],[1.5,y,.94]]
   const wire=material(0xcc6838,.55,.245)
-  const waterGlass=glass(0x76cffe)
-  const waterCore=material(0x107fab,.12,.27)
+  const waterGlass=glass(0x9cddff,.8)
+  const waterCore=material(0x106b95,.12,.24)
   const sections=water?[[0,3],[4,15]]:[[0,3],[4,7],[8,11],[12,15]]
   for(const [a,b] of sections){
     const part=way.slice(a,b+1)
@@ -108,25 +109,18 @@ function route(g,water){
   g.add(dots)
   const point=new T.Vector3(),temp=new T.Object3D()
   const label=tag(g,water?'Water analogy':'Electric circuit',0,.37,2.12,3.02,water?'#f5fbff':'#c0efff')
-  const comparison=[
-    tag(g,water?'Pressure':'Voltage',0,.59,.68,1.64,'#ffe6c5'),
-    tag(g,water?'Flow rate':'Current',0,.58,.68,1.73,'#ffe6c5'),
-    tag(g,water?'Narrow pipe':'Resistor',0,.58,.68,2.05,'#ffe6c5')
-  ]
   const openLabel=tag(g,water?'Valve open':'Switch closed',0,.6,.1,2.40,'#ffe6c5')
   const shutLabel=tag(g,water?'Valve shut':'Switch open',0,.6,.1,2.37,'#ffe6c5')
   const marker=group(g)
   marker.position.set(-.83,y+.06,1.22)
   can(marker,silver,0,0,0,.198,.052).rotation.z=Math.PI/2
   return ({phase,resistance,show,front,u,closed,current})=>{
-    marker.visible=u>=6&&u<7.98
-    label.visible=show
-    comparison[0].visible=show&&u>=4&&u<6
-    comparison[1].visible=show&&u>=6&&u<7
-    comparison[2].visible=show&&u>=7&&u<8
-    openLabel.visible=show&&u>=9&&closed
-    shutLabel.visible=show&&u>=9&&!closed
-    if(water)throat.scale.x=throat.scale.z=resistor.scale.x=resistor.scale.z=1-.63*clamp((resistance-3)/9)
+    marker.visible=u>=6&&u<7
+    label.visible=show&&u>=9
+    openLabel.visible=label.visible&&closed
+    shutLabel.visible=label.visible&&!closed
+    const width=1-.65*clamp((resistance-3)/9)
+    if(water)throat.scale.x=throat.scale.z=resistor.scale.x=resistor.scale.z=width
     pulse.visible=aura.visible=!water&&front>0&&front<1
     if(pulse.visible){
       curve.getPointAt(front,point)
@@ -136,10 +130,12 @@ function route(g,water){
     for(let i=0;i<42;i++){
       const t=(i/42+(water?-phase:phase)%1+1)%1
       curve.getPointAt(t,temp.position)
-      temp.position.y+=water?.137:.116
       const {x,z}=temp.position
-      const skip=!water&&((!closed&&z>1.2&&Math.abs(x)<.61)||(x< -1.42&&Math.abs(z)<.61))
-      if(!water&&Math.abs(x)<.61&&Math.abs(z)>1.16)temp.position.y+=.088
+      const atNeck=z< -1.16&&Math.abs(x)<.55
+      const atSwitch=z>1.16&&Math.abs(x)<.55
+      const skip=water?atSwitch&&Math.abs(x)<.12
+        :(!closed&&atSwitch)||(x< -1.42&&Math.abs(z)<.61)
+      temp.position.y+=water?(atNeck?.137*width:.137):(atNeck||atSwitch?.20:.116)
       temp.scale.setScalar(skip?0:water?(current>0?.041:.026):(current>0?.046:.033))
       temp.updateMatrix()
       dots.setMatrixAt(i,temp.matrix)
@@ -180,13 +176,13 @@ function bench(scene,toggle){
     meters.push({gauge,pivot})
   }
   return {whole,draw(state){
-    const {spread,lit,lift,phase,u,volts,resistance}=state
+    const {spread,lit,lift,phase,u,volts}=state
     const separation=2.19
     power.position.x=separation*spread
     fluid.position.x=-separation*spread
     fluid.scale.setScalar(spread)
     fluid.visible=spread>.004
-    valve.visible=u>=9
+    valve.visible=spread>.5
     handle.rotation.y=lift*Math.PI/2
     battery.visible=u<.96||u>=4&&u<5.02||u>8.26&&u<9.2
     pumpLabel.visible=u>=4&&u<5.02
@@ -194,7 +190,7 @@ function bench(scene,toggle){
     gap.visible=lift>.65&&(u<.96||u>8.26&&u<9.2)
     switchLabel.visible=lift<=.65&&(u<.96||u>8.26&&u<9.2)
     for(const {gauge,pivot} of meters){
-      gauge.visible=u>=4.72&&u<8
+      gauge.visible=u>=4.72&&u<6
       pivot.rotation.y=-(volts/6-.5)*4.25
     }
     bulb(lit);switchArm(lift);electric(state)
@@ -202,6 +198,55 @@ function bench(scene,toggle){
   }}
 }
 
+
+function comparisonLabels(node){
+  const diagram=document.createElement('div')
+  diagram.className='electric-comparison'
+  diagram.hidden=true
+  diagram.innerHTML=`
+    <div><span>Water loop</span><strong></strong></div>
+    <span class="electric-comparison-link" role="img" aria-label="compares with">↔</span>
+    <div><span>Electric circuit</span><strong></strong></div>
+  `
+  node.closest('#stage').append(diagram)
+  const [water,electric]=diagram.querySelectorAll('strong')
+  const terms=[
+    ['Pressure difference','Voltage (electric push)'],
+    ['Water flow rate','Current (charge per second)'],
+    ['Narrower pipe','Greater resistance']
+  ]
+  let active=-1
+  return (i,show)=>{
+    const pair=i<6?0:i-5
+    diagram.hidden=!show||i<4||i>7
+    if(diagram.hidden||active===pair)return
+    active=pair
+    const [waterTerm,electricTerm]=terms[pair]
+    water.textContent=waterTerm
+    electric.textContent=electricTerm
+  }
+}
+
+function circuitReadout(node){
+  const readout=document.createElement('div')
+  readout.className='electric-readout'
+  readout.innerHTML=`
+    <div><span>Voltage</span><output aria-live="off"></output></div>
+    <span class="electric-operation">÷</span>
+    <div><span>Resistance</span><output aria-live="off"></output></div>
+    <span class="electric-operation">=</span>
+    <div><span>Current</span><output aria-live="off"></output></div>
+  `
+  node.append(readout)
+  const outputs=[...readout.querySelectorAll('output')]
+  return ({volts,resistance,current,closed})=>{
+    readout.classList.toggle('electric-open',!closed)
+    const values=[volts+' V',resistance+' Ω',current.toFixed(2)+' A']
+    outputs.forEach((output,i)=>{
+      if(output.textContent!==values[i])output.textContent=values[i]
+    })
+  }
+}
 
 function controlPanel(node,options,redraw){
   let active=-1
@@ -215,6 +260,7 @@ function controlPanel(node,options,redraw){
     label.className='control-row'
     const input=document.createElement('input'),output=document.createElement('output')
     input.type='range';input.id=name;input.step=step;input.min=min;input.max=max
+    input.setAttribute('aria-label',text)
     input.style.cssText='flex:1;min-width:60px;width:105px'
     label.append(text,input,output)
     node.append(label)
@@ -230,6 +276,8 @@ function controlPanel(node,options,redraw){
     if(active!==i){
       active=i
       node.replaceChildren()
+      const experiment=i>=4&&i<=7
+      node.classList.toggle('electric-experiment',experiment)
       ui=[]
       if(i===0||i===9||i===4||i===5||i===6||i===7){
         const button=document.createElement('button')
@@ -240,6 +288,16 @@ function controlPanel(node,options,redraw){
           const title=v.closed?'Cut wire':'Close switch'
           if(button.textContent!==title)button.textContent=title
         })
+      }
+      if(experiment){
+        const status=document.createElement('span')
+        status.className='electric-status'
+        node.append(status)
+        ui.push(v=>{
+          const label=v.closed?'Closed loop':'Open loop'
+          if(status.textContent!==label)status.textContent=label
+        })
+        ui.push(circuitReadout(node))
       }
       if(i===3){
         for(const s of ['Copper','Glass']){
@@ -270,13 +328,13 @@ function controlPanel(node,options,redraw){
         const resistance=slider('resistance','Resistance',3,12,.5,' Ω')
         ui.push(v=>resistance(Math.round(v.resistance*2)/2))
       }
-      if(i>=3&&i!==8){
+      if(i===3||i===9){
         const output=document.createElement('output')
         output.style.fontVariantNumeric='tabular-nums'
         if(i>=4)node.firstChild.after(output)
         else node.append(output)
         ui.push(v=>{
-          const text=i===3?(v.metal?'Free to drift':'Held in place'):i<6?(v.closed&&v.volts>0?'Flowing':'No flow'):'Current  '+v.current.toFixed(2)+' A'
+          const text=i===3?(v.metal?'Free to drift':'Held in place'):'Current  '+v.current.toFixed(2)+' A'
           if(output.textContent!==text)output.textContent=text
         })
       }
@@ -289,8 +347,10 @@ function controlPanel(node,options,redraw){
 export function create({scene,camera,controls,redraw}){
   const options={}
   const ui=controlPanel(controls,options,redraw)
+  const label=comparisonLabels(controls)
   const ground=floor(scene),circuit=bench(scene,ui.toggle),atoms=lattice(scene)
-  function update({i,p,t,orbit,mobile,reduced,clock}){
+  let phase=0,lastClock=0,lastBeat=-1
+  function update({i,p,t,orbit,mobile,reduced,clock,snapshot}){
     const u=i+p
     const split=smooth(u,3.9,4.1)*(1-smooth(u,7.8,8.11))+smooth(u,9.20,9.52)
     const approach=smooth(u,.77,1.38)
@@ -305,16 +365,23 @@ export function create({scene,camera,controls,redraw}){
     const autoLift=i<=1?1-smooth(u,.13,.32):smooth(u,9.52,9.67)
     const switchOverride=options[ui.switchKey(i)]
     const lift=i===8?0:switchOverride==null?autoLift:Number(!switchOverride)
-    const closed=options.lastClosed=lift<.07
+    const closed=lift<.07
     const current=closed?volts/resistance:0
-    const lit=Math.sqrt(current*.5)*(i===8?smooth(front,.38,.57):1)
+    const lit=Math.pow(current*.5,.8)*(i===8?smooth(front,.38,.57):1)
     const time=reduced?t:clock
-    // Derive phase from a section-local clock so a voltage ramp changes the
-    // speed smoothly. Hold charge positions in the slow-motion comparison.
-    const local=time-t
-    const phase=i===8?front*.012:(current*local+current*(p*3.3))*.062
-    const state={metal,angle,reach,volts,resistance,front,closed,current,lit,lift,phase,u,time,spread:split,show:split>.87}
-    ui.update(i,state)
+    // Integrate flow during playback so changing a control changes speed
+    // without jumping the particles to a new position.
+    const elapsed=time-lastClock
+    if(!snapshot){
+      options.lastClosed=closed
+      if(reduced||elapsed<0||elapsed>.3||Math.abs(i-lastBeat)>1)phase=current*p*.2046
+      else phase=(phase+current*elapsed*.062)%1
+      lastClock=time
+      lastBeat=i
+      ui.update(i,{metal,angle,reach,volts,resistance,front,closed,current})
+      label(i,split>.87)
+    }
+    const state={metal,reach,volts,resistance,front,closed,current,lit,lift,phase:i===8?front*.012:phase,u,time,spread:split,show:split>.87}
     circuit.whole.visible=!micro
     atoms.world.visible=micro
     let x=0,y=.72,z=0,el=mix(33,56,split),az=18*(1-split),width=5.35+3.72*split,height=4.36+.32*split

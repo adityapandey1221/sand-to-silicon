@@ -165,7 +165,7 @@
         "M",
         "W"
       ],
-      "caption": "A grain of quartz contains silicon. We extract and purify that silicon, then build tiny electrical switches from it.",
+      "caption": "Before you pressed Send, your phone already had tiny switches. They’re built on silicon, an element found in quartz sand.",
       "note": "The enlarged grain represents quartz, a silicon dioxide mineral. Manufacturers extract silicon and purify it before building transistors on wafers."
     },
     {
@@ -255,8 +255,8 @@
         "H",
         "F"
       ],
-      "caption": "Think of the water loop as a comparison. A pressure difference drives water. A voltage difference drives charge. The comparison shows what drives each flow.",
-      "note": "Pressure difference is like voltage, and water flow rate is like electric current. The loops illustrate what drives flow. Water and charge move by different mechanisms."
+      "caption": "A pump creates a pressure difference that drives water. A battery creates voltage, an electric push on charge already in the wires.",
+      "note": "The water loop is a comparison for what drives flow. Water moves through the pipes, while the electrons that carry charge are already throughout the circuit."
     },
     {
       "id": "02.06",
@@ -273,8 +273,8 @@
         "F",
         "F"
       ],
-      "caption": "Keep the pipe and circuit settings fixed. More water passes a point each second when the pressure difference rises. More charge passes each second when the voltage rises.",
-      "note": "Voltage is the difference in energy per unit charge between two points. In this model, the resistance stays fixed. A larger voltage produces more current, so more charge passes a point each second."
+      "caption": "The pipe width and circuit resistance stay fixed. Raise the voltage to increase the current. Raising the pressure difference increases water flow.",
+      "note": "Voltage is the difference in energy per unit charge between two points. For the closed circuit in this model, voltage divided by resistance gives current."
     },
     {
       "id": "02.07",
@@ -291,8 +291,8 @@
         "F",
         "F"
       ],
-      "caption": "Voltage is the electric push. Current is how much charge passes a point each second, like the amount of water flowing past a marker.",
-      "note": "Count net charge. Positive current and electron drift in metal point opposite ways."
+      "caption": "Current is how much charge passes the marker each second. In the water loop, flow rate tells you how much water passes its marker.",
+      "note": "Current measures net charge flow. Conventional current and electron drift in metal point in opposite directions."
     },
     {
       "id": "02.08",
@@ -309,8 +309,8 @@
         "F",
         "X"
       ],
-      "caption": "Resistance limits current, like a narrow pipe limits water flow. Raise resistance to reduce current. With resistance fixed, a higher voltage moves more charge past a point each second.",
-      "note": "For a resistor at fixed temperature, current is voltage divided by resistance. Pipe width affects water flow in a different way."
+      "caption": "Keep voltage the same and raise resistance. The current falls, just as less water flows through a narrower pipe.",
+      "note": "In this closed circuit model, voltage divided by resistance gives current (V ÷ R = I). The pipe narrows to illustrate what greater resistance does to flow."
     },
     {
       "id": "02.09",
@@ -327,8 +327,8 @@
         "X",
         "W"
       ],
-      "caption": "The battery’s push spreads quickly around the loop. The electrons drift slowly, but the ones already at the bulb respond as soon as the push reaches them.",
-      "note": "Separate field propagation from drift. Time magnification is labeled and the lamp response is idealized."
+      "caption": "The water loop is a comparison for flow. Charge is already in the wires. The electric push spreads quickly, while the electrons drift slowly.",
+      "note": "Electrons already near the bulb start to drift when the changing electric field reaches them. The slow-motion slider separates the spread of that push from the drift of charge."
     },
     {
       "id": "02.10",
@@ -363,7 +363,7 @@
         "W",
         "F"
       ],
-      "caption": "A switch can send two messages, on or off.",
+      "caption": "Close the switch to turn it on. Current flows and the lamp lights. Open the switch to turn it off.",
       "note": "Choose this particular convention explicitly."
     },
     {
@@ -381,7 +381,7 @@
         "F",
         "F"
       ],
-      "caption": "A bit is a choice between zero for off and one for on.",
+      "caption": "A bit has two possible values. Here, we read a dark lamp as 0 and a lit lamp as 1.",
       "note": "The lamp displays a bit. A bare lamp cannot remember it."
     },
     {
@@ -399,7 +399,7 @@
         "F",
         "H"
       ],
-      "caption": "For every pattern, a new switch can be off or on. That makes two copies of every pattern and doubles the total.",
+      "caption": "Keep the old bits the same. Add a 0 or a 1 on the left of each old pattern. Every old pattern now gives you two.",
       "note": "Enumerate every state, including all off."
     },
     {
@@ -417,7 +417,7 @@
         "H",
         "F"
       ],
-      "caption": "On lets current flow and lights the lamp. Read on as 1 and off as 0. Add only the lit place values.",
+      "caption": "Start at 1 on the right and double as you move left. Each 1 adds its place value. Each 0 adds nothing.",
       "note": "Unsigned positional notation, largest place on the left."
     },
     {
@@ -442,7 +442,7 @@
       "id": "03.06",
       "ch": 3,
       "i": 5,
-      "title": "Enough for a letter",
+      "title": "Eight bits make a byte",
       "start": 238,
       "end": 251,
       "locks": [
@@ -453,7 +453,7 @@
         "F",
         "P"
       ],
-      "caption": "Each added switch makes two copies of every pattern, one off and one on. Double eight times from one and you get 256 patterns.",
+      "caption": "Start with one empty pattern and double once per switch. Eight switches give 256 patterns, from all off (0) to all on (255).",
       "note": "The values run from 0 through 255 inclusive."
     },
     {
@@ -471,7 +471,7 @@
         "P",
         "F"
       ],
-      "caption": "The lit places add up to 65. ASCII is an agreed code for text. In that code, 65 means the letter A.",
+      "caption": "The 1s in 01000001 add up to 64 + 1 = 65. ASCII is an agreed code for text. It assigns the number 65 to A.",
       "note": "ASCII assigns numbers to characters. Its seven-bit value for A is 1000001, stored here in a byte as 01000001. UTF-8 uses the same byte for ASCII and can use multiple bytes for other characters."
     },
     {
@@ -489,7 +489,7 @@
         "F",
         "P"
       ],
-      "caption": "For this picture, 1 makes a square white and 0 makes it dark. Read each row from left to right, starting at the top.",
+      "caption": "The same bits can make a picture with a different rule. Here 1 means white and 0 means dark. Read each row left to right, top row first.",
       "note": "Monochrome bitmap with a stated scan order. Encoding gives the pattern meaning."
     },
     {

@@ -1,0 +1,104 @@
+.electric-comparison {
+  position: absolute;
+  top: 68%;
+  left: 45%;
+  width: 45%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: .6rem;
+  align-items: start;
+  color: #f5f4ef;
+  line-height: 1.18;
+  text-align: center;
+  text-shadow: 0 1px 6px #080e16;
+  pointer-events: none;
+}
+
+#stage:not(:has(.electric-experiment:not([hidden]))) .electric-comparison {
+  display: none;
+}
+
+.electric-comparison div > span {
+  display: block;
+  margin-bottom: .4em;
+  font-size: clamp(11px, 1.1vw, 16px);
+  color: #bcd1e1;
+}
+
+.electric-comparison div:last-child > span {
+  color: #f0ce9e;
+}
+
+.electric-comparison strong {
+  display: block;
+  font-size: clamp(14px, 1.48vw, 23px);
+  font-weight: 600;
+}
+
+.electric-comparison-link {
+  align-self: center;
+  color: #bcd1e1;
+  font-size: 1.2rem;
+}
+
+.electric-experiment label input {
+  min-height: 20px;
+}
+
+.electric-status {
+  color: #c2c9d2;
+}
+
+.electric-readout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+  width: 100%;
+  padding: 8px 10px 9px;
+  border: 1px solid #59718776;
+  border-radius: 10px;
+  background: #101b28db;
+}
+
+.electric-readout div {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+}
+
+.electric-readout div > span {
+  color: #c2cbd5;
+  font-size: 12px;
+}
+
+.electric-readout output {
+  white-space: nowrap;
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 620;
+  color: #f4f3f0;
+}
+
+.electric-readout div:last-child output {
+  color: #8ee8f5;
+}
+
+.electric-operation {
+  width: 1ch;
+  color: #b7c8d8;
+  font-size: 1.1rem;
+}
+
+.electric-open .electric-operation {
+  visibility: hidden;
+}
+
+.compact .electric-comparison {
+  top: 41%;
+  left: 8%;
+  width: 81%;
+}
+
+.compact .electric-experiment label input {
+  min-height: 22px;
+}

@@ -13,8 +13,8 @@ for (const file of media) {
 
 // Public Paris review assets are explicitly allowlisted. Capture runs may not
 // have produced these files yet, so builds remain valid before capture.
-const paris = ['landing.jpg', 'electric.jpg', 'bits.jpg', 'mobile.jpg', 'slice.mp4']
-const rounds = ['r4', 'r3', 'r2']
+const paris = ['landing.jpg', 'electric.jpg', 'bits.jpg', 'mobile.jpg', 'quartz.jpg', 'slice.mp4']
+const rounds = ['r5', 'r4', 'r3', 'r2']
 mkdirSync('dist/review', { recursive: true })
 for (const file of paris) {
   const source = rounds.map(round => `evidence/paris/${round}/${file}`).find(existsSync)

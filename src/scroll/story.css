@@ -10,12 +10,14 @@ button:not(:disabled):hover,a:hover{color:var(--accent)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 button svg,.lucide{width:19px;height:19px;stroke-width:1.7;flex-shrink:0}
 main{position:relative}
-#stage{position:sticky;inset:0 0 auto;width:100%;height:100svh;overflow:hidden;background:radial-gradient(ellipse 55% 74% at 68% 45%,#1d2b3d,#0e141f 60%,#070b11);isolation:isolate}
+#stage{--backdrop:radial-gradient(ellipse 55% 74% at 68% 45%,#1d2b3d,#0e141f 60%,#070b11);position:sticky;inset:0 0 auto;width:100%;height:100svh;overflow:hidden;background:var(--backdrop);isolation:isolate}
 #pages{position:relative;margin-top:-100svh;padding-bottom:100svh;pointer-events:none}
 #pages span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#stage.intro{background:radial-gradient(ellipse 45% 58% at 68% 56%,#34445b 0%,#192433 40%,#0b111a 77%,#070b11)}
-#model,.vignette{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 58% at 68% 56%,#34445b 0%,#192433 40%,#0b111a 77%,#070b11);opacity:var(--intro-opacity,0);pointer-events:none}
+#model,#overlap,.vignette{position:absolute;inset:0;width:100%;height:100%}
+#model{touch-action:pan-y;cursor:grab}
 #model:active{cursor:grabbing}
+#overlap{background:var(--backdrop);pointer-events:none}
 .vignette{pointer-events:none;background:linear-gradient(90deg,#070b11f7,#070b11ad 29%,transparent 52%),linear-gradient(#05080d55,transparent 17%,transparent 76%,#06090fd9 97%)}
 header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
 header{top:4.2%;font:600 14px 'Manrope Variable',sans-serif}
@@ -36,6 +38,7 @@ h1,h2{font:410 clamp(40px,min(4.7vw,8.7vh),94px)/1.02 var(--serif);letter-spacin
 .intro h1{font-size:min(7.9vw,14.4vh);line-height:.96;font-weight:405;letter-spacing:-.055em;white-space:nowrap;margin-top:3.8vh}
 em{font-weight:385;color:#ffbd75}
 #caption{font:440 clamp(16px,1.34vw,24px)/1.55 'Manrope Variable',sans-serif;color:#c2c9d2;letter-spacing:.002em;margin:1.7vh 0 0;max-width:36ch;text-wrap:pretty}
+article :is(h1,#caption){transform:translateY(var(--copy-offset,0));opacity:var(--copy-opacity,1)}
 .intro #caption{font-size:clamp(18px,1.56vw,29px);max-width:28ch;line-height:1.48}
 #scroll{display:none;gap:15px;font-weight:510;font-size:15px;margin-top:5vh}
 .intro #scroll{display:inline-flex}
@@ -106,13 +109,14 @@ textarea{margin:20px 0;width:100%;min-height:30vh}
   .controls,.control-row{font-size:12px;gap:6px}
   #tools{margin-top:10px}header{top:3%}footer{bottom:2%}
 }
-.compact{--pad:5.6vw;background:radial-gradient(ellipse 75% 33% at 48% 33%,#23354a,#070b11)}
+#stage.compact{--pad:5.6vw;--backdrop:radial-gradient(ellipse 75% 33% at 48% 33%,#23354a,#070b11)}
 .compact .vignette{background:linear-gradient(#070b111f,transparent 33%,#070b11 56%)}
 .compact header{top:2.5%}
 .compact nav{gap:18px}
 .compact #menu{padding:9px 13px}
 .compact #sources span,.compact .arrows,.compact #tools span,.compact #full{display:none}
 .compact article{width:88%;left:6%;top:54%;transform:none}
+.compact:not(.intro) article{bottom:calc(3% + 42px);overflow:auto;pointer-events:auto;padding:4px 4px 5px;margin-left:-4px;width:calc(88% + 8px);scrollbar-width:thin;touch-action:pan-y}
 .compact h1{font-size:clamp(27px,min(7.8vw,4.5svh),54px);line-height:1;margin:1.6svh 0 0}
 .compact.intro h1{font-size:min(11vw,6.9svh);margin-top:2.3svh}
 .compact.intro br{display:none}
@@ -128,7 +132,12 @@ textarea{margin:20px 0;width:100%;min-height:30vh}
 .compact #widgets{margin-top:1.3svh}
 .compact .controls,.compact .control-row{font-size:12px;gap:5px}
 .compact .controls button{padding:6px 10px}
-.compact #tools{position:absolute;right:0;top:-6px;margin:0;font-size:11px}
+.compact .eyebrow{padding-right:60px}
+.compact #tools{position:absolute;right:4px;top:2px;margin:0;font-size:11px}
+.compact #tools button{min-height:20px}
 .compact #finish{margin-top:7px;padding:6px 9px;font-size:12px}
 .compact #play{width:35px;height:35px}
+@media(max-height:660px){
+  .compact:not(.intro) article{top:49%}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

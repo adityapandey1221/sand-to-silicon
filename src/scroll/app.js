@@ -19,6 +19,18 @@ const prefersReducedMotion=()=>motion.matches&&!deterministic
 const scale=clamp(+q.get('scale')||1,.1,2)
 const fmt=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0')
 const pad=n=>String(n).padStart(2,'0')
+const smooth=(v,a,b)=>T.MathUtils.smoothstep(v,a,b)
+function cut(id,lead,progress=0){
+  const beat=beats.find(beat=>beat.id===id)
+  const time=beat.start+(beat.end-beat.start)*progress
+  return {start:time-lead,end:time,next:pose(time+1e-6)}
+}
+// Views whose geometry changes discontinuously. The overlap ends before the
+// destination's first fixed view and is driven by story time in either direction.
+const cuts=[cut('02.01',1.65),cut('02.02',1.55,.39),cut('02.04',1.40,.98),
+  cut('03.01',1.65),cut('03.04',1.30),cut('03.06',1.45),cut('03.07',1.40),
+  cut('03.08',1.55),cut('03.09',1.65)]
+const overlapAt=time=>prefersReducedMotion()?undefined:cuts.find(c=>time>c.start&&time<c.end)
 const ladder=['Sand','Silicon','Transistor','Gate','Adder','Memory','CPU','Chip','Software','Tokens','GPU','Model','Data center']
 const icon=n=>`<i data-lucide="${n}"></i>`
 const button=(id,text,name,extra='')=>`<button id="${id}" title="${text}" aria-label="${text}">${icon(name)}${extra}</button>`
@@ -26,6 +38,7 @@ const logo=`<svg width="42" height="34" viewBox="0 0 42 34" fill="none" aria-hid
 document.body.innerHTML=`<main>
   <div id="stage">
   <canvas id="model" aria-label="Interactive 3D scene. Drag horizontally to turn it."></canvas>
+  <canvas id="overlap" aria-hidden="true" width="0" height="0" hidden></canvas>
   <div class="vignette"></div>
   <header>
     <a class="brand" href="#hook">${logo} Sand to Silicon</a>
@@ -59,9 +72,11 @@ document.body.innerHTML=`<main>
 </main>`
 createIcons({icons:{BookOpen,Maximize,Minimize,ArrowDown,ArrowRight,ArrowLeft,X,RotateCcw,Play,Pause,List,ChevronRight,Layers,MoveHorizontal}})
 for(const [key,value] of Object.entries(colors))document.documentElement.style.setProperty('--'+key,'#'+value.toString(16).padStart(6,'0'))
-const canvas=$('#model'),stage=$('#stage'),modal=$('dialog'),panel=$('#panel'),loading=$('#loading')
+const canvas=$('#model'),overlap=$('#overlap'),stage=$('#stage'),modal=$('dialog'),panel=$('#panel'),loading=$('#loading')
+const composite=overlap.getContext('2d',{alpha:true})
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:q.get('preset')!=='fast',powerPreference:'high-performance'})
 renderer.toneMapping=T.ACESFilmicToneMapping
+renderer.info.autoReset=false
 const modules=import.meta.glob(['./hook.js','./electric.js','./bits.js'])
 const entries=new Map(),pending=new Map()
 function load(n){
@@ -76,7 +91,7 @@ function load(n){
     controls.hidden=true
     $('#widgets').append(controls)
     const api=make.create({scene,camera,controls,redraw})
-    const item={scene,camera,controls,api,loadStart,quartz:scene.getObjectByName('One quartz grain')}
+    const item={scene,camera,controls,api,loadMs:performance.now()-loadStart,quartz:scene.getObjectByName('One quartz grain')}
     entries.set(n,item)
     return item
   })().catch(error=>{
@@ -87,11 +102,13 @@ function load(n){
 }
 let mobile=false,w=0,h=0,span=0,at=0,target=0,expectedScroll=scrollY,current
 let playing=false,raf=0,last=0,idle=0,requestId=0,scrolling=false
+let cachedCut,peakOverlapBytes=0
 let orbit={x:0,y:0}
 const segments=[...document.querySelectorAll('#segments i')]
 const dots=[...document.querySelectorAll('#ladder i')]
 const quartzLabel=$('#quartz-label'),labelPosition=new T.Vector3()
 function resize(){
+  releaseOverlap()
   w=stage.clientWidth;h=stage.clientHeight
   mobile=w/h<1.04
   stage.classList.toggle('compact',mobile)
@@ -111,39 +128,53 @@ function copy(state){
   $('#next').disabled=beat===beats.at(-1)
   $('#finish').hidden=beat!==beats.at(-1)
   $('#tip').hidden=true
+  $('article').scrollTop=0
   const level=beat.ch===1&&beat.i<4?-1:0
   dots.forEach((d,i)=>d.classList.toggle('active',level===i))
   $('#ladder b').textContent=level<0?'':ladder[level]
   $('#ladder small').textContent=beat.ch===2?'Electricity':beat.ch===3?'Bits':''
   for(const [k,entry] of entries)entry.controls.hidden=k!==beat.ch
 }
-function prepare(entry,state,time,reduced){
+function prepare(entry,state,time,reduced,snapshot=false){
   const {camera,api}=entry
   const {beat,chapter,p,t,i}=state
   camera.aspect=w/h
   camera.clearViewOffset()
-  const info=api.update({i,p,t,clock:time-chapter.start,mobile,orbit,reduced})
+  const info=api.update({i,p,t,clock:time-chapter.start,mobile,orbit,reduced,snapshot})
 
   const desktopRoom=T.MathUtils.smoothstep(camera.aspect,1.24,1.65)
   const framing=beat.ch===2?.055:beat.ch===3&&i<3?.10:0
   camera.zoom*=1+framing*desktopRoom
 
-  let opacity=1
-  if(!reduced&&!bench){
-    const outgoing=beat.ch<3?1-T.MathUtils.smoothstep(chapter.end-state.time,0,1.8):0
-    const incoming=beat.ch>1?1-T.MathUtils.smoothstep(t,0,.95):0
-    if(Number.isFinite(info.distance)){
-      const travel=info.distance*(.027*incoming-.035*outgoing)
-      // Dolly along the view axis so the subject holds its screen position.
-      camera.translateZ(travel)
-      info.distance+=travel
-    }
-    // Keep the contact visible as each scene blends into the shared stage backdrop.
-    if(!capture)opacity=1-.30*Math.max(outgoing,incoming)
-  }
   camera.setViewOffset(w,h,w*(mobile?.01:-.17),h*(mobile?.17:0),w,h)
   camera.updateProjectionMatrix()
-  return {info,opacity}
+  return info
+}
+function releaseOverlap(){
+  if(!cachedCut)return
+  cachedCut=undefined
+  overlap.hidden=true
+  overlap.width=0
+  overlap.height=0
+}
+function blend(seconds,reduced){
+  const cut=overlapAt(seconds),incoming=cut&&entries.get(cut.next.beat.ch)
+  if(!incoming||!composite){releaseOverlap();return}
+  if(cachedCut!==cut){
+    releaseOverlap()
+    const {scene,camera}=incoming
+    prepare(incoming,cut.next,cut.next.time,reduced,true)
+    renderer.render(scene,camera)
+    overlap.width=canvas.width
+    overlap.height=canvas.height
+    // Copy before WebGL's default drawing buffer is cleared. Keep only the
+    // current destination pose, across forward/reverse scroll and direct seeks.
+    composite.drawImage(canvas,0,0)
+    peakOverlapBytes=Math.max(peakOverlapBytes,overlap.width*overlap.height*4)
+    cachedCut=cut
+    overlap.hidden=false
+  }
+  overlap.style.opacity=smooth(seconds,cut.start,cut.end)
 }
 function draw(seconds,time=seconds){
   const state=pose(seconds),{beat,chapter,t,p}=state
@@ -152,7 +183,9 @@ function draw(seconds,time=seconds){
   current=state
   at=seconds
   const reduced=prefersReducedMotion()
-  const {info,opacity}=prepare(entry,state,time,reduced)
+  renderer.info.reset()
+  blend(seconds,reduced)
+  const info=prepare(entry,state,time,reduced)
   renderer.render(scene,camera)
   quartzLabel.hidden=beat.id!=='01.05'||p<.61||!entry.quartz?.visible
   if(!quartzLabel.hidden){
@@ -160,7 +193,12 @@ function draw(seconds,time=seconds){
     quartzLabel.style.left=clamp((labelPosition.x+1)*w/2,75,w-75)+'px'
     quartzLabel.style.top=Math.max(h*.12,(1-labelPosition.y)*h/2-h*.10)+'px'
   }
-  canvas.style.opacity=opacity
+  const introEnd=beats[0].end
+  const intro=reduced?Number(beat===beats[0]):1-smooth(seconds,introEnd-.48,introEnd+.52)
+  stage.style.setProperty('--intro-opacity',intro)
+  const settling=reduced||beat===beats[0]?0:1-smooth(seconds-beat.start,0,.65)
+  stage.style.setProperty('--copy-offset',settling*6+'px')
+  stage.style.setProperty('--copy-opacity',1-settling*.15)
   const [width,text]=scaleBar(h,camera.fov,camera.zoom,info)
   $('#ruler b').textContent=text
   $('#ruler i').style.width=width+'px'
@@ -194,7 +232,7 @@ function frame(now){
   }
   if(!raf)last=0
 }
-function redraw(){if(current)draw(at,at+idle)}
+function redraw(){if(current){releaseOverlap();draw(at,at+idle)}}
 function moveScroll(value){
   window.scrollTo({top:span*value/total,behavior:'instant'})
   expectedScroll=scrollY
@@ -206,11 +244,12 @@ async function seek(value,move=true){
     scrolling=false
     moveScroll(seconds)
   }
-  const needsLoad=!entries.has(n)
+  const incoming=overlapAt(seconds)?.next.beat.ch??n
+  const needsLoad=!entries.has(n)||!entries.has(incoming)
   if(needsLoad){
     loading.hidden=false
-    loading.textContent='Loading '+chapters[n-1].title+'…'
-    try{await load(n)}catch(error){
+    loading.textContent='Loading '+chapters[(entries.has(n)?incoming:n)-1].title+'…'
+    try{await Promise.all([load(n),load(incoming)])}catch(error){
       if(id!==requestId)return
       console.error(error)
       play(false)
@@ -387,20 +426,23 @@ async function runBench(ch){
   const report=await benchmark(renderer,options,async name=>{
     const c=paths[name]
     const entry=await load(c.chapter)
-    const {scene,camera,loadStart}=entry
+    if(c.chapter<chapters.length)await load(c.chapter+1)
+    const {scene,camera,loadMs}=entry
     const start=performance.now()
-    const loadMs=start-loadStart
     for(const t of beats.filter(b=>b.ch===c.chapter).flatMap(b=>b.locks)){
       prepare(entry,pose(t),t,false)
       await renderer.compileAsync(scene,camera)
     }
     const compileMs=performance.now()-start
-    return {draw:t=>draw(Math.min(c.end===total?total:c.end-.0001,c.start+t)),compileMs,loadMs,textureBytes:()=>textureBytes(scene),dispose(){}}
+    peakOverlapBytes=0
+    return {draw:t=>draw(Math.min(c.end===total?total:c.end-.0001,c.start+t)),compileMs,loadMs,
+      textureBytes:()=>textureBytes(scene)+peakOverlapBytes,dispose:releaseOverlap}
   },(name,p)=>loading.textContent=name+' · '+Math.round(p*100)+'%',paths)
   loading.hidden=true
   window.paris.results=report
   window.paris.ready=true
   open('Benchmark results','<button id="copyResults">Copy results</button><textarea readonly aria-label="Benchmark JSON"></textarea><a href="/">Back to the story</a>')
+  modal.addEventListener('close',()=>location.assign('/'),{once:true})
   const area=$('textarea')
   area.value=JSON.stringify(report,null,2)
   $('#copyResults').onclick=async()=>{
@@ -415,7 +457,7 @@ async function start(){
   const ch=chapters[+q.get('chapter')-1]
   window.paris={beats,chapters,seek:jump,ready:false,get time(){return at},get metrics(){
     const {calls,triangles}=renderer.info.render
-    return {calls,triangles,textureBytes:current?textureBytes(entries.get(current.beat.ch).scene):0}
+    return {calls,triangles,textureBytes:current?textureBytes(entries.get(current.beat.ch).scene)+overlap.width*overlap.height*4:0}
   }}
   if(bench){await runBench(ch);return}
   const pos=history.state?.time??anchor(location.hash.slice(1))??ch?.start??(scrollY/span*total||0)

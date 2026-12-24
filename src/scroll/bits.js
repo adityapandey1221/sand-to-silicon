@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {group, floor, ramp, mix} from '../stage.js'
 import {buildModule, display, phone} from './bits-hardware.js'
+import './bits.css'
 
 const on='#ff962f', off='#57616d', ink='#ebf1fa', quiet='#9bacbe'
 const binary=(x,n)=>x.toString(2).padStart(n,'0')
@@ -44,16 +45,22 @@ function drawStates(c,showDigit,value){
 function patterns(c,n,value){
  const count=2**n,half=count/2
  const columns=Math.min(8,2**Math.ceil((n-1)/2)),rows=half/columns
- const sx=Math.min(322,518/columns),sy=Math.min(151,392/rows)
+ const sx=Math.min(322,518/columns),sy=Math.min(151,(n<5?392:330)/rows)
  word(c,half+' × 2 = '+count+' patterns',576,51,n>=7?61:68)
- word(c,'New switch off',296,127,44,ink)
- word(c,'New switch on',856,127,44,'#ffba75')
+ word(c,n===1?'Switch off':'Add 0 on the left',296,127,44,ink)
+ word(c,n===1?'Switch on':'Add 1 on the left',856,127,44,'#ffba75')
+ if(n>=5){
+  const suffix=binary(value%half,n-1)
+  word(c,'0 '+suffix,296,198,51,ink)
+  word(c,'1 '+suffix,856,198,51,'#ffba75')
+ }
  for(let k=0;k<count;k++){
   const index=k%half
   const x=(k<half?296:856)+(index%columns-(columns-1)/2)*sx
-  const y=337+(Math.floor(index/columns)-(rows-1)/2)*sy
+  const y=(n<5?337:397)+(Math.floor(index/columns)-(rows-1)/2)*sy
   const chosen=k===value
-  tile(c,x,y,sx*.94,sy*.88,chosen?'#62412c':'#172739',chosen?on:'#54718e',chosen?4:1.4)
+  const paired=index===value%half
+  tile(c,x,y,sx*.94,sy*.88,chosen?'#62412c':paired?'#304258':'#172739',chosen?on:paired?ink:'#54718e',paired?4:1.4)
   for(let b=0;b<n;b++){
    const yes=(k>>b)&1,dx=(n*.5-.5-b)*sx*.77/n
    if(n<5)word(c,yes,x+dx,y+1,Math.min(sx*.92/n,sy*.57),yes?on:quiet)
@@ -66,11 +73,10 @@ function addition(c,value){
   const w=1<<b,x=576+(1-b)*264,y=150,yes=value&w
   tile(c,x,y,158,123,'#162434',yes?on:off,4)
   word(c,w,x,y,86,yes?on:quiet)
-  for(let k=0;k<w;k++)dot(c,x+43*(k+.5-w/2),266,16,yes?on:off)
+  word(c,'Add '+(yes?w:0),x,269,55,yes?on:quiet)
  }
  const sum=[4,2,1].map(w=>w&value).join(' + ')
  word(c,binary(value,3)+' = '+sum+' = '+value,576,390,86)
- word(c,'Off adds 0',576,492,51,quiet)
 }
 function letters(c,byte){
  const {ch,len,byte:value,i}=byte
@@ -104,7 +110,7 @@ function paint(c,picture,mode){
   }
  }else{
   const message=mode===1?String(picture):chars.map(x=>x<32||x>126?'·':x===32?'␣':String.fromCharCode(x)).join(' ')
-  word(c,mode===1?'Number':'ASCII letters',842,117,47,quiet)
+  word(c,mode===1?'Number':'ASCII text',842,117,47,quiet)
   for(let k=0;k<16;k++)word(c,(picture>>(15-k))&1,842+(k%8-3.5)*58,213+Math.floor(k/8)*84,74,(picture>>(15-k))&1?on:quiet)
   word(c,message,842,442,90)
  }
@@ -117,6 +123,7 @@ const cacheTexture=(parent,n)=>{
 }
 
 export function create({scene,camera,controls,redraw}){
+ controls.classList.add('bits-controls')
  const board=group(scene)
  const ground=floor(scene)
  board.rotation.x=-Math.PI/2
@@ -191,7 +198,6 @@ export function create({scene,camera,controls,redraw}){
   text.htmlFor=id;text.textContent=label
   range=document.createElement('input')
   range.type='range';range.min=min;range.max=max;range.id=id
-  range.style.cssText='flex:1;min-width:30px;width:auto'
   readout=document.createElement('output')
   readout.htmlFor.add(id)
   range.addEventListener('input',()=>{fn(+range.value);redraw()})
@@ -203,15 +209,17 @@ export function create({scene,camera,controls,redraw}){
   if(i<2){
    const r=row()
    buttons.push(button(r,'',()=>flip(0)))
+   readout=document.createElement('output')
+   r.append(readout)
   }
   if(i===2||i===5){
    slider('bits-count','Switches',1,i===2?3:8,x=>state[i===2?'count3':'count8']=x)
    const r=row()
    for(let b=i===2?2:7;b>=0;b--){
     const btn=button(r,'',()=>flip(b))
-    btn.style.cssText='min-width:0;padding:0;flex:1;max-width:56px'
+    btn.className='bits-digit'
     btn.dataset.index=b
-    btn.setAttribute('aria-label','Flip bit '+(b+1)+' from the right')
+    btn.setAttribute('aria-label','Bit '+(b+1)+' from the right')
     buttons.push(btn)
    }
   }
@@ -227,7 +235,6 @@ export function create({scene,camera,controls,redraw}){
    input.type='text';input.value=state.name;input.id='bits-name'
    input.maxLength=32;input.placeholder='Type a name';input.autocomplete='off';input.spellcheck=false
    input.setAttribute('aria-label','Type a name')
-   input.style.cssText='width:100%;min-width:0;max-width:230px'
    input.addEventListener('input',()=>{
     state.name=input.value
     state.bytes=bytesOf(state.name)
@@ -239,16 +246,15 @@ export function create({scene,camera,controls,redraw}){
   }
   if(i===7){
    const r=row()
-   for(const [k,name] of ['Picture','Number','Letters'].entries()){
+   for(const [k,name] of ['Picture','Number','ASCII'].entries()){
     const btn=button(r,name,()=>{state.mode=k;redraw()})
-    btn.style.paddingInline='10px'
     buttons.push(btn)
    }
    const r2=row()
    const input=document.createElement('input')
    input.type='text';input.inputMode='numeric';input.value=binary(value,16);input.maxLength=16
    input.setAttribute('aria-label','Edit sixteen bits from top left to bottom right')
-   input.style.cssText='font-family:monospace;max-width:192px;min-width:0;width:100%'
+   input.className='bits-picture-input'
    input.addEventListener('input',()=>{
     const clean=input.value.replace(/[^10]/g,'')
     if(input.value!==clean)input.value=clean
@@ -269,18 +275,18 @@ export function create({scene,camera,controls,redraw}){
  function refresh(i,size){
   if(current!==i){mount(i);current=i}
   if(i<2){
-   buttons[0].textContent=value?'Switch off':'Switch on'
-   buttons[0].setAttribute('aria-pressed',!!value)
+   buttons[0].textContent=value?'Turn off':'Turn on'
+   readout.value=value?'Switch is on':'Switch is off'
   }
   if(i===2||i===5){
    range.value=n
-   readout.value=2**n+' patterns'
+   readout.value=n
+   range.setAttribute('aria-valuetext',n+(n===1?' switch, ':' switches, ')+2**n+' patterns')
    buttons.forEach(btn=>{
     const k=+btn.dataset.index
     const lit=(value>>k)&1
     btn.hidden=k>=n
     btn.textContent=lit
-    btn.style.color=lit?on:quiet
     btn.setAttribute('aria-pressed',!!lit)
    })
   }
@@ -290,7 +296,7 @@ export function create({scene,camera,controls,redraw}){
    buttons.forEach((btn,j)=>{
     const w=4>>j
     btn.textContent=w+(value&w?' on':' off')
-    btn.style.color=value&w?on:quiet
+    btn.setAttribute('aria-label','Place worth '+w)
     btn.setAttribute('aria-pressed',!!(value&w))
    })
   }
@@ -303,7 +309,6 @@ export function create({scene,camera,controls,redraw}){
   }
   if(i===7){
    buttons.forEach((btn,k)=>{
-    btn.style.color=state.mode===k?on:ink
     btn.setAttribute('aria-pressed',state.mode===k)
    })
    const input=controls.querySelector('input')
@@ -318,7 +323,7 @@ export function create({scene,camera,controls,redraw}){
   }
  }
 
- function update({i,p,orbit,mobile,reduced,t}){
+ function update({i,p,orbit,mobile,reduced,t,snapshot}){
   const bitCount=i===2?(state.count3??(1+Number(p>.26)+Number(p>.61))):
                  i===5?(state.count8??Math.min(8,3+Math.floor(p*6.2))):0
   n=bitCount||(i<2?1:i<5?3:8)
@@ -330,7 +335,7 @@ export function create({scene,camera,controls,redraw}){
   else if(i===6)value=selected?.byte??0
   else value=state.picture??(p<.18?0x4140:0x4141)
   const size=state.size??Math.round(100-65*ramp(.26,.65,p))
-  refresh(i,size)
+  if(!snapshot)refresh(i,size)
   const lensZoom=i===8&&state.size===null?ramp(.71,1,p):0
   const az=(orbit.x+(reduced?0:9*Math.cos(t*.137)))*Math.PI/180
   const tilt=(17-orbit.y+(reduced?0:7*Math.sin(t*.176)))*Math.PI/180
@@ -358,10 +363,10 @@ export function create({scene,camera,controls,redraw}){
    halo.visible=!!lit
    lever.rotation.x=lit?-.78:.78
    numeral.material.map=i===0?blank:digits[lit]
-   const id=k+'-'+i+'-'+lit
+   const id=k+'-'+i+'-'+n+'-'+lit
    if(unit.userData.id!==id){
     unit.traverse(o=>{
-     if(o.isMesh)o.userData={label:(1<<k)+(lit?' · On':' · Off'),bit:k,pickable:i<6||i===7}
+     if(o.isMesh)o.userData={label:(i<=1?'Switch':weights?'Place worth '+(1<<k):'Bit '+(n-k))+(lit?' · On':' · Off'),bit:k,pickable:i<6||i===7}
     })
     unit.userData.id=id
    }

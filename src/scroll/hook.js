@@ -2,6 +2,7 @@ import * as T from 'three'
 import {group, mesh, mix, ramp} from '../stage.js'
 import {random} from '../views.js'
 import {createSand} from './sand.js'
+import {createProcess} from './hookProcess.js'
 
 const question='What is the capital of France?'
 const width=1.74, height=3.52, glassW=1.636, glassH=3.412, front=.104
@@ -307,6 +308,7 @@ export function create({scene,camera,controls,redraw}){
   const shine=reflection(phone,amount)
   const pixelGlassUpdate=pixelGlass(scene)
   const dust=makeDust(scene)
+  const process=createProcess(redraw)
   let lastBeat=-1
   let draft=null,sent=false,typing=null,magnify=null,shift=null,tilt=null
   let slider,readout
@@ -368,7 +370,11 @@ export function create({scene,camera,controls,redraw}){
     }
     if(i===2)setRange('Magnify',percent,magnify??ramp(.28,.88,p),n=>magnify=n)
     if(i===3)setRange('Glass reflection',percent,shift??.5,n=>shift=n)
-    if(i===4)setRange('Tilt hand',signed,tilt??0,n=>tilt=n,-1,1)
+    if(i===4){
+      process.reset()
+      controls.append(process.panel)
+      setRange('Tilt hand',signed,tilt??0,n=>tilt=n,-1,1)
+    }
   }
   function syncRange(value,format){
     if(!slider||slider===document.activeElement)return
@@ -402,7 +408,8 @@ export function create({scene,camera,controls,redraw}){
     dust.position.copy(phone.position)
     dust.visible=s>3.08&&s<4.02
     dust.material.uniforms.progress.value=1.09*ramp(3.02,3.99,s)
-    sand(s,clock,tilt??(i===4?orbit.x/30:0))
+    const handTilt=tilt??(i===4?orbit.x/30:0)
+    sand(s,clock,handTilt)
 
     const distance=mix(8,6.18,close)
     camera.position.set(0,0,distance)
@@ -441,7 +448,10 @@ export function create({scene,camera,controls,redraw}){
       const frozen=i>=3||(i===2&&close>.12)
       chat.paint(value,send,frozen?0:beatTime,dots,reduced||Math.floor(clock*2)%2===0)
     }
-    if(i===4)syncRange(tilt??0,signed)
+    if(i===4){
+      process.update(p,handTilt,reduced)
+      syncRange(tilt??0,signed)
+    }
     return {metres:mix(.044,.0007,ramp(4.28,4.93,s)),distance,animate:!reduced}
   }
   return {update,reset,pick}
