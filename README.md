@@ -12,6 +12,12 @@ What happens when you ask ChatGPT a question? Start with a phone rising from the
 
 Scroll or swipe vertically. Native page scrolling moves through a pinned 3D stage, and scrolling back reverses the camera. Use the Chapters menu for scene links, or play and scrub from the timeline. Individual scene links use anchors such as [`#beat-02.10`](https://sand-to-silicon.vercel.app/#beat-02.10). Drag the model to turn it, use the on-screen controls to try an experiment, and open Sources for simplifications and further reading.
 
+## R5 review media
+
+The [35.6-second review clip](https://sand-to-silicon.vercel.app/review/slice.mp4) shows the quartz-to-transistor steps, the circuit controls, and the switch, text and pixel examples. Use the live preview to select a manufacturing step, adjust the closed circuit or edit the bits. The chapter changes follow the same timeline when you scroll forward or back.
+
+[Landing](https://sand-to-silicon.vercel.app/review/landing.jpg) · [Quartz process](https://sand-to-silicon.vercel.app/review/quartz.jpg) · [Electricity](https://sand-to-silicon.vercel.app/review/electric.jpg) · [Bits](https://sand-to-silicon.vercel.app/review/bits.jpg) · [Mobile](https://sand-to-silicon.vercel.app/review/mobile.jpg) · [48 fixed views and review results](PROGRESS.md#r5--interactive-review-slice)
+
 ## Run and reproduce the preview
 
 Use Node 22.12+ or Node 24 and a WebGL2 browser. Install Chromium for Playwright if it is unavailable. Build before running the tests or serving the preview.
@@ -29,6 +35,8 @@ With the preview running, use a second terminal to capture all 48 fixed views an
 ```sh
 export ORIGIN=http://localhost:4173
 OUT=test-results/paris node tests/paris-capture.js locks
+OUT=test-results/paris node tests/paris-capture.js stills
+OUT=test-results/paris node tests/paris-capture.js quartz
 OUT=test-results/paris node tests/paris-capture.js clip
 ```
 

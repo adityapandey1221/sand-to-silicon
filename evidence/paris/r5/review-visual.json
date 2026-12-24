@@ -1,0 +1,11 @@
+{
+  "scores": {"lighting": 8.2, "materials": 7.5, "composition": 8.3, "motion": 7.5, "labels": 7.5, "atmosphere": 8.2, "overall": 7.9},
+  "pass": false,
+  "issues": [
+    {"issue": "The circuitry and switch panels are polished, but their repeated toy-like models, simple geometry, and flat hex backdrop lack the detailed industrial realism, varied environments, and sense of scale in the reference renders.", "evidence": ["evidence/paris/r5/locks/02.05-1.jpg", "evidence/paris/r5/locks/03.06-2.jpg", "refs/05_02m25s.jpg", "refs/10_03m55s.jpg", "refs/21_08m25s.jpg"]},
+    {"issue": "Object annotations sometimes sit directly on complex highlights or edges; Pump and Battery overlap their objects, and the final phone's '64 demo switches' spans the outline. Small secondary scale and card text is also less comfortable than the primary copy.", "evidence": ["evidence/paris/r5/locks/02.05-1.jpg", "evidence/paris/r5/locks/03.09-2.jpg", "evidence/paris/r5/locks/01.05-2.jpg"]},
+    {"issue": "The real 10 fps montage shows some blended scene changes with simultaneous headings and objects, temporarily producing ghosted, hard-to-read text (around 2 and 5 seconds). Abrupt changes between nonadjacent lesson segments elsewhere in the montage are editing jumps and are not counted as site transition defects.", "evidence": ["evidence/paris/r5/slice.mp4"]}
+  ],
+  "strengths": ["Strong dark-and-amber art direction, attractive lighting and clear desktop hierarchy", "Readable primary labels and well-composed mobile landing", "Visible state changes and interactive diagrams support the educational narrative"],
+  "scope": "Blind visual review of supplied references, lock contact sheets and selected full-size locks, mobile and landing captures, and the 356-frame 10 fps montage. No source inspection or recapture."
+}

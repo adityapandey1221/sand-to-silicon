@@ -1,0 +1,19 @@
+{
+  "review_scope": "48 lock captures, supplemented by contact sheets; still images only, with no live interaction or source review",
+  "scores_out_of_10": {"the_question": 7.5, "electricity": 8.5, "bits": 8.5, "overall": 8.0},
+  "pass": false,
+  "pass_criterion": "Overall and sections at least 8/10 and no factual errors",
+  "factual_errors": [
+    {"issue": "The 1 mm scale bar is applied to the unchanged full-size hand scene: the hand spans roughly ten bar lengths, implying a hand only about 10 mm long. The preceding capture shows the same hand with a 2 cm bar. The enlarged quartz grain is labeled, but the scale bar does not identify a separate inset, so the scene implies an incorrect physical scale.", "evidence": ["locks/01.05-1.jpg", "locks/01.05-2.jpg"], "recommendation": "Keep a consistent scale for the hand or put the enlarged grain in a clearly separate inset with its own scale."}
+  ],
+  "acceptable_simplifications": [
+    {"issue": "Quartz-to-wafer-to-transistor omits reduction, purification, crystal growth, doping and other steps; the page explicitly says many manufacturing steps are omitted.", "evidence": ["locks/01.05-1.jpg", "locks/01.05-2.jpg"]},
+    {"issue": "Electrons as dots and voltage as a push are introductory models; fixed resistance and the water analogy are reasonable in this circuit context.", "evidence": ["locks/02.04-1.jpg", "locks/02.05-2.jpg", "locks/02.09-1.jpg"]},
+    {"issue": "ASCII 65 for A, 8-bit zero-padded representation, binary place values and the 256 unsigned patterns are correct for the examples shown.", "evidence": ["locks/03.05-2.jpg", "locks/03.06-2.jpg", "locks/03.07-1.jpg"]}
+  ],
+  "other_issues": [
+    {"issue": "The opening question promises how a ChatGPT answer happens, but captured material ends at transistors and does not show networking, data-center computation, model inference or an answer. This is an educational completeness issue, not a factual error.", "evidence": ["locks/01.01-1.jpg", "locks/03.09-2.jpg"]},
+    {"issue": "The target slider shows 5 while the switch bank displays 001 = 1. The word Target may describe an exercise, but the screen supplies no instruction explaining the mismatch; distinguish target from current value.", "evidence": ["locks/03.04-1.jpg", "locks/03.04-2.jpg"]},
+    {"issue": "Most primary teaching text is legible in full-size desktop captures; small captions and dense pattern grids are harder to read. Static frames cannot establish interaction correctness, animations, or accessibility.", "evidence": ["locks/01.05-2.jpg", "locks/03.06-2.jpg"]}
+  ]
+}

@@ -12,33 +12,37 @@ This replaces the earlier storyboard and narration plan. It describes the propos
 
 The first review covers sections 01–03, from 0:00 to 4:47 across 24 scenes and 48 fixed views. Section 02 still starts at 0:58, section 03 at 2:56, and the preview ends at the handoff to section 04 at 4:47. Native vertical scroll advances the pinned stage. The camera follows the same path in reverse, while local animation such as the waiting dots can continue at a fixed timeline position. [Preview routes and capture commands](README.md)
 
-**Opening and freeze.** The hero starts on the submitted question and waiting dots, on a phone above a ridge of sand. As the reader leaves the hero, the preview rewinds the visible question to an empty composer. The next scene types the default question, sends it, and restores the dots. The following scene freezes the chat, magnifies the dots, and uses the screen-to-sand transition to begin the hardware lesson. The hand scene identifies the enlarged quartz grain and follows it to silicon and the switches used to answer the question. The phone displays a local simulation. The answer remains pending for the planned finale.
+**Opening and freeze.** The hero starts on the submitted question and waiting dots, on a phone above a ridge of sand. As the reader leaves the hero, the preview rewinds the visible question to an empty composer. The next scene types the default question, sends it, and restores the dots. The following scene freezes the chat, magnifies the dots, and uses the screen-to-sand transition to begin the hardware lesson. The hand scene identifies the enlarged quartz grain. A selectable Quartz → Silicon wafer → Transistor inset shows extraction and purification, wafer slicing, then patterning and wiring. The diagram condenses a longer process. The phone displays a local simulation. The answer remains pending for the planned finale.
 
-**Electricity and Bits.** The atom model shows the highlighted electron and its attraction to the positive center. The material comparison keeps the copper and glass strips in view together and explains that some electrons drift between the fixed atoms in copper. The circuit and water analogy label their corresponding measurements. The final lock lifts the switch, extinguishes the bulb, and shuts the water valve. Closing the switch restores both flows. The ladder keeps Sand as the physical scale and shows Electricity or Bits as the active lesson. Each new switch splits the previous patterns into an off copy and an on copy, up to a board of 256 patterns. In Bits, the viewer sees place values 1, 2, and 4, then reads the lights as 101 and adds 4 + 0 + 1 to get 5. The next scene uses those places to cross from 011 to 100. The text demo uses the typed name’s bytes and gives the worked ASCII example for A. The pixel grid reads the same bits from left to right, row by row. The last scene compares a bank of 64 demo switches with a labeled phone outline. The switch-size control reports when the bank fits. The ending links tiny silicon transistors to the bits in the opening question and returns to quartz as the starting material.
+**Electricity and Bits.** The atom model highlights an electron and its attraction to the positive center. The copper and glass views distinguish mobile electrons from the fixed atoms. The labeled water and electrical loops pair pressure with voltage and flow rate with current. The live closed-circuit readout shows current from voltage divided by resistance. The switch opens both loops in the comparison, darkens the bulb and brings the electrical current to zero. The slow-motion control separates the spread of the electrical push from charge drift.
+
+The ladder keeps Sand as the physical scale and shows Electricity or Bits as the active lesson. A new leftmost bit splits the old patterns into two groups, reaching 256 patterns after eight choices. The place-value view shows 101 as 4 + 0 + 1 and steps from 011 to 100. The text demo shows A as 01000001 and can inspect each UTF-8 byte in a typed name. The editable 16-bit grid reads left to right and top to bottom. The last scene compares a bank of 64 demonstration switches with a labeled phone outline and reports when the bank fits.
+
+Selected camera handoffs fade in an incoming pose before the scene boundary. The blend follows scroll time in either direction. The runtime uses a cached destination frame during the overlap and respects reduced motion in normal viewing. The published review includes five stills and a 10 fps highlight clip. [Public review media](README.md#r5-review-media) · [R5 evidence and open review findings](PROGRESS.md#r5--interactive-review-slice)
 
 The captions below reflect the rendered preview. The original text-only review still uses its own [caption transcript](evidence/paris/text/captions.txt).
 
 | Scene | Start | On-screen caption |
 | --- | ---: | --- |
-| 01.05 Catch the grains | 0:47 | A grain of quartz contains silicon. We extract and purify that silicon, then build tiny electrical switches from it. |
+| 01.05 Catch the grains | 0:47 | Before you pressed Send, your phone already had tiny switches. They’re built on silicon, an element found in quartz sand. |
 | 02.01 A lamp and a gap | 0:58 | Wires connect the battery to the bulb. Close the switch to complete the loop and light the bulb. |
 | 02.02 Inside matter | 1:12 | Look inside the wire and you’ll find tiny building blocks called atoms. |
 | 02.03 A movable charge | 1:24 | An electron is a tiny particle with negative charge. Charge is what makes it respond to an electric push or pull. |
 | 02.04 Two materials | 1:36 | The dots model electrons. In copper, some drift between atoms while the atoms stay put. In glass, the electrons stay close to their atoms. |
-| 02.05 Give the flow a reason | 1:47 | Think of the water loop as a comparison. A pressure difference drives water. A voltage difference drives charge. The comparison shows what drives each flow. |
-| 02.06 Voltage | 1:59 | Keep the pipe and circuit settings fixed. More water passes a point each second when the pressure difference rises. More charge passes each second when the voltage rises. |
-| 02.07 Current | 2:10 | Voltage is the electric push. Current is how much charge passes a point each second, like the amount of water flowing past a marker. |
-| 02.08 Resistance | 2:21 | Resistance limits current, like a narrow pipe limits water flow. Raise resistance to reduce current. With resistance fixed, a higher voltage moves more charge past a point each second. |
-| 02.09 A fast push | 2:32 | The battery’s push spreads quickly around the loop. The electrons drift slowly, but the ones already at the bulb respond as soon as the push reaches them. |
+| 02.05 Give the flow a reason | 1:47 | A pump creates a pressure difference that drives water. A battery creates voltage, an electric push on charge already in the wires. |
+| 02.06 Voltage | 1:59 | The pipe width and circuit resistance stay fixed. Raise the voltage to increase the current. Raising the pressure difference increases water flow. |
+| 02.07 Current | 2:10 | Current is how much charge passes the marker each second. In the water loop, flow rate tells you how much water passes its marker. |
+| 02.08 Resistance | 2:21 | Keep voltage the same and raise resistance. The current falls, just as less water flows through a narrower pipe. |
+| 02.09 A fast push | 2:32 | The water loop is a comparison for flow. Charge is already in the wires. The electric push spreads quickly, while the electrons drift slowly. |
 | 02.10 Break the loop | 2:44 | Shut the valve and water stops. Open the switch and current stops. Both need an unbroken path all the way around. |
-| 03.01 Agree on two states | 2:56 | A switch can send two messages, on or off. |
-| 03.02 Name one choice | 3:09 | A bit is a choice between zero for off and one for on. |
-| 03.03 Double the patterns | 3:21 | For every pattern, a new switch can be off or on. That makes two copies of every pattern and doubles the total. |
-| 03.04 Count by place | 3:33 | On lets current flow and lights the lamp. Read on as 1 and off as 0. Add only the lit place values. |
+| 03.01 Agree on two states | 2:56 | Close the switch to turn it on. Current flows and the lamp lights. Open the switch to turn it off. |
+| 03.02 Name one choice | 3:09 | A bit has two possible values. Here, we read a dark lamp as 0 and a lit lamp as 1. |
+| 03.03 Double the patterns | 3:21 | Keep the old bits the same. Add a 0 or a 1 on the left of each old pattern. Every old pattern now gives you two. |
+| 03.04 Count by place | 3:33 | Start at 1 on the right and double as you move left. Each 1 adds its place value. Each 0 adds nothing. |
 | 03.05 Cross a boundary | 3:45 | 011 lights 2 and 1, so it means 3. One higher is 100: only the switch worth 4 is lit. |
-| 03.06 Enough for a letter | 3:58 | Each added switch makes two copies of every pattern, one off and one on. Double eight times from one and you get 256 patterns. |
-| 03.07 Give a pattern meaning | 4:11 | The lit places add up to 65. ASCII is an agreed code for text. In that code, 65 means the letter A. |
-| 03.08 Draw with bits | 4:23 | For this picture, 1 makes a square white and 0 makes it dark. Read each row from left to right, starting at the top. |
+| 03.06 Eight bits make a byte | 3:58 | Start with one empty pattern and double once per switch. Eight switches give 256 patterns, from all off (0) to all on (255). |
+| 03.07 Give a pattern meaning | 4:11 | The 1s in 01000001 add up to 64 + 1 = 65. ASCII is an agreed code for text. It assigns the number 65 to A. |
+| 03.08 Draw with bits | 4:23 | The same bits can make a picture with a different rule. Here 1 means white and 0 means dark. Read each row left to right, top row first. |
 | 03.09 Run out of room | 4:35 | Even 64 of these switches are too wide. Chips use tiny switches called transistors to work with bits, including the bits that represent your question. |
 
 ## Scene index

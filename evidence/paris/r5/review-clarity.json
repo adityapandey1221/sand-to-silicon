@@ -1,0 +1,39 @@
+{
+  "reviewer": "Simulated 16-year-old beginner with no CS or electrical engineering background; capture-only review",
+  "pass_criterion": "At least 9/10 in every section",
+  "sections": [
+    {
+      "name": "The question / sand to silicon",
+      "score": 8,
+      "teachback": "A phone has tiny switches built on silicon. Silicon is found in quartz sand; factories purify it into wafers, pattern layers into switches and connect them with metal wires.",
+      "prediction": "If I chose the transistor step, I would expect to see that the wafer is patterned into tiny switches and wired together.",
+      "issues": [
+        {"detail": "The opening promises what happens when I ask ChatGPT, but the captured ending returns to the question without explaining how the question reaches computing hardware or how switches produce an answer. I can explain the ingredients, not the promised whole journey.", "evidence": ["locks/01.01-1.jpg", "locks/03.09-2.jpg"]},
+        {"detail": "The jump from magnified phone dots to sand and the heading 'An empty ladder' do not explain what the dots represent or why the lesson changes scale. 'Let's build those switches from sand' helps, but the causal bridge is abrupt.", "evidence": ["locks/01.03-2.jpg", "locks/01.04-1.jpg", "locks/01.04-2.jpg"]}
+      ]
+    },
+    {
+      "name": "Electricity",
+      "score": 8.5,
+      "teachback": "A battery pushes charge already in a closed wire loop. Current is charge passing a point each second. More voltage raises current when resistance stays fixed; more resistance lowers it when voltage stays fixed. Opening the loop stops current.",
+      "prediction": "With a closed loop at the same voltage, raising resistance should reduce the current and make the bulb dimmer; opening the switch should stop current.",
+      "issues": [
+        {"detail": "The formula and V, Ω and A appear together before resistance and current have been introduced. A beginner can copy the numbers without knowing what the units mean; explicitly name volts, ohms and amps when each appears.", "evidence": ["locks/02.05-1.jpg", "locks/02.07-1.jpg", "locks/02.08-1.jpg"]},
+        {"detail": "The electron model shows dots but the explanation moves quickly from atoms to a 'negative charge' and an electric push. I can follow the analogy, but I cannot tell why charge moves or how the bulb gets energy from it.", "evidence": ["locks/02.02-2.jpg", "locks/02.03-1.jpg", "locks/02.05-1.jpg"]}
+      ]
+    },
+    {
+      "name": "Bits",
+      "score": 8.5,
+      "teachback": "A bit has two possible values, 0 and 1. Adding a bit doubles the number of patterns. In binary, places are worth 1, 2, 4 and so on; 101 is 5. Eight bits make a byte, and an agreed code can give a pattern a meaning such as A or pixels.",
+      "prediction": "The three-bit pattern 110 represents 6, and adding one more bit doubles eight possible patterns to sixteen.",
+      "issues": [
+        {"detail": "The 16-pixel picture is paired with an eight-switch bank without explaining which eight of the 16 displayed bits the switches show. That leaves the relationship between the input, grid and switches unclear.", "evidence": ["locks/03.08-1.jpg", "locks/03.08-2.jpg"]},
+        {"detail": "The final slide says chips use transistors to work with bits but does not show how a transistor implements a bit or how those bits help answer the opening question. The connection between the two main stories remains asserted.", "evidence": ["locks/03.09-1.jpg", "locks/03.09-2.jpg"]}
+      ]
+    }
+  ],
+  "legibility": "Selected individual 1200 × 750 frames have readable main text and labels, though the dense 256-pattern array is too small to inspect individually. The mobile landing capture is readable; later mobile sections are not evidenced by the supplied mobile still.",
+  "overall_pass": false,
+  "limitations": "Static captures show selected states, not the live interaction, narration, keyboard behavior or all mobile sections. Predictions are learner expectations, not verified interactions."
+}
