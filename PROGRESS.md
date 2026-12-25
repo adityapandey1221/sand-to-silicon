@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 15 · Neural networks
+
+Move a boundary, measure loss and follow one error back to six dials.
+Visual / accuracy / beginner clarity **7.5/9/8**. [Fixed views](evidence/paris/full/15/sheet.jpg) · [Counters](evidence/paris/full/15/metrics.json) · 48 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 14 · Vectors, matrices and GPUs
 
 Compare directions, work one row by one column and send a tile to parallel workers.
