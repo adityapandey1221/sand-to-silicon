@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 10 · The CPU
+
+Follow the four instruction bytes into the adder and back to the register. Timing is illustrative.
+Visual / accuracy / beginner clarity **7/9/9**. [Fixed views](evidence/paris/full/10/sheet.jpg) · [Counters](evidence/paris/full/10/metrics.json) · 34 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 09 · Memory
 
 Follow one bit through feedback, a clock edge, a register, rows of cells and a cache.
