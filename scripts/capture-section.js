@@ -39,7 +39,7 @@ try {
   const matchChapter = (c, arg) => {
     const a = arg.toLowerCase()
     const num = (c.num ?? String(c.chapter).padStart(2, '0')).toLowerCase()
-    return a === 'all' || a === num || a === num.replace(/^0+/, '') || a === c.name.toLowerCase() || a === String(c.chapter)
+    return a === 'all' || a === num || a === num.replace(/^0+/, '') || a === c.name.toLowerCase()
   }
 
   const selected = chapters.filter(c => matchChapter(c, targetArg))

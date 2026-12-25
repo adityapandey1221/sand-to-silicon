@@ -1,8 +1,6 @@
 // Single ordered section registry for From Sand to Paris.
 // Keeps section ordering, module paths, deep-link aliases, and hero asset paths in one place.
 
-const modules = import.meta.glob('./{hook,electric,bits,wafer,carriers,transistor,logic,adders,memory,cpu,chip,software,tokens,vectors,training,reading,picking,network,finale}.js')
-
 export const SECTIONS = Object.freeze([
   { id: '01', chapter: 1, name: 'hook', module: './hook.js', kind: '3d' },
   { id: '02', chapter: 2, name: 'electricity', module: './electric.js', kind: '3d' },
@@ -36,13 +34,12 @@ export function findSection(query) {
   return SECTIONS.find(s =>
     s.name === key ||
     s.id.toLowerCase() === key ||
-    s.id.toLowerCase().replace(/^0+/, '') === stripped ||
-    String(s.chapter) === stripped
-  )
+    s.id.toLowerCase().replace(/^0+/, '') === stripped
+  ) ?? SECTIONS.find(s => String(s.chapter) === stripped)
 }
 
-export async function loadSectionModule(chapter) {
+export async function loadSectionModule(chapter, loaders) {
   const entry = sectionByChapter(chapter)
-  if (!entry || !modules[entry.module]) throw new Error('Unknown section chapter ' + chapter)
-  return modules[entry.module]()
+  if (!entry || !loaders[entry.module]) throw new Error('Unknown section chapter ' + chapter)
+  return loaders[entry.module]()
 }

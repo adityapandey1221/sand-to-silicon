@@ -96,11 +96,12 @@ const fadeMaterial=new T.ShaderMaterial({
 const fadeTriangle=new T.Mesh(fadeGeometry,fadeMaterial)
 fadeTriangle.frustumCulled=false
 fadeScene.add(fadeTriangle)
+const modules=import.meta.glob('./{hook,electric,bits,wafer,carriers,transistor,logic,adders,memory,cpu,chip,software,tokens,vectors,training,reading,picking,network,finale}.js')
 const entries=new Map(),pending=new Map()
 function load(n){
   if(!pending.has(n)) pending.set(n,(async()=>{
     const loadStart=performance.now()
-    const make=await loadSectionModule(n)
+    const make=await loadSectionModule(n,modules)
     const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.01,150)
     lighting(scene)
     const controls=document.createElement('div')
