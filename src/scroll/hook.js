@@ -40,8 +40,10 @@ function erosion(material,amount){
     shader.fragmentShader='uniform float breakup; varying vec3 localPoint;\n'+shader.fragmentShader
     shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>',`
       #include <clipping_planes_fragment>
-      float grain=fract(sin(dot(floor(localPoint*156.),vec3(12.9898,78.233,29.137)))*43758.5453);
-      if(breakup>.49+.19*localPoint.y+.18*(grain-.5)+.04*localPoint.x)discard;
+      if(breakup>0.){
+        float grain=fract(sin(dot(floor(localPoint*156.),vec3(12.9898,78.233,29.137)))*43758.5453);
+        if(breakup>.49+.19*localPoint.y+.18*(grain-.5)+.04*localPoint.x)discard;
+      }
     `)
   }
   return material
@@ -68,7 +70,7 @@ function chassis(phone,amount){
   }
   mesh(phone,slab(.241,.064,.03,.007,.004),dark,'USB-C port',0,-1.761,0).rotation.x=Math.PI/2
 }
-function conversation(){
+function conversation(amount){
   const canvas=document.createElement('canvas')
   canvas.width=768
   canvas.height=1600
@@ -76,7 +78,7 @@ function conversation(){
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace
   texture.anisotropy=8
-  let previous
+  let previousValue,previousSend,previousDots,previousPulse
   function box(x,y,w,h,r,color){
     ctx.fillStyle=color
     ctx.beginPath()
@@ -117,11 +119,65 @@ function conversation(){
     }
     print(line,x,y,size)
   }
+  // Keep the original canvas rasterization for the moving marks. Only their
+  // opacity and placement change, so those changes need no texture uploads.
+  const marks=document.createElement('canvas')
+  marks.width=marks.height=64
+  const mask=marks.getContext('2d')
+  mask.beginPath()
+  mask.arc(16,16,12,0,Math.PI*2)
+  mask.roundRect(43,5,3,35,1)
+  mask.fill()
+  const masks=new T.CanvasTexture(marks)
+  masks.anisotropy=texture.anisotropy
+  const dotAlpha={value:new T.Vector3()}
+  const caretLeft={value:-64}
+  const material=erosion(new T.MeshBasicMaterial({map:texture,toneMapped:false}),amount)
+  const applyErosion=material.onBeforeCompile
+  material.onBeforeCompile=shader=>{
+    applyErosion(shader)
+    Object.assign(shader.uniforms,{marks:{value:masks},dotAlpha,caretLeft})
+    shader.fragmentShader=`uniform sampler2D marks;
+      uniform vec3 dotAlpha;
+      uniform float caretLeft;
+    `+shader.fragmentShader.replace('#include <map_fragment>',`
+      #include <map_fragment>
+      vec2 screen=vec2(vMapUv.x,1.-vMapUv.y)*vec2(768.,1600.);
+      vec2 dx=dFdx(screen)/64.;
+      vec2 dy=dFdy(screen)/64.;
+      float markAlpha=0.;
+      float markOpacity=1.;
+      vec3 ink=vec3(1.);
+      if(dotAlpha.x>0. && screen.x>323. && screen.x<445. && abs(screen.y-678.)<18.){
+        int dotIndex=int(floor((screen.x-319.5)/43.));
+        vec2 spot=screen-vec2(341.+43.*float(dotIndex),678.)+16.;
+        markAlpha=textureGrad(marks,vec2(spot.x,64.-spot.y)/64.,dx*vec2(1.,-1.),dy*vec2(1.,-1.)).a;
+        markOpacity=dotAlpha[dotIndex];
+      }else if(caretLeft>=0. && abs(screen.x-caretLeft)<7. && abs(screen.y-1386.5)<22.){
+        vec2 spot=screen-vec2(caretLeft,1369.)+vec2(43.,5.);
+        markAlpha=textureGrad(marks,vec2(spot.x,64.-spot.y)/64.,dx*vec2(1.,-1.),dy*vec2(1.,-1.)).a;
+        ink=vec3(238.,238.,241.)/255.;
+      }
+      if(markAlpha>0.){
+        vec3 base=sRGBTransferOETF(diffuseColor).rgb;
+        vec3 painted=sRGBTransferEOTF(vec4(mix(base,ink,markOpacity),1.)).rgb;
+        diffuseColor.rgb=mix(diffuseColor.rgb,painted,markAlpha);
+      }
+    `)
+  }
+  const dotOpacity=phase=>.73+.27*Math.cos(phase)**2
   function paint(value,send,time,dots,caret){
-    const pulse=dots?Math.round(time*20):0
-    const key=JSON.stringify([value,send,pulse,dots,caret])
-    if(key===previous)return
-    previous=key
+    const pulse=dots?Math.round(time*20)*.3:null
+    if(pulse!==previousPulse){
+      previousPulse=pulse
+      if(dots)dotAlpha.value.set(dotOpacity(pulse),dotOpacity(pulse-.7),dotOpacity(pulse-1.4))
+      else dotAlpha.value.set(0,0,0)
+    }
+    caretLeft.value=caret&&!send?(value?Math.min(599,70+value.length*15):104):-64
+    if(value===previousValue&&send===previousSend&&dots===previousDots)return
+    previousValue=value
+    previousSend=send
+    previousDots=dots
     const tint=ctx.createLinearGradient(0,0,768,1550)
     tint.addColorStop(0,'#202124')
     tint.addColorStop(.6,'#171819')
@@ -167,15 +223,10 @@ function conversation(){
         })
       }
       ctx.restore()
-      for(let i=0;i<3;i++){
-        const alpha=.73+.27*Math.cos(pulse*.3-i*.7)**2
-        circle(341+i*43,678,12,`rgba(255,255,255,${alpha})`)
-      }
     }
     box(40,1334,688,107,53,'#292a2c')
     if(!send&&value)lines(value,69,1378,510,32,36)
     else print('Message',121,1399,34,500,'#a9a9ad')
-    if(caret&&!send)box(value?Math.min(599,70+value.length*15):104,1369,3,35,1,'#eeeef1')
     if(send||!value)stroke('#cbd0cf',3.5,()=>{
       ctx.moveTo(68,1387);ctx.lineTo(93,1387)
       ctx.moveTo(80.5,1374);ctx.lineTo(80.5,1400)
@@ -188,7 +239,7 @@ function conversation(){
     box(264,1563,240,8,4,'#f1f1f2')
     texture.needsUpdate=true
   }
-  return {texture,paint}
+  return {material,paint}
 }
 function reflection(phone,amount){
   const uniforms={shift:{value:0},dissolve:amount}
@@ -203,8 +254,10 @@ function reflection(phone,amount){
     fragmentShader:`
       uniform float shift,dissolve; varying vec2 uvHere; varying vec3 local;
       void main(){
-        float grit=fract(sin(dot(floor(local*156.),vec3(12.9898,78.233,29.137)))*43758.5453);
-        if(dissolve>.49+.19*local.y+.18*(grit-.5)+.04*local.x)discard;
+        if(dissolve>0.){
+          float grit=fract(sin(dot(floor(local*156.),vec3(12.9898,78.233,29.137)))*43758.5453);
+          if(dissolve>.49+.19*local.y+.18*(grit-.5)+.04*local.x)discard;
+        }
         float line=uvHere.x+.86*uvHere.y+shift;
         float soft=.075*smoothstep(.91,1.2,line);
         float stripe=.065*exp(-pow((line-1.34)*14.,2.));
@@ -301,10 +354,8 @@ export function create({scene,camera,controls,redraw}){
   const phone=group(scene,'Titanium phone')
   const amount={value:0}
   chassis(phone,amount)
-  const chat=conversation()
-  const screen=mesh(phone,face(glassW,glassH,.17),erosion(new T.MeshBasicMaterial({
-    map:chat.texture,toneMapped:false
-  }),amount),'Conversation',0,0,front)
+  const chat=conversation(amount)
+  const screen=mesh(phone,face(glassW,glassH,.17),chat.material,'Conversation',0,0,front)
   const shine=reflection(phone,amount)
   const pixelGlassUpdate=pixelGlass(scene)
   const dust=makeDust(scene)

@@ -90,6 +90,7 @@ function cascade(root,rand){
   const grains=new T.InstancedMesh(geom,mat,n),o=new T.Object3D(),color=new T.Color()
   grains.frustumCulled=false
   grains.name='A handful of sand'
+  let settledAt=0
   for(let i=0;i<n;i++){
     const a=rand()*Math.PI*2,r=(.695+(rand()**18)*.135)*Math.sqrt(rand())
     const x=r*Math.cos(a)*1.16,z=r*Math.sin(a)*.876
@@ -97,6 +98,7 @@ function cascade(root,rand){
     end.set([x-.067,Math.max(.014+.021*rand()+.06*z*z,height),z],i*3)
     positions.set([.44*(rand()-.54)-.48,3.6+rand()*1.97,.54*(rand()-.5)-1.77],i*3)
     random.set([rand()*.96+.14*r,.55+.14*rand(),rand()*.111],i*3)
+    settledAt=Math.max(settledAt,3.17+random[i*3]*.69+1.25*random[i*3+1])
     const size=.009+rand()*.018
     o.scale.set(size,size*.71,size*1.08)
     o.rotation.set(rand()*3,rand()*3,rand()*3)
@@ -107,10 +109,14 @@ function cascade(root,rand){
   }
   root.add(grains)
   const core=mesh(root,new T.ConeGeometry(.689,.459,40),new T.MeshStandardMaterial({color:0x653411,roughness:.88}),'Sand',-.067,.29,0)
+  let lastTime
   return s=>{
     const fill=ramp(3.84,4.47,s)
     core.scale.setScalar(.001+fill)
     core.position.y=.195*fill
+    s=Math.min(s,settledAt)
+    if(s===lastTime)return
+    lastTime=s
     const output=grains.instanceMatrix.array
     for(let i=0;i<n;i++){
       const n3=i*3,j=i*16

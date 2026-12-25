@@ -1,5 +1,6 @@
 import {makeHand} from './sandHand.js'
 import * as T from 'three'
+import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js'
 import {group,mesh,mix,ramp} from '../stage.js'
 import {random} from '../views.js'
 
@@ -76,16 +77,19 @@ function dune(g,rand){
     `})
   const ridge=mesh(g,field,mat,'Quartz sand')
   ridge.renderOrder=-4
-  const grains=new T.InstancedMesh(new T.IcosahedronGeometry(1),new T.ShaderMaterial({
+  // The fragment shader derives flat normals from position. Share the twelve
+  // positions across the twenty faces without changing their shape or winding.
+  const facets=new T.IcosahedronGeometry(1)
+  facets.deleteAttribute('normal')
+  facets.deleteAttribute('uv')
+  const grains=new T.InstancedMesh(mergeVertices(facets),new T.ShaderMaterial({
     uniforms,transparent:true,
     vertexShader:`
       varying vec3 P;
-      varying vec3 N;
       varying vec3 tint;
       void main(){
         tint=instanceColor;
         P=(instanceMatrix*vec4(position,1.)).xyz;
-        N=normalize(mat3(instanceMatrix)*normal);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(P,1.);
       }`,
     fragmentShader:sandLight+`
