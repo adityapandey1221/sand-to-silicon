@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 04 · Sand to wafer
+
+From selected quartz through gas purification, crystal growth, slicing and polishing. Clarified what boils and how it separates.
+Visual / accuracy / beginner clarity **8/8/9**. [Fixed views](evidence/paris/full/04/sheet.jpg) · [Counters](evidence/paris/full/04/metrics.json) · 30 desktop and phone captures. WebGL peaks 77 calls and 281,066 triangles.
+
 The shared timeline includes 211 scenes and 449 camera locks from DESIGN.md. The publication cursor advances in section order. The same stage hosts 3D models and a transparent drawing surface. No second scroll controller is involved.
 
 ## Archive · R6 and earlier
