@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 18 · The finale
+
+Six minutes and six seconds of prediction stops, hardware descent, computed reply and return to the original grains.
+Visual / accuracy / beginner clarity **7/9/9**. [Fixed views](evidence/paris/full/18/sheet.jpg) · [Counters](evidence/paris/full/18/metrics.json) · 71 desktop and phone captures. WebGL peaks 36 calls and 182,756 triangles.
+
 ### 17 · The data center
 
 Travel along a fiber into racks and an eight-accelerator server. The equipment and path are examples.
