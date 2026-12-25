@@ -56,6 +56,25 @@ test('Paris scroll story chapters, controls and benchmark',async()=>{
    const metrics=await page.evaluate(()=>window.paris.metrics)
    assert(metrics.calls>0 && metrics.triangles>0,`Expected rendered geometry after seeking ${id}`)
   }
+  const fade=await page.evaluate(async()=>{
+   const gl=document.querySelector('#model').getContext('webgl2')
+   const copy=gl.copyTexSubImage2D
+   let copies=0
+   gl.copyTexSubImage2D=function(...args){copies++;return copy.apply(this,args)}
+   const sample=async t=>{
+    const before=copies
+    await window.paris.seek(t)
+    return {copies:copies-before,calls:window.paris.metrics.calls}
+   }
+   const end=window.paris.beats.find(b=>b.id==='03.08').start
+   try{
+    return {before:await sample(end-1.55),first:await sample(end-1.5),middle:await sample(end-.75),
+      end:await sample(end),reverse:await sample(end-.75)}
+   }finally{gl.copyTexSubImage2D=copy}
+  })
+  assert.deepEqual(Object.values(fade).map(f=>f.copies),[0,1,0,0,1])
+  assert.equal(fade.middle.calls,fade.before.calls+1,'The cached fade adds one fullscreen draw')
+  assert.equal(fade.first.calls,fade.reverse.calls)
   await page.evaluate(()=>window.paris.seek(0))
   await page.waitForFunction(()=>document.querySelector('#chapterNo').textContent==='01')
   assert.deepEqual(errors,[])

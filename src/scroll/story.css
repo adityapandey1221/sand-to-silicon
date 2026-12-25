@@ -14,10 +14,9 @@ main{position:relative}
 #pages{position:relative;margin-top:-100svh;padding-bottom:100svh;pointer-events:none}
 #pages span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 58% at 68% 56%,#34445b 0%,#192433 40%,#0b111a 77%,#070b11);opacity:var(--intro-opacity,0);pointer-events:none}
-#model,#overlap,.vignette{position:absolute;inset:0;width:100%;height:100%}
+#model,.vignette{position:absolute;inset:0;width:100%;height:100%}
 #model{touch-action:pan-y;cursor:grab}
 #model:active{cursor:grabbing}
-#overlap{background:var(--backdrop);pointer-events:none}
 .vignette{pointer-events:none;background:linear-gradient(90deg,#070b11f7,#070b11ad 29%,transparent 52%),linear-gradient(#05080d55,transparent 17%,transparent 76%,#06090fd9 97%)}
 header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
 header{top:4.2%;font:600 14px 'Manrope Variable',sans-serif}

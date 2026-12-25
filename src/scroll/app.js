@@ -38,7 +38,6 @@ const logo=`<svg width="42" height="34" viewBox="0 0 42 34" fill="none" aria-hid
 document.body.innerHTML=`<main>
   <div id="stage">
   <canvas id="model" aria-label="Interactive 3D scene. Drag horizontally to turn it."></canvas>
-  <canvas id="overlap" aria-hidden="true" width="0" height="0" hidden></canvas>
   <div class="vignette"></div>
   <header>
     <a class="brand" href="#hook">${logo} Sand to Silicon</a>
@@ -72,11 +71,26 @@ document.body.innerHTML=`<main>
 </main>`
 createIcons({icons:{BookOpen,Maximize,Minimize,ArrowDown,ArrowRight,ArrowLeft,X,RotateCcw,Play,Pause,List,ChevronRight,Layers,MoveHorizontal}})
 for(const [key,value] of Object.entries(colors))document.documentElement.style.setProperty('--'+key,'#'+value.toString(16).padStart(6,'0'))
-const canvas=$('#model'),overlap=$('#overlap'),stage=$('#stage'),modal=$('dialog'),panel=$('#panel'),loading=$('#loading')
-const composite=overlap.getContext('2d',{alpha:true})
+const canvas=$('#model'),stage=$('#stage'),modal=$('dialog'),panel=$('#panel'),loading=$('#loading')
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:q.get('preset')!=='fast',powerPreference:'high-performance'})
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.info.autoReset=false
+const fadeScene=new T.Scene(),fadeCamera=new T.Camera()
+const fadeGeometry=new T.BufferGeometry()
+fadeGeometry.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3))
+const fadeMaterial=new T.ShaderMaterial({
+  uniforms:{incoming:{value:null}},
+  vertexShader:`varying vec2 uvFrame;
+    void main(){uvFrame=position.xy*.5+.5;gl_Position=vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D incoming;
+    varying vec2 uvFrame;
+    void main(){gl_FragColor=texture2D(incoming,uvFrame);}`,
+  transparent:true,depthTest:false,depthWrite:false,toneMapped:false,
+  blending:T.CustomBlending,blendSrc:T.ConstantAlphaFactor,blendDst:T.OneMinusConstantAlphaFactor
+})
+const fadeTriangle=new T.Mesh(fadeGeometry,fadeMaterial)
+fadeTriangle.frustumCulled=false
+fadeScene.add(fadeTriangle)
 const modules=import.meta.glob(['./hook.js','./electric.js','./bits.js'])
 const entries=new Map(),pending=new Map()
 function load(n){
@@ -102,18 +116,19 @@ function load(n){
 }
 let mobile=false,w=0,h=0,span=0,at=0,target=0,expectedScroll=scrollY,current
 let playing=false,raf=0,last=0,idle=0,requestId=0,scrolling=false
-let cachedCut,peakOverlapBytes=0
+let cachedCut,fadeTexture
 let orbit={x:0,y:0}
 const segments=[...document.querySelectorAll('#segments i')]
 const dots=[...document.querySelectorAll('#ladder i')]
 const quartzLabel=$('#quartz-label'),labelPosition=new T.Vector3()
 function resize(){
-  releaseOverlap()
+  cachedCut=undefined
   w=stage.clientWidth;h=stage.clientHeight
   mobile=w/h<1.04
   stage.classList.toggle('compact',mobile)
   const ratio=scale*(bench?1:Math.min(devicePixelRatio,2))
   renderer.setSize(Math.round((bench?2940:w)*ratio),Math.round((bench?1666:h)*ratio),false)
+  if(fadeTexture&&(fadeTexture.image.width!==canvas.width||fadeTexture.image.height!==canvas.height))disposeFadeTexture()
   span=document.documentElement.scrollHeight-innerHeight
 }
 function copy(state){
@@ -150,31 +165,31 @@ function prepare(entry,state,time,reduced,snapshot=false){
   camera.updateProjectionMatrix()
   return info
 }
-function releaseOverlap(){
-  if(!cachedCut)return
+function disposeFadeTexture(){
   cachedCut=undefined
-  overlap.hidden=true
-  overlap.width=0
-  overlap.height=0
+  fadeTexture?.dispose()
+  fadeTexture=undefined
+  fadeMaterial.uniforms.incoming.value=null
 }
-function blend(seconds,reduced){
-  const cut=overlapAt(seconds),incoming=cut&&entries.get(cut.next.beat.ch)
-  if(!incoming||!composite){releaseOverlap();return}
-  if(cachedCut!==cut){
-    releaseOverlap()
-    const {scene,camera}=incoming
-    prepare(incoming,cut.next,cut.next.time,reduced,true)
-    renderer.render(scene,camera)
-    overlap.width=canvas.width
-    overlap.height=canvas.height
-    // Copy before WebGL's default drawing buffer is cleared. Keep only the
-    // current destination pose, across forward/reverse scroll and direct seeks.
-    composite.drawImage(canvas,0,0)
-    peakOverlapBytes=Math.max(peakOverlapBytes,overlap.width*overlap.height*4)
-    cachedCut=cut
-    overlap.hidden=false
-  }
-  overlap.style.opacity=smooth(seconds,cut.start,cut.end)
+function fadeTextureBytes(){
+  return fadeTexture?fadeTexture.image.width*fadeTexture.image.height*4:0
+}
+function cacheFade(cut,incoming,reduced){
+  fadeTexture??=new T.FramebufferTexture(canvas.width,canvas.height)
+  prepare(incoming,cut.next,cut.next.time,reduced,true)
+  renderer.render(incoming.scene,incoming.camera)
+  // Copy the resolved drawing buffer on the GPU to keep its MSAA and display colors.
+  renderer.copyFramebufferToTexture(fadeTexture)
+  fadeMaterial.uniforms.incoming.value=fadeTexture
+  cachedCut=cut
+}
+function drawFade(opacity){
+  // Both frames are premultiplied RGBA over the same CSS backdrop. Interpolating
+  // all four channels here gives the same result as fading the two composited layers.
+  fadeMaterial.blendAlpha=opacity
+  renderer.autoClear=false
+  renderer.render(fadeScene,fadeCamera)
+  renderer.autoClear=true
 }
 function draw(seconds,time=seconds){
   const state=pose(seconds),{beat,chapter,t,p}=state
@@ -184,9 +199,12 @@ function draw(seconds,time=seconds){
   at=seconds
   const reduced=prefersReducedMotion()
   renderer.info.reset()
-  blend(seconds,reduced)
+  const cut=overlapAt(seconds),incoming=cut&&entries.get(cut.next.beat.ch)
+  if(!incoming)cachedCut=undefined
+  else if(cut!==cachedCut)cacheFade(cut,incoming,reduced)
   const info=prepare(entry,state,time,reduced)
   renderer.render(scene,camera)
+  if(incoming)drawFade(smooth(seconds,cut.start,cut.end))
   quartzLabel.hidden=beat.id!=='01.05'||p<.61||!entry.quartz?.visible
   if(!quartzLabel.hidden){
     entry.quartz.getWorldPosition(labelPosition).project(camera)
@@ -232,7 +250,7 @@ function frame(now){
   }
   if(!raf)last=0
 }
-function redraw(){if(current){releaseOverlap();draw(at,at+idle)}}
+function redraw(){if(current){cachedCut=undefined;draw(at,at+idle)}}
 function moveScroll(value){
   window.scrollTo({top:span*value/total,behavior:'instant'})
   expectedScroll=scrollY
@@ -343,6 +361,7 @@ function wire(){
   })
   addEventListener('resize',()=>{resize();moveScroll(target);redraw()})
   motion.addEventListener('change',redraw)
+  canvas.addEventListener('webglcontextrestored',redraw)
   const ray=new T.Raycaster()
   let down
   function hits(e){
@@ -433,10 +452,10 @@ async function runBench(ch){
       prepare(entry,pose(t),t,false)
       await renderer.compileAsync(scene,camera)
     }
+    if(cuts.some(cut=>cut.end>c.start&&cut.start<c.end))await renderer.compileAsync(fadeScene,fadeCamera)
     const compileMs=performance.now()-start
-    peakOverlapBytes=0
     return {draw:t=>draw(Math.min(c.end===total?total:c.end-.0001,c.start+t)),compileMs,loadMs,
-      textureBytes:()=>textureBytes(scene)+peakOverlapBytes,dispose:releaseOverlap}
+      textureBytes:()=>textureBytes(scene)+fadeTextureBytes(),dispose:disposeFadeTexture}
   },(name,p)=>loading.textContent=name+' · '+Math.round(p*100)+'%',paths)
   loading.hidden=true
   window.paris.results=report
@@ -457,7 +476,7 @@ async function start(){
   const ch=chapters[+q.get('chapter')-1]
   window.paris={beats,chapters,seek:jump,ready:false,get time(){return at},get metrics(){
     const {calls,triangles}=renderer.info.render
-    return {calls,triangles,textureBytes:current?textureBytes(entries.get(current.beat.ch).scene)+overlap.width*overlap.height*4:0}
+    return {calls,triangles,textureBytes:current?textureBytes(entries.get(current.beat.ch).scene)+fadeTextureBytes():0}
   }}
   if(bench){await runBench(ch);return}
   const pos=history.state?.time??anchor(location.hash.slice(1))??ch?.start??(scrollY/span*total||0)
