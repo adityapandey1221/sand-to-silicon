@@ -1004,7 +1004,7 @@
         "X",
         "W"
       ],
-      "caption": "We turn the silicon into a compound we can clean by boiling it and catching the vapor.",
+      "caption": "We turn silicon into a liquid called trichlorosilane. It boils at a different temperature from the impurities, so we can collect it separately.",
       "note": "Conversion → distillation · later. Trichlorosilane example with multiple real separation cuts."
     },
     {
@@ -1022,7 +1022,7 @@
         "W",
         "X"
       ],
-      "caption": "When the clean gas hits a hot rod, solid silicon builds up on it.",
+      "caption": "At a hot rod, the clean gas reacts with hydrogen and leaves a layer of silicon behind.",
       "note": "Deposition · hours later, illustrative. Siemens route with by-products omitted."
     },
     {
@@ -1256,7 +1256,7 @@
         "X",
         "H"
       ],
-      "caption": "As electrons and holes spread, they leave charged atoms behind that pull them back.",
+      "caption": "As electrons and holes spread out, charged atoms stay behind. Their pull balances the flow, so just as much charge crosses back.",
       "note": "One PN junction at equilibrium. The field points from N to P and net current vanishes."
     },
     {
@@ -1400,7 +1400,7 @@
         "H",
         "C"
       ],
-      "caption": "The other kind turns on when the gate voltage drops far enough below the source.",
+      "caption": "This second kind of switch moves holes. It opens when its gate is low enough compared with its source.",
       "note": "P-channel MOSFET with appropriate body connection. Compare gate-to-source voltages."
     },
     {
@@ -1580,7 +1580,7 @@
         "F",
         "F"
       ],
-      "caption": "We can build NOT, AND and OR from NAND gates alone.",
+      "caption": "With two ones, NAND gives zero. Flip that zero with NOT and you get one, just like AND.",
       "note": "Check all input rows. For OR invert both inputs before NAND. No combinational loops."
     },
     {
@@ -1762,7 +1762,7 @@
         "C",
         "F"
       ],
-      "caption": "The adder shows eight only until we take away the five.",
+      "caption": "Take away the five and the adder shows three. To keep eight, we need somewhere to save it.",
       "note": "The outline is a comparison in the viewer. The circuit has no stored history."
     },
     {
@@ -1780,7 +1780,7 @@
         "F",
         "F"
       ],
-      "caption": "Feed the answer from each gate back into the other and the pair can hold a bit.",
+      "caption": "A one from the first gate keeps the second gate at zero. That zero helps the first gate stay at one.",
       "note": "Cross-coupled active-high NOR pair. Label Q and its opposite at the outputs."
     },
     {
@@ -1798,7 +1798,7 @@
         "F",
         "H"
       ],
-      "caption": "This loop, called a latch, remembers a one even after we let go.",
+      "caption": "Press Set, then let go. The gates keep each other in the same state. This loop is a latch.",
       "note": "Feedback is stable while powered. The tracer follows dependence and never suggests a circulating clock. Block simultaneous Set and Reset."
     },
     {
@@ -1816,7 +1816,7 @@
         "H",
         "F"
       ],
-      "caption": "The latch listens for a new bit only while its enable wire is on.",
+      "caption": "The enable wire acts like a door. While it’s open, the saved bit follows the input. Close it to hold that bit.",
       "note": "Level-sensitive D latch. Suppress transition hazards in the sketch."
     },
     {
@@ -1852,7 +1852,7 @@
         "F",
         "X"
       ],
-      "caption": "This pair of latches, called a flip-flop, saves a bit when the clock goes high.",
+      "caption": "As the clock rises, the first latch shuts and the second opens. Together they save that instant’s bit in a flip-flop.",
       "note": "Show setup and hold windows, possible uncertainty inside them and a small output delay."
     },
     {
@@ -2360,7 +2360,7 @@
         "M",
         "X"
       ],
-      "caption": "Shining light through a stencil to copy its pattern is called photolithography.",
+      "caption": "Here light shines through a stencil to print a pattern. This is one kind of photolithography.",
       "note": "Separate transmissive optical example, simplified projection and positive resist. No claim about IHP exposure tools."
     },
     {
@@ -2378,7 +2378,7 @@
         "X",
         "W"
       ],
-      "caption": "Ordinary lenses soak up extreme ultraviolet light, so this machine uses mirrors to focus it.",
+      "caption": "A different process uses extreme ultraviolet light. Both its stencil and its focusing mirrors reflect the light.",
       "note": "Advanced ASML NXE comparison, 13.5 nm wavelength in vacuum, reflective reticle, fourfold linear reduction. No transmissive EUV lens."
     },
     {
@@ -2396,7 +2396,7 @@
         "W",
         "X"
       ],
-      "caption": "A liquid called developer washes away the spots where light hit this coating.",
+      "caption": "Back at our first tool, a liquid called developer washes away the lit parts of this coating.",
       "note": "Exposure → bake → develop · later. Positive-tone example."
     },
     {
@@ -2650,7 +2650,7 @@
         "H",
         "C"
       ],
-      "caption": "Watch the wire worth one light up as four changes to five.",
+      "caption": "Here’s our 5 + 3 again. The instruction names the two places to read and the place to save eight.",
       "note": "The prior bus value is staged. Register ten already contained five. No new instruction fields appear."
     },
     {
@@ -3014,7 +3014,7 @@
         "P",
         "F"
       ],
-      "caption": "A row and a column meet in each square, where their dot product goes.",
+      "caption": "Multiply down the pairs, then add. For the first square, 1 × 3 plus 2 × 1 gives 5.",
       "note": "Use the exact 2 × 2 example below. Never overwrite either input."
     },
     {
@@ -3284,7 +3284,7 @@
         "F",
         "F"
       ],
-      "caption": "Bending each score lets us build a curved border from many small guesses.",
+      "caption": "Each neuron can favor one side of a line. Mix several smooth yes-or-no guesses and the border can bend around the ring.",
       "note": "Stacking affine maps alone gives another affine map."
     },
     {
@@ -3360,7 +3360,7 @@
         "H",
         "F"
       ],
-      "caption": "We trace the mistake backward to see which way each dial should turn, a step called backpropagation.",
+      "caption": "The guess was too low. We follow each wire back to see which dials would raise it and by how much. That’s backpropagation.",
       "note": "Blame means sensitivity. For the default, the slope of squared loss at the last pre-curve sum is −0.25. Slopes for the two output weights are −0.125 each. Multiplying by the original outgoing weights and the local S-curve slope 0.25 gives −0.0625 for both first-branch weights and +0.0625 for both second-branch weights."
     },
     {
@@ -3614,7 +3614,7 @@
         "F",
         "H"
       ],
-      "caption": "This list of numbers asks for clues and is called a query.",
+      "caption": "The question mark needs clues. Its row makes a list of numbers called a query, like a search request.",
       "note": "Use a two-dimensional analogy before the one-number replay. The table is learned in real models."
     },
     {
@@ -3632,7 +3632,7 @@
         "H",
         "F"
       ],
-      "caption": "A key is the list the query checks for a match.",
+      "caption": "Each word offers a list called a key. In our example the query matches France more strongly than capital.",
       "note": "Scaled dot product. The worked head has width one."
     },
     {
@@ -3650,7 +3650,7 @@
         "F",
         "F"
       ],
-      "caption": "Better matches get a bigger share of the mix, a trick called attention.",
+      "caption": "Of eleven shares, France gets four and capital gets two. This way of sharing the focus is called attention.",
       "note": "Show the score-to-share rule in 16b. These shares cover earlier positions and the current seat. They are separate from next-token chances."
     },
     {
@@ -3668,7 +3668,7 @@
         "F",
         "P"
       ],
-      "caption": "Each piece sends numbers called its value, and its share tells us how much to use.",
+      "caption": "A word’s value is the clue it sends. France sends a 5 here, so we include four elevenths of 5 in the mix.",
       "note": "At seat seven, the weighted sum is [10/11,20/11,0]. Hiding one term leaves all other shares fixed."
     },
     {
@@ -3758,7 +3758,7 @@
         "F",
         "F"
       ],
-      "caption": "We give each choice a pile of counters that grows nearly three times bigger per point.",
+      "caption": "A score of zero makes a pile of one. A score of one makes about 2.72. Each extra point multiplies the pile by 2.72.",
       "note": "Compute exp(score) before rounding. Return to the actual replay scores after the experiment."
     },
     {
@@ -3776,7 +3776,7 @@
         "F",
         "P"
       ],
-      "caption": "Softmax turns each pile into a chance by dividing it by the total across all choices.",
+      "caption": "Divide each pile by the total to get a chance. A pile of 2 out of 10 would mean 20%. This rule is called softmax.",
       "note": "Both strips use the same rule. One splits attention across seats and the other splits chances across choices."
     },
     {
@@ -3920,7 +3920,7 @@
         "H",
         "W"
       ],
-      "caption": "A big model can take more room than your phone has.",
+      "caption": "A model’s weights can take up more memory than your phone has.",
       "note": "Some models run locally. The example uses remote inference."
     },
     {

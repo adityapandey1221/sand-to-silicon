@@ -1,3 +1,4 @@
+import teaching from '../src/scroll/teaching.json' with {type:'json'}
 // Build the public timeline without shipping the private production notes.
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -22,7 +23,7 @@ for(const heading of source.split(/^## (?=\d)/m).slice(4)){
   const [,a,b]=body.match(/`(\d\d:\d\d)–(\d\d:\d\d)`/)
   const views=[],locks=[]
   for(const [,time,v] of body.matchAll(/`(\d\d:\d\d) ([A-Z])`/g)){locks.push(seconds(time));views.push(v)}
-  const caption=plain(body.match(/^> (.+)/m)[1])
+  const caption=teaching[id]??plain(body.match(/^> (.+)/m)[1])
   const note=plain(body.match(/\*\*Accuracy\*\* · (.+)/)[1])
   const predict=body.match(/\*\*Predict\*\* · “(.+?)”/)?.[1]
   assert.equal(seconds(a),beats.at(-1).end,id)

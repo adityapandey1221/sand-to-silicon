@@ -1,0 +1,32 @@
+{
+  "09": {
+    "score": 8,
+    "explain": "Two gates hold each other in a state; an enable controls updates, and paired latches save a bit on a clock edge.",
+    "predict": "Registers will hold values for a CPU.",
+    "fix": "09.05: Show an input changing before and after the edge alongside both latch states; why the captured bit stays fixed is still hard to visualize."
+  },
+  "14": {
+    "score": 8,
+    "explain": "Vectors are lists, dot products combine matching entries, matrices arrange numbers, and GPUs calculate many results together.",
+    "predict": "A model can use these calculations on token data.",
+    "fix": "14.08: Label the source row and column for the shown calculation so I know where each number comes from."
+  },
+  "15": {
+    "score": 8,
+    "explain": "Neurons combine weighted clues; training measures mistakes and adjusts weights, and several neurons can form a curved boundary.",
+    "predict": "The language model will learn to predict text through practice.",
+    "fix": "15.09: Show how two or three individual line decisions combine into a curved boundary; the mixing is still abstract."
+  },
+  "16a": {
+    "score": 8,
+    "explain": "Each token retrieves an embedding; a query compares keys, assigns attention shares, and mixes the values of earlier tokens.",
+    "predict": "The updated last row will help choose the next token.",
+    "fix": "16a.15: Include one other value and add its weighted contribution to France’s so the complete mix is visible."
+  },
+  "16b": {
+    "score": 8,
+    "explain": "The final row scores possible next tokens, softmax turns scores into chances, and each chosen token is fed back for another guess.",
+    "predict": "The resulting reply returns to the phone.",
+    "fix": "16b.04–05: Convert the same two example scores into piles and divide those piles by their total; the current percentage example switches numbers midway."
+  }
+}

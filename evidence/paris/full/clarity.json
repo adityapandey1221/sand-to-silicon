@@ -1,0 +1,98 @@
+{
+  "04": {
+    "score": 9,
+    "explain": "Sand contains silicon stuck to oxygen; we clean it, grow one crystal, slice and polish it into wafers.",
+    "predict": "The wafer will be used to build switches.",
+    "fix": "04.03: Name the compound or say it is a temporary silicon-containing gas; boiling and catching vapor otherwise feels magical."
+  },
+  "05": {
+    "score": 8,
+    "explain": "Pure silicon holds electrons fairly tightly; adding phosphorus or boron changes how charge can move.",
+    "predict": "We can arrange these materials to make a controllable path.",
+    "fix": "05.07: Show which charged atoms remain and why they pull electrons or holes back; the boundary suddenly becomes abstract."
+  },
+  "06": {
+    "score": 8,
+    "explain": "A gate voltage attracts electrons into a channel between source and drain, making a switch without a moving lever.",
+    "predict": "Changing the gate voltage will let switches control one another.",
+    "fix": "06.07: Say explicitly that this other switch uses holes and show how its path forms; the sudden second kind is hard to picture."
+  },
+  "07": {
+    "score": 8,
+    "explain": "Switch arrangements implement yes/no rules; gates take voltage bits in and output a bit.",
+    "predict": "Combining gates can build arithmetic.",
+    "fix": "07.06–07.08: Show one input example through the actual NAND arrangement and explain why adding NOT makes AND; the jump from rules to construction is abrupt."
+  },
+  "08": {
+    "score": 9,
+    "explain": "XOR gives the current digit and AND gives a carry; full adders pass carries left to add bigger numbers.",
+    "predict": "We need somewhere to keep eight when inputs change.",
+    "fix": "08.09: State explicitly that changing or removing an input changes the output, so eight disappears unless saved."
+  },
+  "09": {
+    "score": 7,
+    "explain": "Feedback can hold a bit, clocks control when bits are saved, and many bits can be addressed and stored.",
+    "predict": "A processor will read and write stored values.",
+    "fix": "09.01–09.05: Walk one 0 or 1 through the feedback loop and show enable versus clock edge; I cannot yet see why the loop remembers or why two latches catch an edge."
+  },
+  "10": {
+    "score": 9,
+    "explain": "The CPU fetches an instruction, figures out its job, reads numbers, computes, and writes the result back.",
+    "predict": "A physical chip must be designed to contain these parts.",
+    "fix": "10.10: Show two named instructions overlapping across clock ticks so pipeline does not just sound like vague multitasking."
+  },
+  "11": {
+    "score": 8,
+    "explain": "A design becomes gates and wire paths; a factory repeatedly patterns layers on a wafer, then cuts and packages chips.",
+    "predict": "Software will give the finished CPU instructions.",
+    "fix": "11.10–11.16: Show a single cross-section carried through coat, exposure, wash, etch and doping, labeling what remains; the layers and openings are easy to lose track of."
+  },
+  "12": {
+    "score": 8,
+    "explain": "Readable code becomes CPU instructions, and the operating system shares the computer and sends the message.",
+    "predict": "The message will be broken into pieces the model can process.",
+    "fix": "12.06–12.08: Connect the replay explicitly to the earlier 5 + 3 example and label the carry path; jumping from C to one transistor is disorienting."
+  },
+  "13": {
+    "score": 9,
+    "explain": "Text is split into reusable chunks called tokens, each with an ID; IDs alone do not describe meaning.",
+    "predict": "The model needs numbers that describe relationships between tokens.",
+    "fix": "13.03–13.04: Give one concrete frequent pair that joins and show how it becomes one of the seven tokens."
+  },
+  "14": {
+    "score": 7,
+    "explain": "Vectors are lists of numbers; dot products compare or combine them, matrices collect them, and GPUs do many calculations together.",
+    "predict": "The model will use lots of these calculations to turn token numbers into predictions.",
+    "fix": "14.08: Show the actual row and column, multiply matching entries and add them for one square; I cannot infer which row and column belong together from the sentence alone."
+  },
+  "15": {
+    "score": 7,
+    "explain": "A network makes guesses using weighted clues, measures error, and adjusts weights through training; inference uses the learned weights.",
+    "predict": "A language model can train similarly to predict text.",
+    "fix": "15.09–15.13: Show one small numeric or visual example of neurons combining into a curved border and how an error changes one weight; bending a score and sending blame back feel like leaps."
+  },
+  "16a": {
+    "score": 6,
+    "explain": "Each token ID retrieves learned numbers; attention lets a position mix information from earlier positions using query, key and value.",
+    "predict": "The final updated row can help choose the next token.",
+    "fix": "16a.12–16a.15: Follow one concrete query against two labeled keys, show the resulting shares, then mix their values; the three lists and their distinct jobs blur together."
+  },
+  "16b": {
+    "score": 7,
+    "explain": "Layers update rows, the final row scores possible next tokens, scores become chances, and each chosen token is fed back until stop.",
+    "predict": "The chosen reply travels from the data center back to the phone.",
+    "fix": "16b.04–16b.05: Give two small score values and their counter piles, then divide by the total; the nearly threefold rule and probabilities are hard to picture."
+  },
+  "17": {
+    "score": 9,
+    "explain": "The phone sends the question over a network to a data center where a GPU uses stored model weights, then receives the reply.",
+    "predict": "We will trace the full journey from question to answer.",
+    "fix": "17.01: Specify that model weights take memory space, so room does not sound like physical room for a building."
+  },
+  "18": {
+    "score": 9,
+    "explain": "The question travels to a data center; GPU calculations built from gates and transistors help the trained model choose tokens, and the reply returns.",
+    "predict": "The phone displays the answer Paris.",
+    "fix": "18.15: Explain that copying France is a toy example prediction, not a guaranteed copying mechanism; otherwise it sounds like a special rule inside every model."
+  }
+}

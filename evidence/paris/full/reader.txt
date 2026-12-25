@@ -1,0 +1,267 @@
+The question
+What happens when you ask ChatGPT a question?
+01.01 The question  Follow one question from your phone down to a grain of sand.
+01.02 Press Enter  What is the capital of France?
+01.03 Freeze the dots  The dots mean you’re waiting. On the chips running ChatGPT, electrical signals flip tiny switches as it works out an answer.
+01.04 Rewind to sand  Let’s build those switches from sand.
+01.05 Catch the grains  Before you pressed Send, your phone already had tiny switches. They’re built on silicon, an element found in quartz sand.
+
+Electricity
+What makes a bulb light up?
+02.01 A lamp and a gap  Wires connect the battery to the bulb. Close the switch to complete the loop and light the bulb.
+02.02 Inside matter  Look inside the wire and you’ll find tiny building blocks called atoms.
+02.03 A movable charge  An electron is a tiny particle with negative charge. Charge is what makes it respond to an electric push or pull.
+02.04 Two materials  The dots model electrons. In copper, some drift between atoms while the atoms stay put. In glass, the electrons stay close to their atoms.
+02.05 Give the flow a reason  A pump creates a pressure difference that drives water. A battery creates voltage, an electric push on charge already in the wires.
+02.06 Voltage  The pipe width and circuit resistance stay fixed. Raise the voltage to increase the current. Raising the pressure difference increases water flow.
+02.07 Current  Amps count charge per second. The markers show how much charge or water passes each second.
+02.08 Resistance  Keep voltage the same and raise resistance. The current falls, just as less water flows through a narrower pipe.
+02.09 A fast push  The water loop is a comparison for flow. Charge is already in the wires. The electric push spreads quickly, while the electrons drift slowly.
+02.10 Break the loop  Shut the valve and water stops. Open the switch and current stops. Both need an unbroken path all the way around.
+
+Bits
+How can a switch spell your name?
+03.01 Agree on two states  Close the switch to turn it on. Current flows and the lamp lights. Open the switch to turn it off.
+03.02 Name one choice  A bit has two possible values. Here, we read a dark lamp as 0 and a lit lamp as 1.
+03.03 Double the patterns  Keep the old bits the same. Add a 0 or a 1 on the left of each old pattern. Every old pattern now gives you two.
+03.04 Count by place  Start at 1 on the right and double as you move left. Each 1 adds its place value. Each 0 adds nothing.
+03.05 Cross a boundary  011 lights 2 and 1, so it means 3. One higher is 100: only the switch worth 4 is lit.
+03.06 Eight bits make a byte  Start with one empty pattern and double once per switch. Eight switches give 256 patterns, from all off (0) to all on (255).
+03.07 Give a pattern meaning  The 1s in 01000001 add up to 64 + 1 = 65. ASCII is an agreed code for text. It assigns the number 65 to A.
+03.08 Draw with bits  The picture’s 16 pixels take 16 bits. White is 1 and dark is 0. The eight switches show one byte at a time, here the bottom two rows.
+03.09 Run out of room  Tiny switches called transistors set voltages high for 1 or low for 0. Chips use those bits in the calculations that produce ChatGPT’s answer.
+
+Sand to wafer
+How can we turn rough sand into a smooth home for tiny switches?
+04.01 Pick one grain  Inside this grain of quartz, silicon atoms cling to oxygen atoms.
+04.02 Remove oxygen  In a hot furnace, carbon carries off the oxygen as gas, leaving melted silicon.
+04.03 Separate impurities  We turn the silicon into a compound we can clean by boiling it and catching the vapor.
+04.04 Recover silicon  When the clean gas hits a hot rod, solid silicon builds up on it.
+04.05 One in a billion  At 99.9999999% purity, just one atom in a billion is something other than silicon.
+04.06 Too many seams  Even pure silicon can have seams between crystals that get in the way of moving electrons.
+04.07 Grow one crystal  As we pull up a tiny seed crystal, the cooling silicon copies its pattern.
+04.08 Slice the ingot  Thin wires saw this long crystal, called an ingot, into slices.
+04.09 Repair the cut  We smooth away the saw marks and polish each slice like a mirror.
+04.10 A blank mirror  This shiny disc is a wafer, ready for its first switch.
+
+Semiconductors
+How can we help electricity flow in just the spots we choose?
+05.01 Find the repeating shape  Each silicon atom here shares electrons with four neighbors.
+05.02 Few free carriers  Those bonds hold most electrons in place, so little current flows through pure silicon.
+05.03 Make a deliberate change  Swapping in a few different atoms to change how current flows is called doping.
+05.04 An extra electron  Phosphorus brings an extra electron that can roam, giving us N type silicon.
+05.05 An empty place  Boron brings one fewer electron, leaving a gap called a hole.
+05.06 A hole travels  In this P type silicon, each electron that fills a hole leaves one behind it.
+05.07 Meet at a boundary  As electrons and holes spread, they leave charged atoms behind that pull them back.
+05.08 A path we can control  Silicon is a semiconductor, a material whose flow of current we can tune.
+
+The transistor
+Can we flip a switch without moving a single lever?
+06.01 Remove the lever  A metal lever takes up space and needs time to move.
+06.02 Name the two ends  We want electrons to enter at the source and leave at the drain.
+06.03 Control across a gap  A plate called the gate can tug on electrons through a thin sheet that blocks current.
+06.04 Form a channel  Raise the gate voltage enough and electrons gather into a path called a channel.
+06.05 Make current flow  With a higher voltage at the drain, electrons drift toward it through the channel.
+06.06 Flip by electricity  Lower the gate voltage and this tiny switch, called a transistor, turns off.
+06.07 The other kind  The other kind turns on when the gate voltage drops far enough below the source.
+06.08 Wrap the gate  A FinFET wraps the gate around a thin fin to control the channel on three sides.
+06.09 How small is small?  Each nanometer on this ruler is one billionth of a meter.
+
+Logic gates
+Can we wire up switches to answer a yes or no question?
+07.01 From a device to a symbol  A simple drawing lets us follow the path through lots of switches.
+07.02 Both required  The AND rule means the lamp lights only when both switches close.
+07.03 Either is enough  With two paths, either switch or both can light the lamp under the OR rule.
+07.04 Light becomes voltage  To pass the answer on, we use a high voltage for one and a low voltage for zero.
+07.05 Turn the answer around  A NOT gate flips a zero to one or a one to zero.
+07.06 Both pull down  A NAND gate flips the AND answer, so only two ones give zero.
+07.07 Either pulls down  A NOR gate flips the OR answer, so flipping it again gives us OR.
+07.08 Build a gate from one kind  We can build NOT, AND and OR from NAND gates alone.
+07.09 Exactly one  An XOR gate gives one only when the two bits are different.
+
+Adders
+How can gates add five and three?
+08.01 A job for the switches  Here x is the answer we get when we add a and b.
+08.02 Why carry?  One plus one makes a pair, so write zero in the ones place and carry one to the twos.
+08.03 Find the rules  XOR tells us what to write here and AND tells us what to carry.
+08.04 Half an adder  Together they make a half adder, which adds two bits.
+08.05 A third input  A full adder also takes in a third bit, the carry from the right.
+08.06 Four columns  The carries move left along three wires we’ll call C1, C2 and C3.
+08.07 One change starts it  To turn four into five, we flip just the bit worth one.
+08.08 Follow the carry  C1 lights up at the twos, C2 at the fours, then C3 at the eights, leaving just the eight lit.
+08.09 Where did eight go?  The adder shows eight only until we take away the five.
+
+Memory
+How can we keep eight when the adder moves on?
+09.01 Hold one lamp  Feed the answer from each gate back into the other and the pair can hold a bit.
+09.02 Set and release  This loop, called a latch, remembers a one even after we let go.
+09.03 Choose when to listen  The latch listens for a new bit only while its enable wire is on.
+09.04 Keep a beat  A steady beat called the clock helps all the parts work in step.
+09.05 Catch an edge  This pair of latches, called a flip-flop, saves a bit when the clock goes high.
+09.06 Store the result  A row of flip-flops called a register saves all the bits of eight at once.
+09.07 Which mailbox?  Each row gets a number called its address, like a house on a street.
+09.08 Jump to a row  In random access memory, or RAM, we can jump straight to the row we want.
+09.09 Use less space  This tiny loop holds a bit as long as the power stays on.
+09.10 Pack in more  Dynamic memory saves space by storing charge, but we must top it up as it leaks away.
+09.11 Find a value quickly  A cache keeps copies close by so we can get them faster next time.
+
+The CPU
+What tells the adder which numbers to use and where to put the answer?
+10.01 Give the machine a job  The central processing unit, or CPU, follows a list of steps called instructions.
+10.02 A common rhythm  A fast CPU clock can tick billions of times a second.
+10.03 Choose a job  The arithmetic and logic unit, or ALU, can add numbers or apply rules like AND.
+10.04 Point to the next job  A register called the program counter holds the address of the next instruction.
+10.05 Fetch  The CPU fetches the bits of that instruction from memory.
+10.06 Decode the job  The control unit decodes those bits to find the job and the registers to use.
+10.07 Read before writing  Register eleven holds three and register ten holds five.
+10.08 Execute  The ALU adds three and five while the old five stays in its register.
+10.09 Write back  On the next tick, the CPU writes eight back into register ten.
+10.10 Fill the line  In a pipeline, one instruction can start while another is still finishing.
+10.11 Locate the hardware  Where will all those switches and wires fit on a chip?
+
+Making the chip
+How do we turn a drawing of a CPU into a chip we can hold?
+11.01 Specify a result  First, we spell out what we want each part to do.
+11.02 Write and check  This line of code tells the adder to add two numbers and a carry.
+11.03 Turn rules into gates  A tool turns those rules into a set of wired gates in a step called synthesis.
+11.04 Find room  Finding a spot for each gate on the chip is called placement.
+11.05 Join the pins  Routing finds paths for the wires so signals can reach the next gate in time.
+11.06 Check and hand off  We check the gaps and connections, then save a map called a layout.
+11.07 A real zoom  Here’s a real NAND gate on the map sent to Tiny Tapeout.
+11.08 Lift the layers  A tiny metal link called a via joins wires on different layers.
+11.09 From file to factory  A chip factory, or fab, uses the map to make many chips on one wafer.
+11.10 Lay down a film  Spinning the wafer spreads a thin coat of resist, a material that changes in light.
+11.11 Print a pattern  Shining light through a stencil to copy its pattern is called photolithography.
+11.12 A different way to focus  Ordinary lenses soak up extreme ultraviolet light, so this machine uses mirrors to focus it.
+11.13 Reveal the openings  A liquid called developer washes away the spots where light hit this coating.
+11.14 Remove material  Etching cuts into the layer below through those openings.
+11.15 Choose the conducting areas  Now we can add atoms in just the spots where we want to change how current flows.
+11.16 Make a switch  It takes several patterns lined up just right to make one transistor.
+11.17 Connect many switches  Copper fills the grooves to link switches while the walls keep the wires apart.
+11.18 Read the wheel  With each trip around the wheel, a new pattern helps build up the chip.
+11.19 Test and cut  We test the chips, then saw the wafer into small pieces called dies.
+11.20 Get a connection out  A package protects the die and links its tiny wires to bigger pins.
+11.21 Reach the board  We solder the package to a circuit board that links it to power and other chips.
+
+Software
+How can we tell the CPU to add without writing a long string of bits?
+12.01 Hard to read  One wrong bit can send our answer to the wrong register.
+12.02 Give bits names  Assembly lets us write short names like ADD in place of bit patterns.
+12.03 Four ways to read plus  In both Python and C, we can write the same simple plus sign.
+12.04 Compile one function  A compiler turns our line of C into instructions this CPU can run.
+12.05 Make it runnable  A linker joins the pieces of our program and a loader puts it in memory.
+12.06 Replay the exact line  Watch the wire worth one light up as four changes to five.
+12.07 Enter the carry transistor  That switch pulls the NAND wire low, so the NOT gate turns on the first carry.
+12.08 Return to x  Once the carries settle, a clock tick saves eight as x.
+12.09 Share the computer  The operating system gives each app a turn on the CPU.
+12.10 Keep work separate  It also keeps each app’s private memory out of reach of the others.
+12.11 Send the message  Your chat app asks the operating system to send your words over the network.
+
+Text as numbers
+How can the computer break your question into pieces it can use again?
+13.01 Bring back the question  Each letter in this question fits into eight bits, just like the letter A.
+13.02 Try two extremes  Letters make long lists and a list of whole words can miss new spellings.
+13.03 Learn reusable pieces  A computer can learn useful chunks by joining pairs it sees together often.
+13.04 Use the real splitter  This tool splits our question into seven chunks called tokens.
+13.05 Numbers on drawers  Each token gets a number called its ID, like a label on a drawer.
+13.06 A space changes the key  Take away the space before France and we get a different ID.
+13.07 What is missing?  Two IDs can sit side by side even when their words mean very different things.
+
+Vectors, matrices and GPUs
+If an ID is just a name tag, how can we compare what things are like?
+14.01 Two clues  For a color, we could measure how red it is and how bright it is.
+14.02 Draw an arrow  These two numbers form a list called a vector, drawn here as an arrow.
+14.03 Compare directions  Arrows pointing the same way show the same mix of red and brightness in our example.
+14.04 Make a product with the adder  To multiply two by three, our adder can add three copies of two.
+14.05 Multiply and add  Multiply matching numbers and add them to get one score called a dot product.
+14.06 Which way?  For arrows of the same length, a bigger dot product means a closer match in direction.
+14.07 From one row to a table  A grid of numbers in rows and columns is called a matrix.
+14.08 Make one answer square  A row and a column meet in each square, where their dot product goes.
+14.09 Multiply the whole table  Each square can get its answer without waiting for the other squares.
+14.10 Race the same work  A graphics processing unit, or GPU, can work on many squares at once.
+14.11 Inside the package  Inside a GPU, thousands of tiny parts can do math side by side.
+14.12 Keep a group busy  If workers share one set of orders, some must wait while others take a different path.
+14.13 Take a tile  A tensor core can multiply and add a whole block of numbers as one job.
+14.14 Feed the workers  Keeping numbers close lets the GPU spend less time waiting for them to arrive.
+
+Neural networks
+How can a machine learn from a mistake?
+15.01 Guess the color  Can you guess the hidden color from where the dot sits?
+15.02 Give a clue more say  A weight is a dial that sets how much one clue counts.
+15.03 Move the line  This extra number, the bias, moves the line between red and blue.
+15.04 Make a guess  A neuron adds up the weighted clues, then bends that score into a guess.
+15.05 How far off?  The size of this square measures our mistake, or loss.
+15.06 Which way?  A small turn shows which way might cut the loss.
+15.07 Practice  Changing the dials as we learn from mistakes is called training.
+15.08 Find the limit  No straight line can cut the middle away from the ring.
+15.09 Why bend the line?  Bending each score lets us build a curved border from many small guesses.
+15.10 Join small guesses  A neural network joins small guesses to solve a harder problem.
+15.11 One row at a time  A group of neurons working side by side makes one layer.
+15.12 Trace one wrong guess  When we guess too little blue, which dials could help us fix it?
+15.13 Send the blame back  We trace the mistake backward to see which way each dial should turn, a step called backpropagation.
+15.14 Make the fix  Turning all six dials a little brings our guess closer to blue and cuts the loss.
+15.15 Freeze the dials  Using the trained network to make a fresh guess is called inference.
+
+How a model reads
+How can a model tell which words matter here?
+16a.01 Fill the gap  A language model learns to guess the next piece of text.
+16a.02 Practice on text  A bad guess can change lots of weights here too.
+16a.03 Long before you ask  A big model can practice billions of times before you use it.
+16a.04 Find a drawer  The ID tells us which drawer to open.
+16a.05 Teach the drawer  Practice also tunes the numbers inside each drawer.
+16a.06 Name the row  The row a model learns for a token is its embedding.
+16a.07 Same word, new clue  “Capital” starts with the same numbers in “capital city” and “capital letter.”
+16a.08 Keep the order  The order of the pieces matters too.
+16a.09 Which words help?  Some words give us better clues than others.
+16a.10 A map made by hand  Here the same move takes us from each country to its capital.
+16a.11 Block a peek  Each piece can look back, but it can’t look ahead.
+16a.12 Ask for a clue  This list of numbers asks for clues and is called a query.
+16a.13 Check the match  A key is the list the query checks for a match.
+16a.14 Give each clue a share  Better matches get a bigger share of the mix, a trick called attention.
+16a.15 Send the clues  Each piece sends numbers called its value, and its share tells us how much to use.
+16a.16 Finish one layer  One layer mixes clues, then uses them to update each row.
+
+How it picks a word
+How do all those rows turn into the word “Paris”?
+16b.01 Stack the layers  A transformer stacks layers so each can build on earlier clues.
+16b.02 List the choices  The list of pieces the model can pick from is its vocabulary.
+16b.03 Give each choice a score  The last row helps give each possible next piece a score called a logit.
+16b.04 Make scores into piles  We give each choice a pile of counters that grows nearly three times bigger per point.
+16b.05 Turn piles into chances  Softmax turns each pile into a chance by dividing it by the total across all choices.
+16b.06 Make the first pick  Our toy model always picks the piece with the biggest chance.
+16b.07 Use the pick again  Each pick joins the text used to make the next guess.
+16b.08 Look back now  This time “capital” can look back at “France.”
+16b.09 Bring the country across  The country in the question helps fill the gap after “of.”
+16b.10 Count the clues  With “France” in both the question and the reply, the model now has two clues for Paris.
+16b.11 Which city wins?  In this toy example, Paris wins with about a fifty-five percent chance.
+16b.12 Know when to stop  A stop signal ends the reply without adding any letters.
+
+The data center
+Where can a model too big for your phone fit?
+17.01 Too big for the phone  A big model can take more room than your phone has.
+17.02 Leave the phone  Your phone sends the bits of your question to your Wi-Fi box by radio.
+17.03 Ride the light  Light can carry those bits through glass for much of the trip.
+17.04 Find the building  This building full of computers is called a data center.
+17.05 Find the model  The model’s weights stay in GPU memory while the GPU works on your question.
+17.06 Send the reply home  The reply travels back to your screen in small chunks.
+
+The finale
+What happened in the instant after you pressed Enter?
+18.01 Back at the phone  Our chips are built and our model has had its practice.
+18.02 Leave the screen What leaves your phone? Your phone sends the question in bits, and light carries them most of the way.
+18.03 Reach the building Where is the light headed? The light carries your question to a data center.
+18.04 Choose a rack What’s in a rack? Each of these tall racks holds many computers.
+18.05 Find a server What did the computer split up? A computer splits your question into seven pieces.
+18.06 Open the GPU What’s waiting in memory? The model’s weights are waiting in the GPU’s memory.
+18.07 Enter the chip What sits under the lid? Under the lid is a chip with lots of parts that work side by side.
+18.08 Meet a tile Which two moves do you remember? Here the chip multiplies and adds whole blocks of numbers.
+18.09 Find the carry What travels left? The carry moves left, all the way from the ones to the eights.
+18.10 Follow a wire What makes the next bit change? A gate uses the bits coming in to decide which bit goes out.
+18.11 Reach the switch What opens the path? Raising the gate voltage opens a path for electrons.
+18.12 Keep the result Where can the result wait? A register holds the result so the chip can use it again.
+18.13 Read the question What does an ID find? Each token’s ID finds a row of numbers.
+18.14 Connect the clues Which two clues matter? The last spot can look back at both “capital” and “France.”
+18.15 Start the reply Which country will it copy? Our toy model copies France and the reply now reads “The capital of France is”.
+18.16 Let the viewer guess Which city wins? In our toy example, Paris gets the top score.
+18.17 Deliver the answer What does the full reply say? Your phone shows the reply, “The capital of France is Paris.”
+18.18 Return to the hand Where did we start? A grain of sand gave us silicon, and tiny switches helped give us Paris.
