@@ -1,0 +1,284 @@
+{
+  "section": "07",
+  "name": "logic",
+  "title": "Logic gates",
+  "captures": 27,
+  "peakCalls": 0,
+  "peakTriangles": 0,
+  "shaderCompilesAfterLoad": 0,
+  "maxOverflowPx": 0,
+  "errors": 0,
+  "budgetsPass": true,
+  "poses": [
+    {
+      "id": "07.01",
+      "time": 631,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.01",
+      "time": 645,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.02",
+      "time": 648,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.02",
+      "time": 657,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.03",
+      "time": 660,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.03",
+      "time": 670,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.04",
+      "time": 673,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.04",
+      "time": 684,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.05",
+      "time": 687,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.05",
+      "time": 696,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.06",
+      "time": 699,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.06",
+      "time": 708,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.07",
+      "time": 711,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.07",
+      "time": 720,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.08",
+      "time": 723,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.08",
+      "time": 731,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.09",
+      "time": 734,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.09",
+      "time": 743,
+      "mobile": false,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.01",
+      "time": 645,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.02",
+      "time": 657,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.03",
+      "time": 670,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.04",
+      "time": 684,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.05",
+      "time": 696,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.06",
+      "time": 708,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.07",
+      "time": 720,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.08",
+      "time": 731,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    },
+    {
+      "id": "07.09",
+      "time": 743,
+      "mobile": true,
+      "calls": 0,
+      "triangles": 0,
+      "compiled": 0,
+      "textureBytes": 950272,
+      "overflow": 0
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "section": "05",
+  "name": "carriers",
+  "title": "Semiconductors",
+  "captures": 24,
+  "peakCalls": 57,
+  "peakTriangles": 10470,
+  "shaderCompilesAfterLoad": 0,
+  "maxOverflowPx": 0,
+  "errors": 0,
+  "budgetsPass": true,
+  "poses": [
+    {
+      "id": "05.01",
+      "time": 419,
+      "mobile": false,
+      "calls": 4,
+      "triangles": 5314,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.01",
+      "time": 431,
+      "mobile": false,
+      "calls": 19,
+      "triangles": 5312,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.02",
+      "time": 434,
+      "mobile": false,
+      "calls": 35,
+      "triangles": 8800,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.02",
+      "time": 443,
+      "mobile": false,
+      "calls": 36,
+      "triangles": 8854,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.03",
+      "time": 446,
+      "mobile": false,
+      "calls": 18,
+      "triangles": 5310,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.03",
+      "time": 455,
+      "mobile": false,
+      "calls": 21,
+      "triangles": 5710,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.04",
+      "time": 458,
+      "mobile": false,
+      "calls": 34,
+      "triangles": 8798,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.04",
+      "time": 467,
+      "mobile": false,
+      "calls": 51,
+      "triangles": 10470,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.05",
+      "time": 470,
+      "mobile": false,
+      "calls": 18,
+      "triangles": 5310,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.05",
+      "time": 478,
+      "mobile": false,
+      "calls": 19,
+      "triangles": 4970,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.06",
+      "time": 481,
+      "mobile": false,
+      "calls": 29,
+      "triangles": 6700,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.06",
+      "time": 491,
+      "mobile": false,
+      "calls": 29,
+      "triangles": 6700,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.07",
+      "time": 494,
+      "mobile": false,
+      "calls": 25,
+      "triangles": 8834,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.07",
+      "time": 503,
+      "mobile": false,
+      "calls": 57,
+      "triangles": 9378,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.08",
+      "time": 506,
+      "mobile": false,
+      "calls": 18,
+      "triangles": 4560,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.08",
+      "time": 515,
+      "mobile": false,
+      "calls": 18,
+      "triangles": 4560,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.01",
+      "time": 431,
+      "mobile": true,
+      "calls": 19,
+      "triangles": 5312,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.02",
+      "time": 443,
+      "mobile": true,
+      "calls": 36,
+      "triangles": 8854,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.03",
+      "time": 455,
+      "mobile": true,
+      "calls": 21,
+      "triangles": 5710,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.04",
+      "time": 467,
+      "mobile": true,
+      "calls": 51,
+      "triangles": 10470,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.05",
+      "time": 478,
+      "mobile": true,
+      "calls": 19,
+      "triangles": 4970,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.06",
+      "time": 491,
+      "mobile": true,
+      "calls": 29,
+      "triangles": 6700,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.07",
+      "time": 503,
+      "mobile": true,
+      "calls": 57,
+      "triangles": 9378,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    },
+    {
+      "id": "05.08",
+      "time": 515,
+      "mobile": true,
+      "calls": 18,
+      "triangles": 4560,
+      "compiled": 0,
+      "textureBytes": 4571136,
+      "overflow": 0
+    }
+  ]
+}

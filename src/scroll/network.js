@@ -25,7 +25,7 @@ export const captions = {
 
 export function create(ctx) {
   const travel = route(ctx.scene, ctx.camera, false)
-  const hero = createHeroScrub({ baseUrl: '/hero/18', count: 24, ext: 'webp', onReady: ctx.redraw })
+  const hero = createHeroScrub({ baseUrl: '/hero/18', count: 3, ext: 'webp', onReady: ctx.redraw })
   let range, label, button
   const api = diagram(ctx, {
     html: '<label><span></span><input type="range" min="0" max="100"></label><button>Hide weights</button>',

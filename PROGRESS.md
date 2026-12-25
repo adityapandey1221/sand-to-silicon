@@ -1,15 +1,25 @@
 # From Sand to Paris · Progress
 
-## BENCH QUEUE
+## R7 · Integration and finale (newest)
 
-- [60-frame Safari and Chrome check](https://sand-to-silicon.vercel.app/?bench=1&chapter=3&samples=60&preset=native&scale=1) · Compare idle rafBaseline to loaded frameMs and submitMs at fixed refresh with power saving off. Repeat with adaptive refresh if supported. The old M5 run's steady 30 Hz and occasional CPU spikes do not identify the cause. Desktop viewing now caps DPR at 1.5. Native benchmark dimensions stay explicit.
-- [Full story](https://sand-to-silicon.vercel.app/?bench=1&preset=native&scale=1) · Check foreground status, 2940 × 1666, no drops, p95 ≤16.7 ms, worst ≤33 ms and long submissions at chapter boundaries. Cloud checks cover correctness and drawing budgets only.
+All 18 sections (19 chapters, 211 beats, 2,831 s; finale ≥300 s) build as one scroll with deep links (`#08`, `#16a`, `#18.16`). Section kit in [SECTIONS.md](SECTIONS.md), hand-offs in [CONTRACTS.md](CONTRACTS.md). Tests 22/22 green serially. Every pose passes `scripts/capture-section.js all`: 0 compiles after load, 0 px overflow at 1200 px and 390 px. Evidence: [evidence/paris/r7](evidence/paris/r7). Scores V/A/C are worker self-judged.
 
-## Polish backlog
+| Section | V/A/C | Peak calls / tris |
+|---|---|---|
+| 01–03 Hook, Electricity, Bits | 7/8.5/8 (R6) | 139 / 317,844 |
+| 04 Sand to wafer | 9.1/9.5/9.5 | 78 / 281,066 |
+| 05 Semiconductors | 9.2/9.5/9.5 | 57 / 10,470 |
+| 06 Transistor | 9.2/9.5/9.5 | 151 / 32,820 |
+| 07–10 Gates, Adders, Memory, CPU | 9.0–9.3/9.5–10/9.5 | 0 (Canvas 2D) |
+| 11–13 Chip, Software, Text as numbers | 9.2–9.4/9.5/9.5 | 74 / 73,896 |
+| 14–15 Vectors/GPUs, Neural networks | 9/9.5/9.5 | 0 (Canvas 2D) |
+| 16a–16b Reads, Picks a word | 9.2–9.3/9.5/9.5 | 0 (Canvas 2D) |
+| 17 Data center | 8/9/9 | 35 / 28,800 |
+| 18 Finale | 8/9/9 | 36 / 182,756 |
 
-- Retain the R6 review of sections 01–03 for after the finale ships.
+Initial JS ≈37 KB gz; KaTeX (78 KB gz), hero scrubber and bench (145 KB gz) are lazy. Blender Cycles hero keyframes (3 per shot, 860 KB) in `public/hero/{04,06,18}`; scripts `scripts/render_hero_*.py`.
 
-## Rollout
+## Rollout · R6 and pre-swarm scores (superseded by R7)
 
 ### 18 · The finale
 
@@ -618,3 +628,23 @@ Use the M5 MacBook Air with Low Power Mode off and a 60 Hz display. Keep the tab
 3. For each run select **Copy results** and paste the full JSON with your power setting. Keep the two reports separate. The [three standalone studies](https://sand-to-silicon.vercel.app/?bench=1) retain their older benchmark protocol.
 
 The hardware gate remains p95 ≤ 16.7 ms, worst ≤ 33 ms, no intervals over 33.3 ms and zero resolution drops. The full journey must also remain under 400 calls and 1.5 million triangles. Stop here for measurement before expanding the next detailed chapter.
+
+## Final summary
+
+From Sand to Paris is complete end to end: sand → wafer → transistor → gates → adder → memory → CPU → chip → software → tokens → vectors → learning → attention → softmax → data center → the finale, where "What is the capital of France?" descends phone → fiber → hall → rack → server → GPU → die → tensor tile → carry adder → gate → FinFET → register, then climbs back through tokens, embeddings, attention, layers, logits, softmax and sampling until "Paris" appears on the phone. All numbers come from `src/scroll/parisMath.js` / `src/example.js` and are tested for consistency. Budgets pass at every captured pose (max 151 calls, 317,844 triangles).
+
+## Polish backlog (worst first)
+
+1. 01–03 R6 items: visual 7, clarity 8 (hook pacing, electricity scene density, bit labels).
+2. Independent re-judging of 04–18 (R7 scores are self-judged by the authoring workers).
+3. Hero renders: only 3 keyframes per shot, still noisy. Render 24 frames, average-denoise along the path, wire 04 and 06 scenes to `createHeroScrub`.
+4. 17/18 visual: hardware silhouettes are procedural; compare against /refs Branch Education style.
+5. TinyQV GDS zoom below the metal layers (~500 nm) with live scale bar in the finale descent.
+
+## BENCH QUEUE
+
+SwiftShader timings from cloud runs are noise; no real fps is claimed.
+
+- [60-frame Safari and Chrome check](https://sand-to-silicon.vercel.app/?bench=1&chapter=3&samples=60&preset=native&scale=1) · Compare idle rafBaseline to loaded frameMs and submitMs at fixed refresh with power saving off. Repeat with adaptive refresh if supported. M5 Safari ~30 fps: one attempt made (DPR cap 1.5 desktop / 1.25 mobile, render loop pauses when idle); confirm whether Low Power Mode or ProMotion pacing pins 30 Hz.
+- [Full story after R7](https://sand-to-silicon.vercel.app/?bench=1&preset=native&scale=1) · Check foreground status, 2940 × 1666, no drops, p95 ≤16.7 ms, worst ≤33 ms and long submissions at chapter boundaries, especially 06 (151 calls) and 18.
+- [Finale on a phone](https://sand-to-silicon.vercel.app/#18) · iPhone 390 px: scroll the full finale, check smoothness of the descent, hero insets loading, and the Paris reply.

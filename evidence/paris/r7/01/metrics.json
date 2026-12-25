@@ -1,0 +1,164 @@
+{
+  "section": "01",
+  "name": "hook",
+  "title": "The question",
+  "captures": 15,
+  "peakCalls": 33,
+  "peakTriangles": 317844,
+  "shaderCompilesAfterLoad": 0,
+  "maxOverflowPx": 0,
+  "errors": 0,
+  "budgetsPass": true,
+  "poses": [
+    {
+      "id": "01.01",
+      "time": 1,
+      "mobile": false,
+      "calls": 28,
+      "triangles": 317456,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.01",
+      "time": 13,
+      "mobile": false,
+      "calls": 28,
+      "triangles": 317456,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.02",
+      "time": 16,
+      "mobile": false,
+      "calls": 28,
+      "triangles": 317456,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.02",
+      "time": 23,
+      "mobile": false,
+      "calls": 28,
+      "triangles": 317456,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.03",
+      "time": 26,
+      "mobile": false,
+      "calls": 28,
+      "triangles": 317456,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.03",
+      "time": 35,
+      "mobile": false,
+      "calls": 33,
+      "triangles": 317844,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.04",
+      "time": 38,
+      "mobile": false,
+      "calls": 29,
+      "triangles": 317604,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.04",
+      "time": 45,
+      "mobile": false,
+      "calls": 9,
+      "triangles": 160880,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.05",
+      "time": 48,
+      "mobile": false,
+      "calls": 8,
+      "triangles": 160880,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.05",
+      "time": 56,
+      "mobile": false,
+      "calls": 9,
+      "triangles": 161060,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.01",
+      "time": 13,
+      "mobile": true,
+      "calls": 28,
+      "triangles": 317456,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.02",
+      "time": 23,
+      "mobile": true,
+      "calls": 28,
+      "triangles": 317456,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.03",
+      "time": 35,
+      "mobile": true,
+      "calls": 33,
+      "triangles": 317844,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.04",
+      "time": 45,
+      "mobile": true,
+      "calls": 9,
+      "triangles": 160880,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "01.05",
+      "time": 56,
+      "mobile": true,
+      "calls": 9,
+      "triangles": 161060,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    }
+  ]
+}

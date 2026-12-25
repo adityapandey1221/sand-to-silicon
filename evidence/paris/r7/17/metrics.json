@@ -1,0 +1,204 @@
+{
+  "section": "17",
+  "name": "network",
+  "title": "The data center",
+  "captures": 19,
+  "peakCalls": 35,
+  "peakTriangles": 28800,
+  "shaderCompilesAfterLoad": 0,
+  "maxOverflowPx": 0,
+  "errors": 0,
+  "budgetsPass": true,
+  "poses": [
+    {
+      "id": "17.01",
+      "time": 2388,
+      "mobile": false,
+      "calls": 25,
+      "triangles": 21696,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.01",
+      "time": 2400,
+      "mobile": false,
+      "calls": 25,
+      "triangles": 21696,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.02",
+      "time": 2403,
+      "mobile": false,
+      "calls": 25,
+      "triangles": 21696,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.02",
+      "time": 2413,
+      "mobile": false,
+      "calls": 35,
+      "triangles": 28800,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.03",
+      "time": 2416,
+      "mobile": false,
+      "calls": 35,
+      "triangles": 28800,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.03",
+      "time": 2422,
+      "mobile": false,
+      "calls": 10,
+      "triangles": 7104,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.03",
+      "time": 2427,
+      "mobile": false,
+      "calls": 13,
+      "triangles": 17772,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.04",
+      "time": 2430,
+      "mobile": false,
+      "calls": 2,
+      "triangles": 10368,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.04",
+      "time": 2438,
+      "mobile": false,
+      "calls": 2,
+      "triangles": 1476,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.05",
+      "time": 2441,
+      "mobile": false,
+      "calls": 2,
+      "triangles": 1476,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.05",
+      "time": 2452,
+      "mobile": false,
+      "calls": 4,
+      "triangles": 1908,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.06",
+      "time": 2455,
+      "mobile": false,
+      "calls": 4,
+      "triangles": 1908,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.06",
+      "time": 2463,
+      "mobile": false,
+      "calls": 26,
+      "triangles": 21696,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.01",
+      "time": 2400,
+      "mobile": true,
+      "calls": 25,
+      "triangles": 21696,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.02",
+      "time": 2413,
+      "mobile": true,
+      "calls": 35,
+      "triangles": 28800,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.03",
+      "time": 2427,
+      "mobile": true,
+      "calls": 12,
+      "triangles": 17604,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.04",
+      "time": 2438,
+      "mobile": true,
+      "calls": 2,
+      "triangles": 1476,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.05",
+      "time": 2452,
+      "mobile": true,
+      "calls": 4,
+      "triangles": 1908,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    },
+    {
+      "id": "17.06",
+      "time": 2463,
+      "mobile": true,
+      "calls": 26,
+      "triangles": 21696,
+      "compiled": 0,
+      "textureBytes": 7503872,
+      "overflow": 0
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "section": "04",
+  "name": "wafer",
+  "title": "Sand to wafer",
+  "captures": 30,
+  "peakCalls": 78,
+  "peakTriangles": 281066,
+  "shaderCompilesAfterLoad": 0,
+  "maxOverflowPx": 0,
+  "errors": 0,
+  "budgetsPass": true,
+  "poses": [
+    {
+      "id": "04.01",
+      "time": 288,
+      "mobile": false,
+      "calls": 5,
+      "triangles": 273928,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.01",
+      "time": 302,
+      "mobile": false,
+      "calls": 42,
+      "triangles": 281066,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.02",
+      "time": 305,
+      "mobile": false,
+      "calls": 54,
+      "triangles": 35034,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.02",
+      "time": 314,
+      "mobile": false,
+      "calls": 49,
+      "triangles": 35714,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.03",
+      "time": 317,
+      "mobile": false,
+      "calls": 73,
+      "triangles": 65286,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.03",
+      "time": 328,
+      "mobile": false,
+      "calls": 78,
+      "triangles": 64694,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.04",
+      "time": 331,
+      "mobile": false,
+      "calls": 59,
+      "triangles": 25610,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.04",
+      "time": 340,
+      "mobile": false,
+      "calls": 56,
+      "triangles": 24410,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.05",
+      "time": 343,
+      "mobile": false,
+      "calls": 5,
+      "triangles": 12604,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.05",
+      "time": 357,
+      "mobile": false,
+      "calls": 15,
+      "triangles": 3016,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.06",
+      "time": 360,
+      "mobile": false,
+      "calls": 24,
+      "triangles": 26424,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.06",
+      "time": 370,
+      "mobile": false,
+      "calls": 24,
+      "triangles": 26424,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.07",
+      "time": 373,
+      "mobile": false,
+      "calls": 41,
+      "triangles": 15168,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.07",
+      "time": 382,
+      "mobile": false,
+      "calls": 25,
+      "triangles": 16746,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.08",
+      "time": 385,
+      "mobile": false,
+      "calls": 20,
+      "triangles": 16470,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.08",
+      "time": 393,
+      "mobile": false,
+      "calls": 34,
+      "triangles": 12292,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.09",
+      "time": 396,
+      "mobile": false,
+      "calls": 18,
+      "triangles": 10978,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.09",
+      "time": 405,
+      "mobile": false,
+      "calls": 9,
+      "triangles": 7650,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.10",
+      "time": 408,
+      "mobile": false,
+      "calls": 8,
+      "triangles": 5436,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.10",
+      "time": 416,
+      "mobile": false,
+      "calls": 8,
+      "triangles": 5436,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.01",
+      "time": 302,
+      "mobile": true,
+      "calls": 42,
+      "triangles": 281066,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.02",
+      "time": 314,
+      "mobile": true,
+      "calls": 49,
+      "triangles": 35714,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.03",
+      "time": 328,
+      "mobile": true,
+      "calls": 78,
+      "triangles": 64694,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.04",
+      "time": 340,
+      "mobile": true,
+      "calls": 56,
+      "triangles": 24410,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.05",
+      "time": 357,
+      "mobile": true,
+      "calls": 15,
+      "triangles": 3016,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.06",
+      "time": 370,
+      "mobile": true,
+      "calls": 24,
+      "triangles": 26424,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.07",
+      "time": 382,
+      "mobile": true,
+      "calls": 26,
+      "triangles": 17002,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.08",
+      "time": 393,
+      "mobile": true,
+      "calls": 34,
+      "triangles": 12292,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.09",
+      "time": 405,
+      "mobile": true,
+      "calls": 9,
+      "triangles": 7650,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    },
+    {
+      "id": "04.10",
+      "time": 416,
+      "mobile": true,
+      "calls": 8,
+      "triangles": 5436,
+      "compiled": 0,
+      "textureBytes": 3932160,
+      "overflow": 0
+    }
+  ]
+}

@@ -236,7 +236,7 @@ function choose(d, ex, q, draw) {
 
 export function create(ctx) {
   const travel = route(ctx.scene, ctx.camera, true)
-  const hero = createHeroScrub({ baseUrl: '/hero/18', count: 24, ext: 'webp', onReady: ctx.redraw })
+  const hero = createHeroScrub({ baseUrl: '/hero/18', count: 3, ext: 'webp', onReady: ctx.redraw })
   const caption = document.querySelector('#caption')
   let reveal, swap, trySample, sample, reply, output
   const api = diagram(ctx, {
