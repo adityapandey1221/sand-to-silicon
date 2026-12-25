@@ -3360,7 +3360,7 @@
         "H",
         "F"
       ],
-      "caption": "The guess was too low. We follow each wire back to see which dials would raise it and by how much. That’s backpropagation.",
+      "caption": "We trace the mistake back along the wires. Each slope tells us how turning one dial would change the loss. That’s backpropagation.",
       "note": "Blame means sensitivity. For the default, the slope of squared loss at the last pre-curve sum is −0.25. Slopes for the two output weights are −0.125 each. Multiplying by the original outgoing weights and the local S-curve slope 0.25 gives −0.0625 for both first-branch weights and +0.0625 for both second-branch weights."
     },
     {

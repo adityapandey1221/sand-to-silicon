@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 12 · Software
+
+Trace the plus sign through code, addresses, instructions, and a trip through the operating system.
+Visual / accuracy / beginner clarity **7.5/9/8**. [Fixed views](evidence/paris/full/12/sheet.jpg) · [Counters](evidence/paris/full/12/metrics.json) · 36 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 11 · Making the chip
 
 Verified both Tiny Tapeout digests. The overview uses the actual layout, with a local 8 × 6 µm extrusion. Heights and the factory process are schematic.

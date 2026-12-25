@@ -157,3 +157,17 @@ textarea{margin:20px 0;width:100%;min-height:30vh}
 .compact #segments{gap:1px}
 @media(max-height:660px){.extended.compact #drawing{top:28%;width:min(85vw,41svh)}}
 .math-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
+.spoken{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+/* Keep the current level below the diagram instead of over its last column. */
+.extended.compact #ladder{left:6%;right:auto;top:50%;height:26px;width:auto;flex-direction:row;gap:6px}
+.extended.compact #ladder i{width:5px}
+.extended.compact #ladder span{top:50%;left:calc(100% + 10px);right:auto;width:max-content}
+.extended.compact #ladder b{font-size:11px}
+.extended.compact #drawing{left:50%;width:min(96vw,46svh)}
+.extended.compact #ruler{bottom:47.7%}
+#chapterNo{text-transform:none}
+@media(max-height:660px){
+ .extended.compact #drawing{top:27%;width:min(91vw,40svh)}
+ .extended.compact #ladder{top:46%}
+ .extended.compact #ruler{bottom:52%}
+}
