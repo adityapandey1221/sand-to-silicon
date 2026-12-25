@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 16a · How a model reads
+
+Look up the row and trace query, key and value through one causal attention layer.
+Visual / accuracy / beginner clarity **7/9/8**. [Fixed views](evidence/paris/full/16a/sheet.jpg) · [Counters](evidence/paris/full/16a/metrics.json) · 48 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 15 · Neural networks
 
 Move a boundary, measure loss and follow one error back to six dials.
