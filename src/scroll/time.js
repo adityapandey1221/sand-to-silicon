@@ -1,5 +1,6 @@
 import timeline from './timeline.json' with {type:'json'}
-export const {chapters,beats}=timeline
+import {count} from './release.js'
+export const chapters=timeline.chapters.slice(0,count),beats=timeline.beats.filter(b=>b.ch<=count)
 export const total=beats.at(-1).end
 export const clamp=(t,a=0,b=1)=>Math.min(Math.max(t,a),b)
 export function pose(seconds){

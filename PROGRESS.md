@@ -1,6 +1,22 @@
-# From Sand to Silicon · Progress
+# From Sand to Paris · Progress
 
-## BENCH NEEDED
+## BENCH QUEUE
+
+- [60-frame Safari and Chrome check](https://sand-to-silicon.vercel.app/?bench=1&chapter=3&samples=60&preset=native&scale=1) · Compare idle rafBaseline to loaded frameMs and submitMs at fixed refresh with power saving off. Repeat with adaptive refresh if supported. The old M5 run's steady 30 Hz and occasional CPU spikes do not identify the cause. Desktop viewing now caps DPR at 1.5. Native benchmark dimensions stay explicit.
+- [Full story](https://sand-to-silicon.vercel.app/?bench=1&preset=native&scale=1) · Check foreground status, 2940 × 1666, no drops, p95 ≤16.7 ms, worst ≤33 ms and long submissions at chapter boundaries. Cloud checks cover correctness and drawing budgets only.
+
+## Polish backlog
+
+- Retain the R6 review of sections 01–03 for after the finale ships.
+
+## Rollout
+
+The shared timeline includes 211 scenes and 449 camera locks from DESIGN.md. The publication cursor advances in section order. The same stage hosts 3D models and a transparent drawing surface. No second scroll controller is involved.
+
+## Archive · R6 and earlier
+
+The previous benchmark stop below has been superseded by the queue above.
+
 
 The pre-optimization M5 receipt records a full native-size Safari run at 2940 × 1666 (device pixel ratio 2), with Low Power Mode off. Safari reported Version 27.2 and macOS 10.15.7 in its user agent. The report is [M5 Safari](evidence/paris/r5b/m5-safari.json); its file timestamp is 2026-12-24 19:45:55 -0500. All 17,220 chapter frames completed with the tab visible, no resolution drops and the target buffer maintained. Every chapter averaged about 30 fps and had p95 33–34 ms, and all three chapters missed the 60 fps gate. The near-30 cadence may come from requestAnimationFrame itself; it does not establish a clock or power cause. The benchmark source now measures 60 non-drawing `requestAnimationFrame` callbacks and CPU submission time (`rafBaseline` and `submitMs`, commit `a61c974`).
 

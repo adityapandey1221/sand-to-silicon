@@ -75,6 +75,449 @@
       "start": 176,
       "end": 287,
       "seconds": 111
+    },
+    {
+      "name": "wafer",
+      "num": "04",
+      "title": "Sand to wafer",
+      "opening": "How can we turn rough sand into a smooth home for tiny switches?",
+      "links": [
+        [
+          "Refining silicon",
+          "https://www.pveducation.org/pvcdrom/manufacturing-si-cells/refining-silicon"
+        ],
+        [
+          "SUMCO",
+          "https://www.sumcosi.com/english/products/process/"
+        ],
+        [
+          "Intel purity example",
+          "https://download.intel.com/newsroom/kits/chipmaking/pdfs/Sand-to-Silicon_32nm-Version.pdf"
+        ],
+        [
+          "wafer film",
+          "https://www.youtube.com/watch?v=sIRfWyyOFPg"
+        ]
+      ],
+      "quiz": "Why must the material be both very pure and one crystal, and what is missing from a blank wafer?",
+      "chapter": 4,
+      "start": 287,
+      "end": 418,
+      "seconds": 131
+    },
+    {
+      "name": "carriers",
+      "num": "05",
+      "title": "Semiconductors",
+      "opening": "How can we help electricity flow in just the spots we choose?",
+      "links": [
+        [
+          "MIT 6.012 notes",
+          "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/pages/lecture-notes/"
+        ]
+      ],
+      "quiz": "What changes when one silicon atom is replaced, and what actually moves when a hole moves?",
+      "chapter": 5,
+      "start": 418,
+      "end": 517,
+      "seconds": 99
+    },
+    {
+      "name": "transistor",
+      "num": "06",
+      "title": "The transistor",
+      "opening": "Can we flip a switch without moving a single lever?",
+      "links": [
+        [
+          "Branch switch study",
+          "https://www.youtube.com/watch?v=_Pqfjer8-O4"
+        ],
+        [
+          "MIT devices",
+          "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/pages/lecture-notes/"
+        ],
+        [
+          "Intel Tri-Gate",
+          "https://www.intel.com/content/dam/www/public/us/en/documents/backgrounders/standards-22nm-3d-tri-gate-transistors-presentation.pdf"
+        ],
+        [
+          "IBM nanosheets",
+          "https://research.ibm.com/blog/2-nm-chip"
+        ]
+      ],
+      "quiz": "What does the gate change, what makes electrons drift and why does the insulating layer matter?",
+      "chapter": 6,
+      "start": 517,
+      "end": 630,
+      "seconds": 113
+    },
+    {
+      "name": "logic",
+      "num": "07",
+      "title": "Logic gates",
+      "opening": "Can we wire up switches to answer a yes or no question?",
+      "links": [
+        [
+          "Computation Structures · CMOS",
+          "https://computationstructures.org/lectures/cmos/cmos.html"
+        ],
+        [
+          "NandGame",
+          "https://www.nandgame.com/"
+        ]
+      ],
+      "quiz": "Can you make the lamp light only when both switches close and explain why the same pair can pull a wire low?",
+      "chapter": 7,
+      "start": 630,
+      "end": 745,
+      "seconds": 115
+    },
+    {
+      "name": "adders",
+      "num": "08",
+      "title": "Adders",
+      "opening": "How can gates add five and three?",
+      "links": [
+        [
+          "Ben Eater ALU",
+          "https://eater.net/8bit/alu"
+        ],
+        [
+          "Computation Structures · carry",
+          "https://computationstructures.org/lectures/tradeoffs/tradeoffs.html"
+        ]
+      ],
+      "quiz": "Can you point to the wire that makes the eights lamp light when five meets three?",
+      "chapter": 8,
+      "start": 745,
+      "end": 868,
+      "seconds": 123
+    },
+    {
+      "name": "memory",
+      "num": "09",
+      "title": "Memory",
+      "opening": "How can we keep eight when the adder moves on?",
+      "links": [
+        [
+          "Ben Eater register",
+          "https://www.youtube.com/watch?v=CiMaWbz_6E8"
+        ],
+        [
+          "Branch memory",
+          "https://www.youtube.com/watch?v=TfhL5kBiQVI"
+        ],
+        [
+          "sequential logic",
+          "https://computationstructures.org/lectures/sequential/sequential.html"
+        ],
+        [
+          "cache",
+          "https://computationstructures.org/lectures/caches/caches.html"
+        ]
+      ],
+      "quiz": "What keeps a bit after release, when does a new value replace it and how does the machine find the right group?",
+      "chapter": 9,
+      "start": 868,
+      "end": 1011,
+      "seconds": 143
+    },
+    {
+      "name": "cpu",
+      "num": "10",
+      "title": "The CPU",
+      "opening": "What tells the adder which numbers to use and where to put the answer?",
+      "links": [
+        [
+          "Ben Eater",
+          "https://eater.net/8bit/"
+        ],
+        [
+          "Lague",
+          "https://www.youtube.com/watch?v=QZwneRb-zqA"
+        ],
+        [
+          "RV32I",
+          "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html"
+        ],
+        [
+          "datapaths",
+          "https://computationstructures.org/lectures/beta/beta.html"
+        ]
+      ],
+      "quiz": "Can you trace an instruction without confusing a register number, a value and an address?",
+      "chapter": 10,
+      "start": 1011,
+      "end": 1153,
+      "seconds": 142
+    },
+    {
+      "name": "chip",
+      "num": "11",
+      "title": "Making the chip",
+      "opening": "How do we turn a drawing of a CPU into a chip we can hold?",
+      "links": [
+        [
+          "Tiny Tapeout project 13",
+          "https://www.tinytapeout.com/chips/ttihp26a/tt_um_tt_tinyQV"
+        ],
+        [
+          "OpenROAD",
+          "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html"
+        ],
+        [
+          "KLayout LVS",
+          "https://www.klayout.de/doc/manual/lvs_overview.html"
+        ],
+        [
+          "ASML",
+          "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"
+        ],
+        [
+          "EUV",
+          "https://www.asml.com/en/products/euv-lithography-systems"
+        ],
+        [
+          "fab film",
+          "https://www.youtube.com/watch?v=MiUHjLxm3V0"
+        ],
+        [
+          "PCB",
+          "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html"
+        ]
+      ],
+      "quiz": "Can you trace one design rule to a fabricated shape and then to a connection on the board?",
+      "chapter": 11,
+      "start": 1153,
+      "end": 1433,
+      "seconds": 280
+    },
+    {
+      "name": "software",
+      "num": "12",
+      "title": "Software",
+      "opening": "How can we tell the CPU to add without writing a long string of bits?",
+      "links": [
+        [
+          "Clang stages",
+          "https://clang.llvm.org/docs/Toolchain.html"
+        ],
+        [
+          "instruction fields",
+          "https://github.com/riscv/riscv-opcodes/blob/master/extensions/rv_i"
+        ],
+        [
+          "MIT xv6",
+          "https://pdos.csail.mit.edu/6.1810/2024/xv6/book-riscv-rev4.pdf"
+        ]
+      ],
+      "quiz": "Can you follow the plus sign to a changing wire and explain what the operating system contributes?",
+      "chapter": 12,
+      "start": 1433,
+      "end": 1599,
+      "seconds": 166
+    },
+    {
+      "name": "tokens",
+      "num": "13",
+      "title": "Text as numbers",
+      "opening": "How can the computer break your question into pieces it can use again?",
+      "links": [
+        [
+          "OpenAI tokenizer",
+          "https://platform.openai.com/tokenizer"
+        ],
+        [
+          "tiktoken",
+          "https://github.com/openai/tiktoken"
+        ],
+        [
+          "tokenization guide",
+          "https://huggingface.co/docs/transformers/en/tokenizer_summary"
+        ],
+        [
+          "Karpathy",
+          "https://www.youtube.com/watch?v=zduSFxRajkE"
+        ],
+        [
+          "Tiktokenizer",
+          "https://tiktokenizer.vercel.app/"
+        ]
+      ],
+      "quiz": "Why can two similar-looking strings get different IDs, and what can you tell about meaning from an ID alone?",
+      "chapter": 13,
+      "start": 1599,
+      "end": 1690,
+      "seconds": 91
+    },
+    {
+      "name": "vectors",
+      "num": "14",
+      "title": "Vectors, matrices and GPUs",
+      "opening": "If an ID is just a name tag, how can we compare what things are like?",
+      "links": [
+        [
+          "3Blue1Brown vectors",
+          "https://www.3blue1brown.com/lessons/vectors"
+        ],
+        [
+          "matrix multiplication",
+          "https://www.3blue1brown.com/lessons/matrix-multiplication"
+        ],
+        [
+          "Triton",
+          "https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html"
+        ],
+        [
+          "Hopper",
+          "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"
+        ],
+        [
+          "H100",
+          "https://www.nvidia.com/en-us/data-center/h100/"
+        ],
+        [
+          "CUDA guide",
+          "https://docs.nvidia.com/cuda/archive/12.6.0/cuda-c-programming-guide/index.html"
+        ]
+      ],
+      "quiz": "Can you produce one output square yourself, then explain which work can happen together and what still has to wait?",
+      "chapter": 14,
+      "start": 1690,
+      "end": 1873,
+      "seconds": 183
+    },
+    {
+      "name": "training",
+      "num": "15",
+      "title": "Neural networks",
+      "opening": "How can a machine learn from a mistake?",
+      "links": [
+        [
+          "3Blue1Brown · networks",
+          "https://www.3blue1brown.com/lessons/neural-networks"
+        ],
+        [
+          "gradient descent",
+          "https://www.3blue1brown.com/lessons/gradient-descent"
+        ],
+        [
+          "backpropagation",
+          "https://www.3blue1brown.com/lessons/backpropagation"
+        ],
+        [
+          "TensorFlow Playground",
+          "https://playground.tensorflow.org/"
+        ]
+      ],
+      "quiz": "How can one bad guess change six dials, and when do they stop moving?",
+      "chapter": 15,
+      "start": 1873,
+      "end": 2059,
+      "seconds": 186
+    },
+    {
+      "name": "reading",
+      "num": "16a",
+      "title": "How a model reads",
+      "opening": "How can a model tell which words matter here?",
+      "links": [
+        [
+          "Transformer paper",
+          "https://arxiv.org/abs/1706.03762"
+        ],
+        [
+          "3Blue1Brown transformers",
+          "https://www.youtube.com/watch?v=wjZofJX0v4M"
+        ],
+        [
+          "attention",
+          "https://www.3blue1brown.com/lessons/attention"
+        ],
+        [
+          "attention film",
+          "https://www.youtube.com/watch?v=eMlx5fFNoYc"
+        ],
+        [
+          "Alammar",
+          "https://jalammar.github.io/illustrated-transformer/"
+        ]
+      ],
+      "quiz": "How does a number find a row, and why can the question mark use France while the earlier capital cannot?",
+      "chapter": 16,
+      "start": 2059,
+      "end": 2242,
+      "seconds": 183
+    },
+    {
+      "name": "picking",
+      "num": "16b",
+      "title": "How it picks a word",
+      "opening": "How do all those rows turn into the word “Paris”?",
+      "links": [
+        [
+          "Bycroft",
+          "https://bbycroft.net/llm"
+        ],
+        [
+          "Transformer paper",
+          "https://arxiv.org/abs/1706.03762"
+        ],
+        [
+          "generation",
+          "https://huggingface.co/docs/transformers/en/generation_strategies"
+        ],
+        [
+          "cache",
+          "https://huggingface.co/docs/transformers/en/cache_explanation"
+        ]
+      ],
+      "quiz": "Why did Paris win, and why does changing one word make Berlin win instead?",
+      "chapter": 17,
+      "start": 2242,
+      "end": 2387,
+      "seconds": 145
+    },
+    {
+      "name": "network",
+      "num": "17",
+      "title": "The data center",
+      "opening": "Where can a model too big for your phone fit?",
+      "links": [
+        [
+          "Internet basics",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+        ],
+        [
+          "Branch data centers",
+          "https://www.youtube.com/watch?v=cTwvUqLNQrM"
+        ],
+        [
+          "facility views",
+          "https://www.google.com/about/datacenters/gallery/"
+        ],
+        [
+          "DGX H100",
+          "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html"
+        ]
+      ],
+      "quiz": "What makes the trip, and what stays in the building?",
+      "chapter": 18,
+      "start": 2387,
+      "end": 2465,
+      "seconds": 78
+    },
+    {
+      "name": "finale",
+      "num": "18",
+      "title": "The finale",
+      "opening": "What happened in the instant after you pressed Enter?",
+      "links": [],
+      "quiz": "Can you tell the story from pressing Enter to seeing Paris, including what changed inside the chip?",
+      "chapter": 19,
+      "start": 2465,
+      "end": 2831,
+      "seconds": 366
     }
   ],
   "beats": [
@@ -509,6 +952,3443 @@
       ],
       "caption": "Tiny switches called transistors set voltages high for 1 or low for 0. Chips use those bits in the calculations that produce ChatGPT’s answer.",
       "note": "The grid shows 64 demo switches against the outline of a phone. It models their relative fit as the switch-size control moves. The quartz sample points to the starting material for silicon chips. A phone can send its question to a model running on chips in a data center. Text can be encoded as UTF-8 bytes for sending. The model splits the text into pieces called tokens and uses their numeric IDs to look up lists of numbers it can work with."
+    },
+    {
+      "id": "04.01",
+      "ch": 4,
+      "i": 0,
+      "title": "Pick one grain",
+      "start": 287,
+      "end": 304,
+      "locks": [
+        288,
+        302
+      ],
+      "views": [
+        "M",
+        "C"
+      ],
+      "caption": "Inside this grain of quartz, silicon atoms cling to oxygen atoms.",
+      "note": "SiO₂ is a network with two oxygens per silicon overall. Feedstock is selected quartz or quartzite."
+    },
+    {
+      "id": "04.02",
+      "ch": 4,
+      "i": 1,
+      "title": "Remove oxygen",
+      "start": 304,
+      "end": 316,
+      "locks": [
+        305,
+        314
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "In a hot furnace, carbon carries off the oxygen as gas, leaving melted silicon.",
+      "note": "Net reaction SiO₂ + 2C → Si + 2CO with intermediate reactions omitted. Clock reads Furnace · later."
+    },
+    {
+      "id": "04.03",
+      "ch": 4,
+      "i": 2,
+      "title": "Separate impurities",
+      "start": 316,
+      "end": 330,
+      "locks": [
+        317,
+        328
+      ],
+      "views": [
+        "X",
+        "W"
+      ],
+      "caption": "We turn the silicon into a compound we can clean by boiling it and catching the vapor.",
+      "note": "Conversion → distillation · later. Trichlorosilane example with multiple real separation cuts."
+    },
+    {
+      "id": "04.04",
+      "ch": 4,
+      "i": 3,
+      "title": "Recover silicon",
+      "start": 330,
+      "end": 342,
+      "locks": [
+        331,
+        340
+      ],
+      "views": [
+        "W",
+        "X"
+      ],
+      "caption": "When the clean gas hits a hot rod, solid silicon builds up on it.",
+      "note": "Deposition · hours later, illustrative. Siemens route with by-products omitted."
+    },
+    {
+      "id": "04.05",
+      "ch": 4,
+      "i": 4,
+      "title": "One in a billion",
+      "start": 342,
+      "end": 359,
+      "locks": [
+        343,
+        357
+      ],
+      "views": [
+        "X",
+        "P"
+      ],
+      "caption": "At 99.9999999% purity, just one atom in a billion is something other than silicon.",
+      "note": "One foreign atom per billion illustrates atomic fraction. Commercial purity may use a different basis. Locations are illustrative."
+    },
+    {
+      "id": "04.06",
+      "ch": 4,
+      "i": 5,
+      "title": "Too many seams",
+      "start": 359,
+      "end": 372,
+      "locks": [
+        360,
+        370
+      ],
+      "views": [
+        "P",
+        "X"
+      ],
+      "caption": "Even pure silicon can have seams between crystals that get in the way of moving electrons.",
+      "note": "Cooled rod · later. This is an orientation comparison. Alignment by hand cannot repair the material."
+    },
+    {
+      "id": "04.07",
+      "ch": 4,
+      "i": 6,
+      "title": "Grow one crystal",
+      "start": 372,
+      "end": 384,
+      "locks": [
+        373,
+        382
+      ],
+      "views": [
+        "X",
+        "W"
+      ],
+      "caption": "As we pull up a tiny seed crystal, the cooling silicon copies its pattern.",
+      "note": "Crystal growth · hours pass. Label Czochralski after the action. Diameter control is schematic."
+    },
+    {
+      "id": "04.08",
+      "ch": 4,
+      "i": 7,
+      "title": "Slice the ingot",
+      "start": 384,
+      "end": 395,
+      "locks": [
+        385,
+        393
+      ],
+      "views": [
+        "W",
+        "M"
+      ],
+      "caption": "Thin wires saw this long crystal, called an ingot, into slices.",
+      "note": "Shaping → sawing · later. Thickness and gaps enlarged. Show both cut ends."
+    },
+    {
+      "id": "04.09",
+      "ch": 4,
+      "i": 8,
+      "title": "Repair the cut",
+      "start": 395,
+      "end": 407,
+      "locks": [
+        396,
+        405
+      ],
+      "views": [
+        "M",
+        "X"
+      ],
+      "caption": "We smooth away the saw marks and polish each slice like a mirror.",
+      "note": "Lapping → etch → rinse → polish · later on each tool change. Hold each tool long enough to read."
+    },
+    {
+      "id": "04.10",
+      "ch": 4,
+      "i": 9,
+      "title": "A blank mirror",
+      "start": 407,
+      "end": 418,
+      "locks": [
+        408,
+        416
+      ],
+      "views": [
+        "X",
+        "W"
+      ],
+      "caption": "This shiny disc is a wafer, ready for its first switch.",
+      "note": "Inspection · later. Use a 300 mm example and distinguish it from the later IHP project."
+    },
+    {
+      "id": "05.01",
+      "ch": 5,
+      "i": 0,
+      "title": "Find the repeating shape",
+      "start": 418,
+      "end": 433,
+      "locks": [
+        419,
+        431
+      ],
+      "views": [
+        "W",
+        "C"
+      ],
+      "caption": "Each silicon atom here shares electrons with four neighbors.",
+      "note": "Bulk diamond cubic structure. The rods mark bonds, with motion suppressed."
+    },
+    {
+      "id": "05.02",
+      "ch": 5,
+      "i": 1,
+      "title": "Few free carriers",
+      "start": 433,
+      "end": 445,
+      "locks": [
+        434,
+        443
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "Those bonds hold most electrons in place, so little current flows through pure silicon.",
+      "note": "Thermal generation creates an electron and a hole. Counts are exaggerated."
+    },
+    {
+      "id": "05.03",
+      "ch": 5,
+      "i": 2,
+      "title": "Make a deliberate change",
+      "start": 445,
+      "end": 457,
+      "locks": [
+        446,
+        455
+      ],
+      "views": [
+        "X",
+        "C"
+      ],
+      "caption": "Swapping in a few different atoms to change how current flows is called doping.",
+      "note": "This is substitution in a diagram. The actual process appears in 11."
+    },
+    {
+      "id": "05.04",
+      "ch": 5,
+      "i": 3,
+      "title": "An extra electron",
+      "start": 457,
+      "end": 469,
+      "locks": [
+        458,
+        467
+      ],
+      "views": [
+        "C",
+        "H"
+      ],
+      "caption": "Phosphorus brings an extra electron that can roam, giving us N type silicon.",
+      "note": "Assume typical ionization at room temperature. The whole sample stays nearly neutral."
+    },
+    {
+      "id": "05.05",
+      "ch": 5,
+      "i": 4,
+      "title": "An empty place",
+      "start": 469,
+      "end": 480,
+      "locks": [
+        470,
+        478
+      ],
+      "views": [
+        "H",
+        "C"
+      ],
+      "caption": "Boron brings one fewer electron, leaving a gap called a hole.",
+      "note": "Boron is an acceptor. A hole represents an unoccupied electronic state."
+    },
+    {
+      "id": "05.06",
+      "ch": 5,
+      "i": 5,
+      "title": "A hole travels",
+      "start": 480,
+      "end": 493,
+      "locks": [
+        481,
+        491
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "In this P type silicon, each electron that fills a hole leaves one behind it.",
+      "note": "Fixed acceptors become negative. The hole carries effective positive charge."
+    },
+    {
+      "id": "05.07",
+      "ch": 5,
+      "i": 6,
+      "title": "Meet at a boundary",
+      "start": 493,
+      "end": 505,
+      "locks": [
+        494,
+        503
+      ],
+      "views": [
+        "X",
+        "H"
+      ],
+      "caption": "As electrons and holes spread, they leave charged atoms behind that pull them back.",
+      "note": "One PN junction at equilibrium. The field points from N to P and net current vanishes."
+    },
+    {
+      "id": "05.08",
+      "ch": 5,
+      "i": 7,
+      "title": "A path we can control",
+      "start": 505,
+      "end": 517,
+      "locks": [
+        506,
+        515
+      ],
+      "views": [
+        "H",
+        "X"
+      ],
+      "caption": "Silicon is a semiconductor, a material whose flow of current we can tune.",
+      "note": "This is the starting geometry of the next device. No direct metal bridge between the islands."
+    },
+    {
+      "id": "06.01",
+      "ch": 6,
+      "i": 0,
+      "title": "Remove the lever",
+      "start": 517,
+      "end": 532,
+      "locks": [
+        518,
+        530
+      ],
+      "views": [
+        "W",
+        "X"
+      ],
+      "caption": "A metal lever takes up space and needs time to move.",
+      "note": "Illustrative timing. Avoid universal speed ratios."
+    },
+    {
+      "id": "06.02",
+      "ch": 6,
+      "i": 1,
+      "title": "Name the two ends",
+      "start": 532,
+      "end": 544,
+      "locks": [
+        533,
+        542
+      ],
+      "views": [
+        "X",
+        "C"
+      ],
+      "caption": "We want electrons to enter at the source and leave at the drain.",
+      "note": "Enhancement nMOS with N+ ends in a P body tied to source. Positive drain bias in operation."
+    },
+    {
+      "id": "06.03",
+      "ch": 6,
+      "i": 2,
+      "title": "Control across a gap",
+      "start": 544,
+      "end": 557,
+      "locks": [
+        545,
+        555
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "A plate called the gate can tug on electrons through a thin sheet that blocks current.",
+      "note": "Electric field across the dielectric. Show no electron crossing the film."
+    },
+    {
+      "id": "06.04",
+      "ch": 6,
+      "i": 3,
+      "title": "Form a channel",
+      "start": 557,
+      "end": 569,
+      "locks": [
+        558,
+        567
+      ],
+      "views": [
+        "X",
+        "C"
+      ],
+      "caption": "Raise the gate voltage enough and electrons gather into a path called a channel.",
+      "note": "The induced layer is electron-rich. The underlying body is P type. No net drift at equal end voltages."
+    },
+    {
+      "id": "06.05",
+      "ch": 6,
+      "i": 4,
+      "title": "Make current flow",
+      "start": 569,
+      "end": 581,
+      "locks": [
+        570,
+        579
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "With a higher voltage at the drain, electrons drift toward it through the channel.",
+      "note": "Small positive drain bias. Show leakage at a magnified scale and label slowed drift."
+    },
+    {
+      "id": "06.06",
+      "ch": 6,
+      "i": 5,
+      "title": "Flip by electricity",
+      "start": 581,
+      "end": 593,
+      "locks": [
+        582,
+        591
+      ],
+      "views": [
+        "X",
+        "H"
+      ],
+      "caption": "Lower the gate voltage and this tiny switch, called a transistor, turns off.",
+      "note": "Name this metal-oxide-semiconductor field-effect transistor, or MOSFET, in inspection. Simplified load."
+    },
+    {
+      "id": "06.07",
+      "ch": 6,
+      "i": 6,
+      "title": "The other kind",
+      "start": 593,
+      "end": 606,
+      "locks": [
+        594,
+        604
+      ],
+      "views": [
+        "H",
+        "C"
+      ],
+      "caption": "The other kind turns on when the gate voltage drops far enough below the source.",
+      "note": "P-channel MOSFET with appropriate body connection. Compare gate-to-source voltages."
+    },
+    {
+      "id": "06.08",
+      "ch": 6,
+      "i": 7,
+      "title": "Wrap the gate",
+      "start": 606,
+      "end": 619,
+      "locks": [
+        607,
+        617
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "A FinFET wraps the gate around a thin fin to control the channel on three sides.",
+      "note": "Design comparison across generations, never a working device changing shape. Optional separate nanosheet section with gate all around."
+    },
+    {
+      "id": "06.09",
+      "ch": 6,
+      "i": 8,
+      "title": "How small is small?",
+      "start": 619,
+      "end": 630,
+      "locks": [
+        620,
+        628
+      ],
+      "views": [
+        "X",
+        "W"
+      ],
+      "caption": "Each nanometer on this ruler is one billionth of a meter.",
+      "note": "Illustrative sizes vary. Count ruler intervals, never whole transistors. A process name alone gives no gate length or pitch."
+    },
+    {
+      "id": "07.01",
+      "ch": 7,
+      "i": 0,
+      "title": "From a device to a symbol",
+      "start": 630,
+      "end": 647,
+      "locks": [
+        631,
+        645
+      ],
+      "views": [
+        "C",
+        "F"
+      ],
+      "caption": "A simple drawing lets us follow the path through lots of switches.",
+      "note": "The drawn lever models conduction. It never moves inside the transistor."
+    },
+    {
+      "id": "07.02",
+      "ch": 7,
+      "i": 1,
+      "title": "Both required",
+      "start": 647,
+      "end": 659,
+      "locks": [
+        648,
+        657
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "The AND rule means the lamp lights only when both switches close.",
+      "note": "Series path to a lamp. The table records lamp state. A pull-down node has a different voltage rule."
+    },
+    {
+      "id": "07.03",
+      "ch": 7,
+      "i": 2,
+      "title": "Either is enough",
+      "start": 659,
+      "end": 672,
+      "locks": [
+        660,
+        670
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "With two paths, either switch or both can light the lamp under the OR rule.",
+      "note": "Ideal conduction model. Label the growing input and output grid a truth table after the fourth result."
+    },
+    {
+      "id": "07.04",
+      "ch": 7,
+      "i": 3,
+      "title": "Light becomes voltage",
+      "start": 672,
+      "end": 686,
+      "locks": [
+        673,
+        684
+      ],
+      "views": [
+        "F",
+        "X"
+      ],
+      "caption": "To pass the answer on, we use a high voltage for one and a low voltage for zero.",
+      "note": "Display the high and low ranges with an uncertain band between them. Avoid floating inputs."
+    },
+    {
+      "id": "07.05",
+      "ch": 7,
+      "i": 4,
+      "title": "Turn the answer around",
+      "start": 686,
+      "end": 698,
+      "locks": [
+        687,
+        696
+      ],
+      "views": [
+        "X",
+        "F"
+      ],
+      "caption": "A NOT gate flips a zero to one or a one to zero.",
+      "note": "Complementary inverter, steady states. A logic gate is a whole circuit, distinct from the gate electrode."
+    },
+    {
+      "id": "07.06",
+      "ch": 7,
+      "i": 5,
+      "title": "Both pull down",
+      "start": 698,
+      "end": 710,
+      "locks": [
+        699,
+        708
+      ],
+      "views": [
+        "F",
+        "X"
+      ],
+      "caption": "A NAND gate flips the AND answer, so only two ones give zero.",
+      "note": "Static CMOS. Add an inverter to obtain AND. Order 00, 01, 10, 11 gives 1110."
+    },
+    {
+      "id": "07.07",
+      "ch": 7,
+      "i": 6,
+      "title": "Either pulls down",
+      "start": 710,
+      "end": 722,
+      "locks": [
+        711,
+        720
+      ],
+      "views": [
+        "X",
+        "F"
+      ],
+      "caption": "A NOR gate flips the OR answer, so flipping it again gives us OR.",
+      "note": "NOR yields 1000 in the same order. OR yields 0111."
+    },
+    {
+      "id": "07.08",
+      "ch": 7,
+      "i": 7,
+      "title": "Build a gate from one kind",
+      "start": 722,
+      "end": 733,
+      "locks": [
+        723,
+        731
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "We can build NOT, AND and OR from NAND gates alone.",
+      "note": "Check all input rows. For OR invert both inputs before NAND. No combinational loops."
+    },
+    {
+      "id": "07.09",
+      "ch": 7,
+      "i": 8,
+      "title": "Exactly one",
+      "start": 733,
+      "end": 745,
+      "locks": [
+        734,
+        743
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "An XOR gate gives one only when the two bits are different.",
+      "note": "Use the four-NAND construction in the worked examples. Carry both truth tables onto paper."
+    },
+    {
+      "id": "08.01",
+      "ch": 8,
+      "i": 0,
+      "title": "A job for the switches",
+      "start": 745,
+      "end": 760,
+      "locks": [
+        746,
+        758
+      ],
+      "views": [
+        "W",
+        "F"
+      ],
+      "caption": "Here x is the answer we get when we add a and b.",
+      "note": "Use the default 5 and 3 for inspection. The equals sign assigns the result here."
+    },
+    {
+      "id": "08.02",
+      "ch": 8,
+      "i": 1,
+      "title": "Why carry?",
+      "start": 760,
+      "end": 775,
+      "locks": [
+        761,
+        773
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "One plus one makes a pair, so write zero in the ones place and carry one to the twos.",
+      "note": "10 means two in base two. Keep place names visible."
+    },
+    {
+      "id": "08.03",
+      "ch": 8,
+      "i": 2,
+      "title": "Find the rules",
+      "start": 775,
+      "end": 787,
+      "locks": [
+        776,
+        785
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "XOR tells us what to write here and AND tells us what to carry.",
+      "note": "Inputs 00, 01, 10, 11 give sum 0110 and carry 0001."
+    },
+    {
+      "id": "08.04",
+      "ch": 8,
+      "i": 3,
+      "title": "Half an adder",
+      "start": 787,
+      "end": 798,
+      "locks": [
+        788,
+        796
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "Together they make a half adder, which adds two bits.",
+      "note": "Junction dots distinguish a connected branch from a crossing."
+    },
+    {
+      "id": "08.05",
+      "ch": 8,
+      "i": 4,
+      "title": "A third input",
+      "start": 798,
+      "end": 810,
+      "locks": [
+        799,
+        808
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "A full adder also takes in a third bit, the carry from the right.",
+      "note": "Two ones or more produce carry. Three ones also set the sum. Confirm all eight cases."
+    },
+    {
+      "id": "08.06",
+      "ch": 8,
+      "i": 5,
+      "title": "Four columns",
+      "start": 810,
+      "end": 823,
+      "locks": [
+        811,
+        821
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "The carries move left along three wires we’ll call C1, C2 and C3.",
+      "note": "Low input carry is zero. Keep the fifth output visible as overflow for unsigned four-bit examples."
+    },
+    {
+      "id": "08.07",
+      "ch": 8,
+      "i": 6,
+      "title": "One change starts it",
+      "start": 823,
+      "end": 835,
+      "locks": [
+        824,
+        833
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "To turn four into five, we flip just the bit worth one.",
+      "note": "Before and after are two input states. The equation remains pinned to x."
+    },
+    {
+      "id": "08.08",
+      "ch": 8,
+      "i": 7,
+      "title": "Follow the carry",
+      "start": 835,
+      "end": 857,
+      "locks": [
+        836,
+        846,
+        855
+      ],
+      "views": [
+        "F",
+        "H",
+        "C"
+      ],
+      "caption": "C1 lights up at the twos, C2 at the fours, then C3 at the eights, leaving just the eight lit.",
+      "note": "C4 stays zero. Use a data-dependent caption for edited operands. Times show order, far slower than hardware."
+    },
+    {
+      "id": "08.09",
+      "ch": 8,
+      "i": 8,
+      "title": "Where did eight go?",
+      "start": 857,
+      "end": 868,
+      "locks": [
+        858,
+        866
+      ],
+      "views": [
+        "C",
+        "F"
+      ],
+      "caption": "The adder shows eight only until we take away the five.",
+      "note": "The outline is a comparison in the viewer. The circuit has no stored history."
+    },
+    {
+      "id": "09.01",
+      "ch": 9,
+      "i": 0,
+      "title": "Hold one lamp",
+      "start": 868,
+      "end": 886,
+      "locks": [
+        869,
+        884
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "Feed the answer from each gate back into the other and the pair can hold a bit.",
+      "note": "Cross-coupled active-high NOR pair. Label Q and its opposite at the outputs."
+    },
+    {
+      "id": "09.02",
+      "ch": 9,
+      "i": 1,
+      "title": "Set and release",
+      "start": 886,
+      "end": 898,
+      "locks": [
+        887,
+        896
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "This loop, called a latch, remembers a one even after we let go.",
+      "note": "Feedback is stable while powered. The tracer follows dependence and never suggests a circulating clock. Block simultaneous Set and Reset."
+    },
+    {
+      "id": "09.03",
+      "ch": 9,
+      "i": 2,
+      "title": "Choose when to listen",
+      "start": 898,
+      "end": 910,
+      "locks": [
+        899,
+        908
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "The latch listens for a new bit only while its enable wire is on.",
+      "note": "Level-sensitive D latch. Suppress transition hazards in the sketch."
+    },
+    {
+      "id": "09.04",
+      "ch": 9,
+      "i": 3,
+      "title": "Keep a beat",
+      "start": 910,
+      "end": 922,
+      "locks": [
+        911,
+        920
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "A steady beat called the clock helps all the parts work in step.",
+      "note": "No claim that a clock distributes instantly."
+    },
+    {
+      "id": "09.05",
+      "ch": 9,
+      "i": 4,
+      "title": "Catch an edge",
+      "start": 922,
+      "end": 935,
+      "locks": [
+        923,
+        933
+      ],
+      "views": [
+        "F",
+        "X"
+      ],
+      "caption": "This pair of latches, called a flip-flop, saves a bit when the clock goes high.",
+      "note": "Show setup and hold windows, possible uncertainty inside them and a small output delay."
+    },
+    {
+      "id": "09.06",
+      "ch": 9,
+      "i": 5,
+      "title": "Store the result",
+      "start": 935,
+      "end": 948,
+      "locks": [
+        936,
+        946
+      ],
+      "views": [
+        "X",
+        "P"
+      ],
+      "caption": "A row of flip-flops called a register saves all the bits of eight at once.",
+      "note": "Eight bits here. A typical edge-triggered bit can use two latches."
+    },
+    {
+      "id": "09.07",
+      "ch": 9,
+      "i": 6,
+      "title": "Which mailbox?",
+      "start": 948,
+      "end": 960,
+      "locks": [
+        949,
+        958
+      ],
+      "views": [
+        "P",
+        "H"
+      ],
+      "caption": "Each row gets a number called its address, like a house on a street.",
+      "note": "Four teaching addresses 00–11. Highlight only one decoded row."
+    },
+    {
+      "id": "09.08",
+      "ch": 9,
+      "i": 7,
+      "title": "Jump to a row",
+      "start": 960,
+      "end": 973,
+      "locks": [
+        961,
+        971
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "In random access memory, or RAM, we can jump straight to the row we want.",
+      "note": "Random describes access order. Different requests can take different times."
+    },
+    {
+      "id": "09.09",
+      "ch": 9,
+      "i": 8,
+      "title": "Use less space",
+      "start": 973,
+      "end": 985,
+      "locks": [
+        974,
+        983
+      ],
+      "views": [
+        "H",
+        "X"
+      ],
+      "caption": "This tiny loop holds a bit as long as the power stays on.",
+      "note": "Six-transistor static RAM example. Random access means choosing an address directly. Real arrays include column selection."
+    },
+    {
+      "id": "09.10",
+      "ch": 9,
+      "i": 9,
+      "title": "Pack in more",
+      "start": 985,
+      "end": 999,
+      "locks": [
+        986,
+        997
+      ],
+      "views": [
+        "X",
+        "F"
+      ],
+      "caption": "Dynamic memory saves space by storing charge, but we must top it up as it leaks away.",
+      "note": "A capacitor holds charge. DRAM read and restore are simplified. Retention · later, with a compressed clock."
+    },
+    {
+      "id": "09.11",
+      "ch": 9,
+      "i": 10,
+      "title": "Find a value quickly",
+      "start": 999,
+      "end": 1011,
+      "locks": [
+        1000,
+        1009
+      ],
+      "views": [
+        "F",
+        "W"
+      ],
+      "caption": "A cache keeps copies close by so we can get them faster next time.",
+      "note": "Example hierarchy with L1, L2, shared L3 and RAM on inspection. No universal timings."
+    },
+    {
+      "id": "10.01",
+      "ch": 10,
+      "i": 0,
+      "title": "Give the machine a job",
+      "start": 1011,
+      "end": 1030,
+      "locks": [
+        1012,
+        1028
+      ],
+      "views": [
+        "W",
+        "H"
+      ],
+      "caption": "The central processing unit, or CPU, follows a list of steps called instructions.",
+      "note": "Teaching core with 32-bit registers. Zero-pad the previous example."
+    },
+    {
+      "id": "10.02",
+      "ch": 10,
+      "i": 1,
+      "title": "A common rhythm",
+      "start": 1030,
+      "end": 1042,
+      "locks": [
+        1031,
+        1040
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "A fast CPU clock can tick billions of times a second.",
+      "note": "Illustrative gigahertz processor. A tick and an instruction are different units."
+    },
+    {
+      "id": "10.03",
+      "ch": 10,
+      "i": 2,
+      "title": "Choose a job",
+      "start": 1042,
+      "end": 1056,
+      "locks": [
+        1043,
+        1054
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "The arithmetic and logic unit, or ALU, can add numbers or apply rules like AND.",
+      "note": "AND gives 1 and XOR gives 6. A bundle of wires carrying bits together is labeled bus after it moves."
+    },
+    {
+      "id": "10.04",
+      "ch": 10,
+      "i": 3,
+      "title": "Point to the next job",
+      "start": 1056,
+      "end": 1068,
+      "locks": [
+        1057,
+        1066
+      ],
+      "views": [
+        "H",
+        "P"
+      ],
+      "caption": "A register called the program counter holds the address of the next instruction.",
+      "note": "Aligned RV32I example without compressed instructions. The address is a byte address."
+    },
+    {
+      "id": "10.05",
+      "ch": 10,
+      "i": 4,
+      "title": "Fetch",
+      "start": 1068,
+      "end": 1080,
+      "locks": [
+        1069,
+        1078
+      ],
+      "views": [
+        "P",
+        "H"
+      ],
+      "caption": "The CPU fetches the bits of that instruction from memory.",
+      "note": "Show a hit for the default. PC advances by four in this example. Stall on a miss."
+    },
+    {
+      "id": "10.06",
+      "ch": 10,
+      "i": 5,
+      "title": "Decode the job",
+      "start": 1080,
+      "end": 1093,
+      "locks": [
+        1081,
+        1091
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "The control unit decodes those bits to find the job and the registers to use.",
+      "note": "Tick two, ADD word 0x00A58533. Exact fields below. No new arithmetic during decode."
+    },
+    {
+      "id": "10.07",
+      "ch": 10,
+      "i": 6,
+      "title": "Read before writing",
+      "start": 1093,
+      "end": 1103,
+      "locks": [
+        1094,
+        1101
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "Register eleven holds three and register ten holds five.",
+      "note": "Read during the decode phase. Register 10 is both source and later destination."
+    },
+    {
+      "id": "10.08",
+      "ch": 10,
+      "i": 7,
+      "title": "Execute",
+      "start": 1103,
+      "end": 1118,
+      "locks": [
+        1104,
+        1110,
+        1116
+      ],
+      "views": [
+        "H",
+        "C",
+        "F"
+      ],
+      "caption": "The ALU adds three and five while the old five stays in its register.",
+      "note": "Show the upper 28 zero bits collapsed. The carry path is one teaching circuit."
+    },
+    {
+      "id": "10.09",
+      "ch": 10,
+      "i": 8,
+      "title": "Write back",
+      "start": 1118,
+      "end": 1130,
+      "locks": [
+        1119,
+        1128
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "On the next tick, the CPU writes eight back into register ten.",
+      "note": "Control trace includes operand selection, ALU operation, write enable, memory and branch enables. No data-memory store."
+    },
+    {
+      "id": "10.10",
+      "ch": 10,
+      "i": 9,
+      "title": "Fill the line",
+      "start": 1130,
+      "end": 1142,
+      "locks": [
+        1131,
+        1140
+      ],
+      "views": [
+        "H",
+        "P"
+      ],
+      "caption": "In a pipeline, one instruction can start while another is still finishing.",
+      "note": "Separate pipeline illustration. The four phases above are one valid schedule for a teaching core. They do not time TinyQV."
+    },
+    {
+      "id": "10.11",
+      "ch": 10,
+      "i": 10,
+      "title": "Locate the hardware",
+      "start": 1142,
+      "end": 1153,
+      "locks": [
+        1143,
+        1151
+      ],
+      "views": [
+        "P",
+        "C"
+      ],
+      "caption": "Where will all those switches and wires fit on a chip?",
+      "note": "Move from execution back to design with a visible change of clock."
+    },
+    {
+      "id": "11.01",
+      "ch": 11,
+      "i": 0,
+      "title": "Specify a result",
+      "start": 1153,
+      "end": 1171,
+      "locks": [
+        1154,
+        1169
+      ],
+      "views": [
+        "C",
+        "F"
+      ],
+      "caption": "First, we spell out what we want each part to do.",
+      "note": "Design view · before fabrication. TinyQV is a RISC-V CPU inside Borg. The four-bit slice is part of a wider calculation."
+    },
+    {
+      "id": "11.02",
+      "ch": 11,
+      "i": 1,
+      "title": "Write and check",
+      "start": 1171,
+      "end": 1183,
+      "locks": [
+        1172,
+        1181
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "This line of code tells the adder to add two numbers and a carry.",
+      "note": "Chisel source emits hardware descriptions. Label the generated SystemVerilog stage. Distinguish a software statement from a connected circuit."
+    },
+    {
+      "id": "11.03",
+      "ch": 11,
+      "i": 2,
+      "title": "Turn rules into gates",
+      "start": 1183,
+      "end": 1196,
+      "locks": [
+        1184,
+        1194
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "A tool turns those rules into a set of wired gates in a step called synthesis.",
+      "note": "Use the real CPU control example below, explicitly identified separately from the addition. The displayed sum decomposition is illustrative."
+    },
+    {
+      "id": "11.04",
+      "ch": 11,
+      "i": 3,
+      "title": "Find room",
+      "start": 1196,
+      "end": 1208,
+      "locks": [
+        1197,
+        1206
+      ],
+      "views": [
+        "H",
+        "P"
+      ],
+      "caption": "Finding a spot for each gate on the chip is called placement.",
+      "note": "Free edits in a copy labeled sandbox. Restore the submitted placement before entering its geometry."
+    },
+    {
+      "id": "11.05",
+      "ch": 11,
+      "i": 4,
+      "title": "Join the pins",
+      "start": 1208,
+      "end": 1221,
+      "locks": [
+        1209,
+        1219
+      ],
+      "views": [
+        "P",
+        "X"
+      ],
+      "caption": "Routing finds paths for the wires so signals can reach the next gate in time.",
+      "note": "Illustrative timing check, including setup and hold. Avoid invented delay for a real net."
+    },
+    {
+      "id": "11.06",
+      "ch": 11,
+      "i": 5,
+      "title": "Check and hand off",
+      "start": 1221,
+      "end": 1233,
+      "locks": [
+        1222,
+        1231
+      ],
+      "views": [
+        "X",
+        "P"
+      ],
+      "caption": "We check the gaps and connections, then save a map called a layout.",
+      "note": "DRC and LVS test different things. GDSII and OASIS are layout formats. This project ships OASIS."
+    },
+    {
+      "id": "11.07",
+      "ch": 11,
+      "i": 6,
+      "title": "A real zoom",
+      "start": 1233,
+      "end": 1247,
+      "locks": [
+        1234,
+        1240,
+        1245
+      ],
+      "views": [
+        "P",
+        "X",
+        "C"
+      ],
+      "caption": "Here’s a real NAND gate on the map sent to Tiny Tapeout.",
+      "note": "Use measured in-plane geometry from the pinned file. One verified cell type, with no unsupported instance or net correspondence."
+    },
+    {
+      "id": "11.08",
+      "ch": 11,
+      "i": 7,
+      "title": "Lift the layers",
+      "start": 1247,
+      "end": 1259,
+      "locks": [
+        1248,
+        1257
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "A tiny metal link called a via joins wires on different layers.",
+      "note": "Height exaggerated. Use the six observed routing layer names below. The 72-layer study stays separate."
+    },
+    {
+      "id": "11.09",
+      "ch": 11,
+      "i": 8,
+      "title": "From file to factory",
+      "start": 1259,
+      "end": 1272,
+      "locks": [
+        1260,
+        1270
+      ],
+      "views": [
+        "X",
+        "W"
+      ],
+      "caption": "A chip factory, or fab, uses the map to make many chips on one wafer.",
+      "note": "Mask preparation → cleanroom · later. Switch to a generic process, independent of the IHP example."
+    },
+    {
+      "id": "11.10",
+      "ch": 11,
+      "i": 9,
+      "title": "Lay down a film",
+      "start": 1272,
+      "end": 1285,
+      "locks": [
+        1273,
+        1283
+      ],
+      "views": [
+        "W",
+        "M"
+      ],
+      "caption": "Spinning the wafer spreads a thin coat of resist, a material that changes in light.",
+      "note": "Oxidation → coat → bake · later. Oxidation consumes silicon. Film thickness enlarged."
+    },
+    {
+      "id": "11.11",
+      "ch": 11,
+      "i": 10,
+      "title": "Print a pattern",
+      "start": 1285,
+      "end": 1297,
+      "locks": [
+        1286,
+        1295
+      ],
+      "views": [
+        "M",
+        "X"
+      ],
+      "caption": "Shining light through a stencil to copy its pattern is called photolithography.",
+      "note": "Separate transmissive optical example, simplified projection and positive resist. No claim about IHP exposure tools."
+    },
+    {
+      "id": "11.12",
+      "ch": 11,
+      "i": 11,
+      "title": "A different way to focus",
+      "start": 1297,
+      "end": 1310,
+      "locks": [
+        1298,
+        1308
+      ],
+      "views": [
+        "X",
+        "W"
+      ],
+      "caption": "Ordinary lenses soak up extreme ultraviolet light, so this machine uses mirrors to focus it.",
+      "note": "Advanced ASML NXE comparison, 13.5 nm wavelength in vacuum, reflective reticle, fourfold linear reduction. No transmissive EUV lens."
+    },
+    {
+      "id": "11.13",
+      "ch": 11,
+      "i": 12,
+      "title": "Reveal the openings",
+      "start": 1310,
+      "end": 1322,
+      "locks": [
+        1311,
+        1320
+      ],
+      "views": [
+        "W",
+        "X"
+      ],
+      "caption": "A liquid called developer washes away the spots where light hit this coating.",
+      "note": "Exposure → bake → develop · later. Positive-tone example."
+    },
+    {
+      "id": "11.14",
+      "ch": 11,
+      "i": 13,
+      "title": "Remove material",
+      "start": 1322,
+      "end": 1332,
+      "locks": [
+        1323,
+        1330
+      ],
+      "views": [
+        "X",
+        "X"
+      ],
+      "caption": "Etching cuts into the layer below through those openings.",
+      "note": "Etch → strip · later. Finite selectivity. The streaks are a process diagram."
+    },
+    {
+      "id": "11.15",
+      "ch": 11,
+      "i": 14,
+      "title": "Choose the conducting areas",
+      "start": 1332,
+      "end": 1346,
+      "locks": [
+        1333,
+        1344
+      ],
+      "views": [
+        "X",
+        "C"
+      ],
+      "caption": "Now we can add atoms in just the spots where we want to change how current flows.",
+      "note": "Implant → anneal · later. Show a spread of depths. This happens before the finished metal stack."
+    },
+    {
+      "id": "11.16",
+      "ch": 11,
+      "i": 15,
+      "title": "Make a switch",
+      "start": 1346,
+      "end": 1358,
+      "locks": [
+        1347,
+        1356
+      ],
+      "views": [
+        "C",
+        "X"
+      ],
+      "caption": "It takes several patterns lined up just right to make one transistor.",
+      "note": "Generic process · later. Separate planar and advanced fin examples with different integration sequences."
+    },
+    {
+      "id": "11.17",
+      "ch": 11,
+      "i": 16,
+      "title": "Connect many switches",
+      "start": 1358,
+      "end": 1370,
+      "locks": [
+        1359,
+        1368
+      ],
+      "views": [
+        "X",
+        "H"
+      ],
+      "caption": "Copper fills the grooves to link switches while the walls keep the wires apart.",
+      "note": "Trench → barrier → seed → plating → polish · later. Generic copper example. Distinguish seed deposition from bulk fill."
+    },
+    {
+      "id": "11.18",
+      "ch": 11,
+      "i": 17,
+      "title": "Read the wheel",
+      "start": 1370,
+      "end": 1396,
+      "locks": [
+        1371,
+        1394
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "With each trip around the wheel, a new pattern helps build up the chip.",
+      "note": "Repeat · weeks compressed, variable route. An advanced example can have 70+ patterned layers. Neither 70 wires nor 70 metal levels. Keep alignment and inspection visible."
+    },
+    {
+      "id": "11.19",
+      "ch": 11,
+      "i": 18,
+      "title": "Test and cut",
+      "start": 1396,
+      "end": 1408,
+      "locks": [
+        1397,
+        1406
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "We test the chips, then saw the wafer into small pieces called dies.",
+      "note": "Probe → dicing · later. Use sample test results and visible material lost to the blade."
+    },
+    {
+      "id": "11.20",
+      "ch": 11,
+      "i": 19,
+      "title": "Get a connection out",
+      "start": 1408,
+      "end": 1420,
+      "locks": [
+        1409,
+        1418
+      ],
+      "views": [
+        "P",
+        "C"
+      ],
+      "caption": "A package protects the die and links its tiny wires to bigger pins.",
+      "note": "Assembly · later. Distinct packaging options. No claim this die is the whole Borg shuttle or an H100."
+    },
+    {
+      "id": "11.21",
+      "ch": 11,
+      "i": 20,
+      "title": "Reach the board",
+      "start": 1420,
+      "end": 1433,
+      "locks": [
+        1421,
+        1431
+      ],
+      "views": [
+        "C",
+        "W"
+      ],
+      "caption": "We solder the package to a circuit board that links it to power and other chips.",
+      "note": "Placement → reflow → test · later. Leave the board unpowered until assembly is complete. Show an inspection inset for power and cooling."
+    },
+    {
+      "id": "12.01",
+      "ch": 12,
+      "i": 0,
+      "title": "Hard to read",
+      "start": 1433,
+      "end": 1451,
+      "locks": [
+        1434,
+        1449
+      ],
+      "views": [
+        "W",
+        "F"
+      ],
+      "caption": "One wrong bit can send our answer to the wrong register.",
+      "note": "Execution view. Use the same verified ADD as section 10."
+    },
+    {
+      "id": "12.02",
+      "ch": 12,
+      "i": 1,
+      "title": "Give bits names",
+      "start": 1451,
+      "end": 1463,
+      "locks": [
+        1452,
+        1461
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "Assembly lets us write short names like ADD in place of bit patterns.",
+      "note": "RISC-V names a0 and a1 refer to registers 10 and 11. The assembler encodes the instruction."
+    },
+    {
+      "id": "12.03",
+      "ch": 12,
+      "i": 2,
+      "title": "Four ways to read plus",
+      "start": 1463,
+      "end": 1475,
+      "locks": [
+        1464,
+        1473
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "In both Python and C, we can write the same simple plus sign.",
+      "note": "Two parallel source examples. Python integers and C unsigned arithmetic differ. No Python-to-C translation claimed."
+    },
+    {
+      "id": "12.04",
+      "ch": 12,
+      "i": 3,
+      "title": "Compile one function",
+      "start": 1475,
+      "end": 1488,
+      "locks": [
+        1476,
+        1486
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "A compiler turns our line of C into instructions this CPU can run.",
+      "note": "Preprocess, parse, optimize and generate for the checked RV32I function. The result may stay in a register."
+    },
+    {
+      "id": "12.05",
+      "ch": 12,
+      "i": 4,
+      "title": "Make it runnable",
+      "start": 1488,
+      "end": 1501,
+      "locks": [
+        1489,
+        1499
+      ],
+      "views": [
+        "H",
+        "P"
+      ],
+      "caption": "A linker joins the pieces of our program and a loader puts it in memory.",
+      "note": "Show RET separately. Linking and loading are conceptual extensions of the inspected object."
+    },
+    {
+      "id": "12.06",
+      "ch": 12,
+      "i": 5,
+      "title": "Replay the exact line",
+      "start": 1501,
+      "end": 1521,
+      "locks": [
+        1502,
+        1511,
+        1519
+      ],
+      "views": [
+        "P",
+        "H",
+        "C"
+      ],
+      "caption": "Watch the wire worth one light up as four changes to five.",
+      "note": "The prior bus value is staged. Register ten already contained five. No new instruction fields appear."
+    },
+    {
+      "id": "12.07",
+      "ch": 12,
+      "i": 6,
+      "title": "Enter the carry transistor",
+      "start": 1521,
+      "end": 1541,
+      "locks": [
+        1522,
+        1531,
+        1539
+      ],
+      "views": [
+        "C",
+        "X",
+        "F"
+      ],
+      "caption": "That switch pulls the NAND wire low, so the NOT gate turns on the first carry.",
+      "note": "Exact chosen teaching topology in the appendix. The CPU instruction specifies a result, with many valid physical implementations."
+    },
+    {
+      "id": "12.08",
+      "ch": 12,
+      "i": 7,
+      "title": "Return to x",
+      "start": 1541,
+      "end": 1563,
+      "locks": [
+        1542,
+        1552,
+        1561
+      ],
+      "views": [
+        "F",
+        "H",
+        "W"
+      ],
+      "caption": "Once the carries settle, a clock tick saves eight as x.",
+      "note": "The four-bit locator persists until writeback. The camera reverses direction while simulated time keeps moving forward."
+    },
+    {
+      "id": "12.09",
+      "ch": 12,
+      "i": 8,
+      "title": "Share the computer",
+      "start": 1563,
+      "end": 1575,
+      "locks": [
+        1564,
+        1573
+      ],
+      "views": [
+        "W",
+        "H"
+      ],
+      "caption": "The operating system gives each app a turn on the CPU.",
+      "note": "Single-core scheduling illustration. Multicore execution can also be simultaneous. Timer interrupts differ from clock edges."
+    },
+    {
+      "id": "12.10",
+      "ch": 12,
+      "i": 9,
+      "title": "Keep work separate",
+      "start": 1575,
+      "end": 1587,
+      "locks": [
+        1576,
+        1585
+      ],
+      "views": [
+        "H",
+        "P"
+      ],
+      "caption": "It also keeps each app’s private memory out of reach of the others.",
+      "note": "Page table and permission checks in a separate general-purpose system. No assumption that Borg runs this OS."
+    },
+    {
+      "id": "12.11",
+      "ch": 12,
+      "i": 10,
+      "title": "Send the message",
+      "start": 1587,
+      "end": 1599,
+      "locks": [
+        1588,
+        1597
+      ],
+      "views": [
+        "P",
+        "W"
+      ],
+      "caption": "Your chat app asks the operating system to send your words over the network.",
+      "note": "Drivers, buffering and permissions simplified. The little sum function itself performs no network operation."
+    },
+    {
+      "id": "13.01",
+      "ch": 13,
+      "i": 0,
+      "title": "Bring back the question",
+      "start": 1599,
+      "end": 1617,
+      "locks": [
+        1600,
+        1615
+      ],
+      "views": [
+        "W",
+        "F"
+      ],
+      "caption": "Each letter in this question fits into eight bits, just like the letter A.",
+      "note": "W = 87 = 01010111. Question text only. Analysis jumps to the receiving service, with transport replayed in 17."
+    },
+    {
+      "id": "13.02",
+      "ch": 13,
+      "i": 1,
+      "title": "Try two extremes",
+      "start": 1617,
+      "end": 1629,
+      "locks": [
+        1618,
+        1627
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "Letters make long lists and a list of whole words can miss new spellings.",
+      "note": "Whole-word and character methods can work. This is a tradeoff."
+    },
+    {
+      "id": "13.03",
+      "ch": 13,
+      "i": 2,
+      "title": "Learn reusable pieces",
+      "start": 1629,
+      "end": 1641,
+      "locks": [
+        1630,
+        1639
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "A computer can learn useful chunks by joining pairs it sees together often.",
+      "note": "Miniature byte-pair encoding lesson. The actual tokenizer uses an existing merge ranking with its own splitting rules."
+    },
+    {
+      "id": "13.04",
+      "ch": 13,
+      "i": 3,
+      "title": "Use the real splitter",
+      "start": 1641,
+      "end": 1652,
+      "locks": [
+        1642,
+        1650
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "This tool splits our question into seven chunks called tokens.",
+      "note": "Use the verified o200k_base encoding in the worked example. Display the exact original bytes on inspection."
+    },
+    {
+      "id": "13.05",
+      "ch": 13,
+      "i": 4,
+      "title": "Numbers on drawers",
+      "start": 1652,
+      "end": 1665,
+      "locks": [
+        1653,
+        1663
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "Each token gets a number called its ID, like a label on a drawer.",
+      "note": "IDs are table keys. A bigger ID says nothing about meaning or importance. Reuse the same shape at every occurrence."
+    },
+    {
+      "id": "13.06",
+      "ch": 13,
+      "i": 5,
+      "title": "A space changes the key",
+      "start": 1665,
+      "end": 1677,
+      "locks": [
+        1666,
+        1675
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "Take away the space before France and we get a different ID.",
+      "note": "Test the pieces in isolation. Re-encode the entire sentence when editing because neighboring boundaries can change."
+    },
+    {
+      "id": "13.07",
+      "ch": 13,
+      "i": 6,
+      "title": "What is missing?",
+      "start": 1677,
+      "end": 1690,
+      "locks": [
+        1678,
+        1688
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "Two IDs can sit side by side even when their words mean very different things.",
+      "note": "This is the need for useful coordinates. Keep the actual seven IDs visible for the next handoff."
+    },
+    {
+      "id": "14.01",
+      "ch": 14,
+      "i": 0,
+      "title": "Two clues",
+      "start": 1690,
+      "end": 1710,
+      "locks": [
+        1691,
+        1708
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "For a color, we could measure how red it is and how bright it is.",
+      "note": "Handpicked features to teach coordinates. The model learns different features."
+    },
+    {
+      "id": "14.02",
+      "ch": 14,
+      "i": 1,
+      "title": "Draw an arrow",
+      "start": 1710,
+      "end": 1722,
+      "locks": [
+        1711,
+        1720
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "These two numbers form a list called a vector, drawn here as an arrow.",
+      "note": "Ordered components, same scale on both axes. Higher-dimensional lists need other views."
+    },
+    {
+      "id": "14.03",
+      "ch": 14,
+      "i": 2,
+      "title": "Compare directions",
+      "start": 1722,
+      "end": 1735,
+      "locks": [
+        1723,
+        1733
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "Arrows pointing the same way show the same mix of red and brightness in our example.",
+      "note": "This interpretation depends on the features. No universal similarity rule for arbitrary vectors."
+    },
+    {
+      "id": "14.04",
+      "ch": 14,
+      "i": 3,
+      "title": "Make a product with the adder",
+      "start": 1735,
+      "end": 1747,
+      "locks": [
+        1736,
+        1745
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "To multiply two by three, our adder can add three copies of two.",
+      "note": "Whole numbers first. Real multipliers can add shifted partial products in parallel. Fractions and signed quantities need an appropriate representation."
+    },
+    {
+      "id": "14.05",
+      "ch": 14,
+      "i": 4,
+      "title": "Multiply and add",
+      "start": 1747,
+      "end": 1759,
+      "locks": [
+        1748,
+        1757
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "Multiply matching numbers and add them to get one score called a dot product.",
+      "note": "Default dot product 5. Length also matters. Negative numbers reverse direction."
+    },
+    {
+      "id": "14.06",
+      "ch": 14,
+      "i": 5,
+      "title": "Which way?",
+      "start": 1759,
+      "end": 1772,
+      "locks": [
+        1760,
+        1770
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "For arrows of the same length, a bigger dot product means a closer match in direction.",
+      "note": "At fixed nonzero lengths the score depends on the cosine of their angle."
+    },
+    {
+      "id": "14.07",
+      "ch": 14,
+      "i": 6,
+      "title": "From one row to a table",
+      "start": 1772,
+      "end": 1784,
+      "locks": [
+        1773,
+        1782
+      ],
+      "views": [
+        "H",
+        "P"
+      ],
+      "caption": "A grid of numbers in rows and columns is called a matrix.",
+      "note": "The shared dimension must match. Keep row and column indices outside the arithmetic."
+    },
+    {
+      "id": "14.08",
+      "ch": 14,
+      "i": 7,
+      "title": "Make one answer square",
+      "start": 1784,
+      "end": 1796,
+      "locks": [
+        1785,
+        1794
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "A row and a column meet in each square, where their dot product goes.",
+      "note": "Use the exact 2 × 2 example below. Never overwrite either input."
+    },
+    {
+      "id": "14.09",
+      "ch": 14,
+      "i": 8,
+      "title": "Multiply the whole table",
+      "start": 1796,
+      "end": 1808,
+      "locks": [
+        1797,
+        1806
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "Each square can get its answer without waiting for the other squares.",
+      "note": "Show a dependency if the next table uses this result. The question still has IDs at this point."
+    },
+    {
+      "id": "14.10",
+      "ch": 14,
+      "i": 9,
+      "title": "Race the same work",
+      "start": 1808,
+      "end": 1821,
+      "locks": [
+        1809,
+        1819
+      ],
+      "views": [
+        "H",
+        "W"
+      ],
+      "caption": "A graphics processing unit, or GPU, can work on many squares at once.",
+      "note": "One serial worker is a baseline. CPUs also have multiple cores and vector instructions. Use operation counts, never invented fps."
+    },
+    {
+      "id": "14.11",
+      "ch": 14,
+      "i": 10,
+      "title": "Inside the package",
+      "start": 1821,
+      "end": 1834,
+      "locks": [
+        1822,
+        1832
+      ],
+      "views": [
+        "W",
+        "C"
+      ],
+      "caption": "Inside a GPU, thousands of tiny parts can do math side by side.",
+      "note": "Example High-bandwidth memory (HBM). H100 SXM, 80 billion transistors, 132 active streaming multiprocessors and 16,896 FP32 CUDA cores. A lane differs from a full CPU core."
+    },
+    {
+      "id": "14.12",
+      "ch": 14,
+      "i": 11,
+      "title": "Keep a group busy",
+      "start": 1834,
+      "end": 1847,
+      "locks": [
+        1835,
+        1845
+      ],
+      "views": [
+        "C",
+        "H"
+      ],
+      "caption": "If workers share one set of orders, some must wait while others take a different path.",
+      "note": "NVIDIA warp of 32 threads. Distinguish SIMT threads from SIMD data on inspection. No guaranteed one-tick completion."
+    },
+    {
+      "id": "14.13",
+      "ch": 14,
+      "i": 12,
+      "title": "Take a tile",
+      "start": 1847,
+      "end": 1860,
+      "locks": [
+        1848,
+        1858
+      ],
+      "views": [
+        "H",
+        "P"
+      ],
+      "caption": "A tensor core can multiply and add a whole block of numbers as one job.",
+      "note": "Four-by-four teaching tile for D = AB + C. Hardware shapes and latency vary. Floating-point units differ from our four-bit adder."
+    },
+    {
+      "id": "14.14",
+      "ch": 14,
+      "i": 13,
+      "title": "Feed the workers",
+      "start": 1860,
+      "end": 1873,
+      "locks": [
+        1861,
+        1871
+      ],
+      "views": [
+        "P",
+        "X"
+      ],
+      "caption": "Keeping numbers close lets the GPU spend less time waiting for them to arrive.",
+      "note": "High-bandwidth memory (HBM). H100 SXM 80 GB, peak memory bandwidth 3.35 TB/s. Distinguish measured from peak. The tile becomes the next pair of inputs."
+    },
+    {
+      "id": "15.01",
+      "ch": 15,
+      "i": 0,
+      "title": "Guess the color",
+      "start": 1873,
+      "end": 1888,
+      "locks": [
+        1874,
+        1886
+      ],
+      "views": [
+        "X",
+        "F"
+      ],
+      "caption": "Can you guess the hidden color from where the dot sits?",
+      "note": "Made-up data. The two inputs are horizontal and vertical position. Shapes also mark the target colors."
+    },
+    {
+      "id": "15.02",
+      "ch": 15,
+      "i": 1,
+      "title": "Give a clue more say",
+      "start": 1888,
+      "end": 1900,
+      "locks": [
+        1889,
+        1898
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "A weight is a dial that sets how much one clue counts.",
+      "note": "Show the sign as well as the width. Width alone represents magnitude."
+    },
+    {
+      "id": "15.03",
+      "ch": 15,
+      "i": 2,
+      "title": "Move the line",
+      "start": 1900,
+      "end": 1912,
+      "locks": [
+        1901,
+        1910
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "This extra number, the bias, moves the line between red and blue.",
+      "note": "Hold both nonzero weights fixed for the demonstration. If both are zero the prediction is constant."
+    },
+    {
+      "id": "15.04",
+      "ch": 15,
+      "i": 3,
+      "title": "Make a guess",
+      "start": 1912,
+      "end": 1924,
+      "locks": [
+        1913,
+        1922
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "A neuron adds up the weighted clues, then bends that score into a guess.",
+      "note": "Sigmoid example. Other neurons can use other curves."
+    },
+    {
+      "id": "15.05",
+      "ch": 15,
+      "i": 4,
+      "title": "How far off?",
+      "start": 1924,
+      "end": 1935,
+      "locks": [
+        1925,
+        1933
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "The size of this square measures our mistake, or loss.",
+      "note": "Use squared error on this task. Blue = 1, red = 0."
+    },
+    {
+      "id": "15.06",
+      "ch": 15,
+      "i": 5,
+      "title": "Which way?",
+      "start": 1935,
+      "end": 1946,
+      "locks": [
+        1936,
+        1944
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "A small turn shows which way might cut the loss.",
+      "note": "Small trial steps illustrate slope. A flat spot can give little guidance."
+    },
+    {
+      "id": "15.07",
+      "ch": 15,
+      "i": 6,
+      "title": "Practice",
+      "start": 1946,
+      "end": 1957,
+      "locks": [
+        1947,
+        1955
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "Changing the dials as we learn from mistakes is called training.",
+      "note": "Graph computed losses, including any rises. Hold back test points from training."
+    },
+    {
+      "id": "15.08",
+      "ch": 15,
+      "i": 7,
+      "title": "Find the limit",
+      "start": 1957,
+      "end": 1968,
+      "locks": [
+        1958,
+        1966
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "No straight line can cut the middle away from the ring.",
+      "note": "Choose points with overlapping convex hulls. A single sigmoid threshold gives a straight boundary."
+    },
+    {
+      "id": "15.09",
+      "ch": 15,
+      "i": 8,
+      "title": "Why bend the line?",
+      "start": 1968,
+      "end": 1980,
+      "locks": [
+        1969,
+        1978
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "Bending each score lets us build a curved border from many small guesses.",
+      "note": "Stacking affine maps alone gives another affine map."
+    },
+    {
+      "id": "15.10",
+      "ch": 15,
+      "i": 9,
+      "title": "Join small guesses",
+      "start": 1980,
+      "end": 1991,
+      "locks": [
+        1981,
+        1989
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "A neural network joins small guesses to solve a harder problem.",
+      "note": "Show the six-unit ring example with saved weights. Refit it after the close-up below. No promise of perfect separation."
+    },
+    {
+      "id": "15.11",
+      "ch": 15,
+      "i": 10,
+      "title": "One row at a time",
+      "start": 1991,
+      "end": 2002,
+      "locks": [
+        1992,
+        2000
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "A group of neurons working side by side makes one layer.",
+      "note": "Use one row of weights per neuron."
+    },
+    {
+      "id": "15.12",
+      "ch": 15,
+      "i": 11,
+      "title": "Trace one wrong guess",
+      "start": 2002,
+      "end": 2016,
+      "locks": [
+        2003,
+        2009,
+        2014
+      ],
+      "views": [
+        "F",
+        "H",
+        "C"
+      ],
+      "caption": "When we guess too little blue, which dials could help us fix it?",
+      "note": "Fresh two-hidden-unit sigmoid example. Input [1,1], hidden weights all zero, output weights [1,−1], all biases fixed at zero. Both last dials can increase to lower the loss."
+    },
+    {
+      "id": "15.13",
+      "ch": 15,
+      "i": 12,
+      "title": "Send the blame back",
+      "start": 2016,
+      "end": 2032,
+      "locks": [
+        2017,
+        2024,
+        2030
+      ],
+      "views": [
+        "C",
+        "H",
+        "F"
+      ],
+      "caption": "We trace the mistake backward to see which way each dial should turn, a step called backpropagation.",
+      "note": "Blame means sensitivity. For the default, the slope of squared loss at the last pre-curve sum is −0.25. Slopes for the two output weights are −0.125 each. Multiplying by the original outgoing weights and the local S-curve slope 0.25 gives −0.0625 for both first-branch weights and +0.0625 for both second-branch weights."
+    },
+    {
+      "id": "15.14",
+      "ch": 15,
+      "i": 13,
+      "title": "Make the fix",
+      "start": 2032,
+      "end": 2047,
+      "locks": [
+        2033,
+        2039,
+        2045
+      ],
+      "views": [
+        "F",
+        "H",
+        "F"
+      ],
+      "caption": "Turning all six dials a little brings our guess closer to blue and cuts the loss.",
+      "note": "Subtract 0.8 times each saved slope. Hidden rows become [0.05,0.05] and [−0.05,−0.05], output weights [1.1,−0.9]. Compute before rounding. The next loss is 0.2139807214 on this point. Keep the ring graph separate."
+    },
+    {
+      "id": "15.15",
+      "ch": 15,
+      "i": 14,
+      "title": "Freeze the dials",
+      "start": 2047,
+      "end": 2059,
+      "locks": [
+        2048,
+        2057
+      ],
+      "views": [
+        "F",
+        "W"
+      ],
+      "caption": "Using the trained network to make a fresh guess is called inference.",
+      "note": "Keep all learned weights fixed during inference."
+    },
+    {
+      "id": "16a.01",
+      "ch": 16,
+      "i": 0,
+      "title": "Fill the gap",
+      "start": 2059,
+      "end": 2074,
+      "locks": [
+        2060,
+        2072
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "A language model learns to guess the next piece of text.",
+      "note": "Keep Toy example · illustrative probabilities visible through the model recap. A piece can be part of a word."
+    },
+    {
+      "id": "16a.02",
+      "ch": 16,
+      "i": 1,
+      "title": "Practice on text",
+      "start": 2074,
+      "end": 2085,
+      "locks": [
+        2075,
+        2083
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "A bad guess can change lots of weights here too.",
+      "note": "Training illustration. Sources explain that next-token loss is negative log probability. The color game used a different loss."
+    },
+    {
+      "id": "16a.03",
+      "ch": 16,
+      "i": 2,
+      "title": "Long before you ask",
+      "start": 2085,
+      "end": 2097,
+      "locks": [
+        2086,
+        2095
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "A big model can practice billions of times before you use it.",
+      "note": "Training · time compressed. A mix of public, licensed and created text is possible. This view skips later tuning."
+    },
+    {
+      "id": "16a.04",
+      "ch": 16,
+      "i": 3,
+      "title": "Find a drawer",
+      "start": 2097,
+      "end": 2107,
+      "locks": [
+        2098,
+        2105
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "The ID tells us which drawer to open.",
+      "note": "Use the actual IDs from section 13. The small replay remaps these to fourteen slots."
+    },
+    {
+      "id": "16a.05",
+      "ch": 16,
+      "i": 4,
+      "title": "Teach the drawer",
+      "start": 2107,
+      "end": 2117,
+      "locks": [
+        2108,
+        2115
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "Practice also tunes the numbers inside each drawer.",
+      "note": "Separate practice example. Freeze it before returning to the hand-set replay."
+    },
+    {
+      "id": "16a.06",
+      "ch": 16,
+      "i": 5,
+      "title": "Name the row",
+      "start": 2117,
+      "end": 2128,
+      "locks": [
+        2118,
+        2126
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "The row a model learns for a token is its embedding.",
+      "note": "Use a short example row. Real models often use thousands of numbers per token."
+    },
+    {
+      "id": "16a.07",
+      "ch": 16,
+      "i": 6,
+      "title": "Same word, new clue",
+      "start": 2128,
+      "end": 2140,
+      "locks": [
+        2129,
+        2138
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "“Capital” starts with the same numbers in “capital city” and “capital letter.”",
+      "note": "Read each whole phrase at its last position. The earlier state cannot read forward."
+    },
+    {
+      "id": "16a.08",
+      "ch": 16,
+      "i": 7,
+      "title": "Keep the order",
+      "start": 2140,
+      "end": 2150,
+      "locks": [
+        2141,
+        2148
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "The order of the pieces matters too.",
+      "note": "Larger models may encode position in several ways. The miniature uses the visible prefix and active piece."
+    },
+    {
+      "id": "16a.09",
+      "ch": 16,
+      "i": 8,
+      "title": "Which words help?",
+      "start": 2150,
+      "end": 2160,
+      "locks": [
+        2151,
+        2158
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "Some words give us better clues than others.",
+      "note": "Hand-set shares to motivate attention. Reset before running the actual numbers."
+    },
+    {
+      "id": "16a.10",
+      "ch": 16,
+      "i": 9,
+      "title": "A map made by hand",
+      "start": 2160,
+      "end": 2172,
+      "locks": [
+        2161,
+        2170
+      ],
+      "views": [
+        "H",
+        "C"
+      ],
+      "caption": "Here the same move takes us from each country to its capital.",
+      "note": "Hand-placed teaching example in three dimensions. The map supplies no scores or answer to the replay."
+    },
+    {
+      "id": "16a.11",
+      "ch": 16,
+      "i": 10,
+      "title": "Block a peek",
+      "start": 2172,
+      "end": 2183,
+      "locks": [
+        2173,
+        2181
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "Each piece can look back, but it can’t look ahead.",
+      "note": "Sources only · causal masking excludes future positions before normalization. A position can see itself."
+    },
+    {
+      "id": "16a.12",
+      "ch": 16,
+      "i": 11,
+      "title": "Ask for a clue",
+      "start": 2183,
+      "end": 2195,
+      "locks": [
+        2184,
+        2193
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "This list of numbers asks for clues and is called a query.",
+      "note": "Use a two-dimensional analogy before the one-number replay. The table is learned in real models."
+    },
+    {
+      "id": "16a.13",
+      "ch": 16,
+      "i": 12,
+      "title": "Check the match",
+      "start": 2195,
+      "end": 2206,
+      "locks": [
+        2196,
+        2204
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "A key is the list the query checks for a match.",
+      "note": "Scaled dot product. The worked head has width one."
+    },
+    {
+      "id": "16a.14",
+      "ch": 16,
+      "i": 13,
+      "title": "Give each clue a share",
+      "start": 2206,
+      "end": 2218,
+      "locks": [
+        2207,
+        2216
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "Better matches get a bigger share of the mix, a trick called attention.",
+      "note": "Show the score-to-share rule in 16b. These shares cover earlier positions and the current seat. They are separate from next-token chances."
+    },
+    {
+      "id": "16a.15",
+      "ch": 16,
+      "i": 14,
+      "title": "Send the clues",
+      "start": 2218,
+      "end": 2231,
+      "locks": [
+        2219,
+        2229
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "Each piece sends numbers called its value, and its share tells us how much to use.",
+      "note": "At seat seven, the weighted sum is [10/11,20/11,0]. Hiding one term leaves all other shares fixed."
+    },
+    {
+      "id": "16a.16",
+      "ch": 16,
+      "i": 15,
+      "title": "Finish one layer",
+      "start": 2231,
+      "end": 2242,
+      "locks": [
+        2232,
+        2240
+      ],
+      "views": [
+        "P",
+        "H"
+      ],
+      "caption": "One layer mixes clues, then uses them to update each row.",
+      "note": "General decoder view. Sources can show multiple attention heads, normalization and residual paths. The miniature uses one head and a simple readout."
+    },
+    {
+      "id": "16b.01",
+      "ch": 17,
+      "i": 0,
+      "title": "Stack the layers",
+      "start": 2242,
+      "end": 2257,
+      "locks": [
+        2243,
+        2255
+      ],
+      "views": [
+        "H",
+        "W"
+      ],
+      "caption": "A transformer stacks layers so each can build on earlier clues.",
+      "note": "General architecture view. Return to the one-layer toy before showing exact numbers."
+    },
+    {
+      "id": "16b.02",
+      "ch": 17,
+      "i": 1,
+      "title": "List the choices",
+      "start": 2257,
+      "end": 2269,
+      "locks": [
+        2258,
+        2267
+      ],
+      "views": [
+        "W",
+        "P"
+      ],
+      "caption": "The list of pieces the model can pick from is its vocabulary.",
+      "note": "Use the thirteen pieces plus stop in the worked replay. Real vocabularies are much larger."
+    },
+    {
+      "id": "16b.03",
+      "ch": 17,
+      "i": 2,
+      "title": "Give each choice a score",
+      "start": 2269,
+      "end": 2281,
+      "locks": [
+        2270,
+        2279
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "The last row helps give each possible next piece a score called a logit.",
+      "note": "Use all fourteen choices. The fixed miniature sends the question mark to The with score four."
+    },
+    {
+      "id": "16b.04",
+      "ch": 17,
+      "i": 3,
+      "title": "Make scores into piles",
+      "start": 2281,
+      "end": 2294,
+      "locks": [
+        2282,
+        2292
+      ],
+      "views": [
+        "F",
+        "F"
+      ],
+      "caption": "We give each choice a pile of counters that grows nearly three times bigger per point.",
+      "note": "Compute exp(score) before rounding. Return to the actual replay scores after the experiment."
+    },
+    {
+      "id": "16b.05",
+      "ch": 17,
+      "i": 4,
+      "title": "Turn piles into chances",
+      "start": 2294,
+      "end": 2307,
+      "locks": [
+        2295,
+        2305
+      ],
+      "views": [
+        "F",
+        "P"
+      ],
+      "caption": "Softmax turns each pile into a chance by dividing it by the total across all choices.",
+      "note": "Both strips use the same rule. One splits attention across seats and the other splits chances across choices."
+    },
+    {
+      "id": "16b.06",
+      "ch": 17,
+      "i": 5,
+      "title": "Make the first pick",
+      "start": 2307,
+      "end": 2318,
+      "locks": [
+        2308,
+        2316
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "Our toy model always picks the piece with the biggest chance.",
+      "note": "Keep Toy example visible. Sources only · other decoders may use sampling, drawing from a distribution instead of always taking the top choice."
+    },
+    {
+      "id": "16b.07",
+      "ch": 17,
+      "i": 6,
+      "title": "Use the pick again",
+      "start": 2318,
+      "end": 2329,
+      "locks": [
+        2319,
+        2327
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "Each pick joins the text used to make the next guess.",
+      "note": "Sources only · a KV cache saves earlier keys and values for reuse. The newly chosen token enters it when processed."
+    },
+    {
+      "id": "16b.08",
+      "ch": 17,
+      "i": 7,
+      "title": "Look back now",
+      "start": 2329,
+      "end": 2339,
+      "locks": [
+        2330,
+        2337
+      ],
+      "views": [
+        "H",
+        "P"
+      ],
+      "caption": "This time “capital” can look back at “France.”",
+      "note": "The arc is an attention share. This miniature uses a fixed rule for the following piece, of."
+    },
+    {
+      "id": "16b.09",
+      "ch": 17,
+      "i": 8,
+      "title": "Bring the country across",
+      "start": 2339,
+      "end": 2350,
+      "locks": [
+        2340,
+        2348
+      ],
+      "views": [
+        "P",
+        "F"
+      ],
+      "caption": "The country in the question helps fill the gap after “of.”",
+      "note": "At seat ten, the France contribution is 20/15. The linking word is follows a fixed rule."
+    },
+    {
+      "id": "16b.10",
+      "ch": 17,
+      "i": 9,
+      "title": "Count the clues",
+      "start": 2350,
+      "end": 2364,
+      "locks": [
+        2351,
+        2362
+      ],
+      "views": [
+        "F",
+        "H"
+      ],
+      "caption": "With “France” in both the question and the reply, the model now has two clues for Paris.",
+      "note": "Seat twelve gives [1,2,0]. Reset before ranking. Preserve all fourteen output scores."
+    },
+    {
+      "id": "16b.11",
+      "ch": 17,
+      "i": 10,
+      "title": "Which city wins?",
+      "start": 2364,
+      "end": 2376,
+      "locks": [
+        2365,
+        2374
+      ],
+      "views": [
+        "H",
+        "F"
+      ],
+      "caption": "In this toy example, Paris wins with about a fifty-five percent chance.",
+      "note": "Scores 3, 1, 1 and eleven zeros yield 54.9956% for Paris. The weights and chances are illustrative. These are not measured ChatGPT scores."
+    },
+    {
+      "id": "16b.12",
+      "ch": 17,
+      "i": 11,
+      "title": "Know when to stop",
+      "start": 2376,
+      "end": 2387,
+      "locks": [
+        2377,
+        2385
+      ],
+      "views": [
+        "F",
+        "W"
+      ],
+      "caption": "A stop signal ends the reply without adding any letters.",
+      "note": "Show decoded spaces. This example uses a private stop symbol. Real systems also have length limits."
+    },
+    {
+      "id": "17.01",
+      "ch": 18,
+      "i": 0,
+      "title": "Too big for the phone",
+      "start": 2387,
+      "end": 2402,
+      "locks": [
+        2388,
+        2400
+      ],
+      "views": [
+        "H",
+        "W"
+      ],
+      "caption": "A big model can take more room than your phone has.",
+      "note": "Some models run locally. The example uses remote inference."
+    },
+    {
+      "id": "17.02",
+      "ch": 18,
+      "i": 1,
+      "title": "Leave the phone",
+      "start": 2402,
+      "end": 2415,
+      "locks": [
+        2403,
+        2413
+      ],
+      "views": [
+        "W",
+        "F"
+      ],
+      "caption": "Your phone sends the bits of your question to your Wi-Fi box by radio.",
+      "note": "Sources only · TLS protects the message in transit. Keep readable text off the link."
+    },
+    {
+      "id": "17.03",
+      "ch": 18,
+      "i": 2,
+      "title": "Ride the light",
+      "start": 2415,
+      "end": 2429,
+      "locks": [
+        2416,
+        2422,
+        2427
+      ],
+      "views": [
+        "F",
+        "X",
+        "W"
+      ],
+      "caption": "Light can carry those bits through glass for much of the trip.",
+      "note": "Illustrative route. Signals can change form many times. No claim of a specific OpenAI path."
+    },
+    {
+      "id": "17.04",
+      "ch": 18,
+      "i": 3,
+      "title": "Find the building",
+      "start": 2429,
+      "end": 2440,
+      "locks": [
+        2430,
+        2438
+      ],
+      "views": [
+        "W",
+        "H"
+      ],
+      "caption": "This building full of computers is called a data center.",
+      "note": "Representative facility. Sources only · DGX H100 example with eight GPUs connected by NVLink and NVSwitch."
+    },
+    {
+      "id": "17.05",
+      "ch": 18,
+      "i": 4,
+      "title": "Find the model",
+      "start": 2440,
+      "end": 2454,
+      "locks": [
+        2441,
+        2452
+      ],
+      "views": [
+        "H",
+        "C"
+      ],
+      "caption": "The model’s weights stay in GPU memory while the GPU works on your question.",
+      "note": "Warmed service. Sources only · HBM holds the weights in this example. Batching can share work across requests while each keeps its own text separate."
+    },
+    {
+      "id": "17.06",
+      "ch": 18,
+      "i": 5,
+      "title": "Send the reply home",
+      "start": 2454,
+      "end": 2465,
+      "locks": [
+        2455,
+        2463
+      ],
+      "views": [
+        "C",
+        "W"
+      ],
+      "caption": "The reply travels back to your screen in small chunks.",
+      "note": "The service decodes text before transmission. Network chunks may split or group tokens. The finale replays this same request."
+    },
+    {
+      "id": "18.01",
+      "ch": 19,
+      "i": 0,
+      "title": "Back at the phone",
+      "start": 2465,
+      "end": 2485,
+      "locks": [
+        2466,
+        2483
+      ],
+      "views": [
+        "W",
+        "F"
+      ],
+      "caption": "Our chips are built and our model has had its practice.",
+      "note": "Same request. The factory and training are in the past. Keep the toy label on every prediction."
+    },
+    {
+      "id": "18.02",
+      "ch": 19,
+      "i": 1,
+      "title": "Leave the screen",
+      "start": 2485,
+      "end": 2505,
+      "locks": [
+        2486,
+        2495,
+        2503
+      ],
+      "views": [
+        "F",
+        "M",
+        "W"
+      ],
+      "caption": "Your phone sends the question in bits, and light carries them most of the way.",
+      "note": "Radio to router, fiber on long links. Encrypted example. Software lights up.",
+      "predict": "What leaves your phone?"
+    },
+    {
+      "id": "18.03",
+      "ch": 19,
+      "i": 2,
+      "title": "Reach the building",
+      "start": 2505,
+      "end": 2525,
+      "locks": [
+        2506,
+        2515,
+        2523
+      ],
+      "views": [
+        "W",
+        "H",
+        "C"
+      ],
+      "caption": "The light carries your question to a data center.",
+      "note": "Example route, compressed distance. Data center rung.",
+      "predict": "Where is the light headed?"
+    },
+    {
+      "id": "18.04",
+      "ch": 19,
+      "i": 3,
+      "title": "Choose a rack",
+      "start": 2525,
+      "end": 2545,
+      "locks": [
+        2526,
+        2535,
+        2543
+      ],
+      "views": [
+        "W",
+        "M",
+        "C"
+      ],
+      "caption": "Each of these tall racks holds many computers.",
+      "note": "Illustrative location. Data center stays lit.",
+      "predict": "What’s in a rack?"
+    },
+    {
+      "id": "18.05",
+      "ch": 19,
+      "i": 4,
+      "title": "Find a server",
+      "start": 2545,
+      "end": 2565,
+      "locks": [
+        2546,
+        2555,
+        2563
+      ],
+      "views": [
+        "H",
+        "C",
+        "X"
+      ],
+      "caption": "A computer splits your question into seven pieces.",
+      "note": "Tokens rung. Chat formatting omitted. Open the message only at the service.",
+      "predict": "What did the computer split up?"
+    },
+    {
+      "id": "18.06",
+      "ch": 19,
+      "i": 5,
+      "title": "Open the GPU",
+      "start": 2565,
+      "end": 2585,
+      "locks": [
+        2566,
+        2575,
+        2583
+      ],
+      "views": [
+        "C",
+        "H",
+        "P"
+      ],
+      "caption": "The model’s weights are waiting in the GPU’s memory.",
+      "note": "GPU and Memory. Representative server, no live private trace.",
+      "predict": "What’s waiting in memory?"
+    },
+    {
+      "id": "18.07",
+      "ch": 19,
+      "i": 6,
+      "title": "Enter the chip",
+      "start": 2585,
+      "end": 2605,
+      "locks": [
+        2586,
+        2595,
+        2603
+      ],
+      "views": [
+        "C",
+        "X",
+        "P"
+      ],
+      "caption": "Under the lid is a chip with lots of parts that work side by side.",
+      "note": "Chip and Silicon. The earlier project illustrates design, with a separate accelerator here.",
+      "predict": "What sits under the lid?"
+    },
+    {
+      "id": "18.08",
+      "ch": 19,
+      "i": 7,
+      "title": "Meet a tile",
+      "start": 2605,
+      "end": 2631,
+      "locks": [
+        2606,
+        2618,
+        2629
+      ],
+      "views": [
+        "P",
+        "H",
+        "X"
+      ],
+      "caption": "Here the chip multiplies and adds whole blocks of numbers.",
+      "note": "GPU. Highlight a real replay operand. Label recorded or simulated according to evidence.",
+      "predict": "Which two moves do you remember?"
+    },
+    {
+      "id": "18.09",
+      "ch": 19,
+      "i": 8,
+      "title": "Find the carry",
+      "start": 2631,
+      "end": 2651,
+      "locks": [
+        2632,
+        2641,
+        2649
+      ],
+      "views": [
+        "X",
+        "C",
+        "P"
+      ],
+      "caption": "The carry moves left, all the way from the ones to the eights.",
+      "note": "Adder rung. Teaching circuit recalls a principle used inside more complex floating-point arithmetic.",
+      "predict": "What travels left?"
+    },
+    {
+      "id": "18.10",
+      "ch": 19,
+      "i": 9,
+      "title": "Follow a wire",
+      "start": 2651,
+      "end": 2671,
+      "locks": [
+        2652,
+        2661,
+        2669
+      ],
+      "views": [
+        "P",
+        "C",
+        "X"
+      ],
+      "caption": "A gate uses the bits coming in to decide which bit goes out.",
+      "note": "Gate rung. This example expands AND as NAND plus inversion.",
+      "predict": "What makes the next bit change?"
+    },
+    {
+      "id": "18.11",
+      "ch": 19,
+      "i": 10,
+      "title": "Reach the switch",
+      "start": 2671,
+      "end": 2691,
+      "locks": [
+        2672,
+        2681,
+        2689
+      ],
+      "views": [
+        "X",
+        "C",
+        "M"
+      ],
+      "caption": "Raising the gate voltage opens a path for electrons.",
+      "note": "Transistor and Silicon. Show a separate drain bias. From this point the camera backs out without cuts.",
+      "predict": "What opens the path?"
+    },
+    {
+      "id": "18.12",
+      "ch": 19,
+      "i": 11,
+      "title": "Keep the result",
+      "start": 2691,
+      "end": 2711,
+      "locks": [
+        2692,
+        2701,
+        2709
+      ],
+      "views": [
+        "M",
+        "X",
+        "H"
+      ],
+      "caption": "A register holds the result so the chip can use it again.",
+      "note": "Memory and CPU recall. Light the earlier CPU only as analogy. No claim of a CPU per GPU lane.",
+      "predict": "Where can the result wait?"
+    },
+    {
+      "id": "18.13",
+      "ch": 19,
+      "i": 12,
+      "title": "Read the question",
+      "start": 2711,
+      "end": 2731,
+      "locks": [
+        2712,
+        2721,
+        2729
+      ],
+      "views": [
+        "H",
+        "C",
+        "F"
+      ],
+      "caption": "Each token’s ID finds a row of numbers.",
+      "note": "Tokens and Model. Display the seven real IDs and the toy lookup.",
+      "predict": "What does an ID find?"
+    },
+    {
+      "id": "18.14",
+      "ch": 19,
+      "i": 13,
+      "title": "Connect the clues",
+      "start": 2731,
+      "end": 2751,
+      "locks": [
+        2732,
+        2741,
+        2749
+      ],
+      "views": [
+        "P",
+        "F",
+        "H"
+      ],
+      "caption": "The last spot can look back at both “capital” and “France.”",
+      "note": "Model. Eleven shares at seat seven. Earlier capital cannot read ahead. The toy opener is fixed.",
+      "predict": "Which two clues matter?"
+    },
+    {
+      "id": "18.15",
+      "ch": 19,
+      "i": 14,
+      "title": "Start the reply",
+      "start": 2751,
+      "end": 2771,
+      "locks": [
+        2752,
+        2761,
+        2769
+      ],
+      "views": [
+        "H",
+        "F",
+        "W"
+      ],
+      "caption": "Our toy model copies France and the reply now reads “The capital of France is”.",
+      "note": "Model and Data center. Restore spaces on decoding. Mark the fixed opening rules and computed country copy separately.",
+      "predict": "Which country will it copy?"
+    },
+    {
+      "id": "18.16",
+      "ch": 19,
+      "i": 15,
+      "title": "Let the viewer guess",
+      "start": 2771,
+      "end": 2791,
+      "locks": [
+        2772,
+        2781,
+        2789
+      ],
+      "views": [
+        "W",
+        "F",
+        "H"
+      ],
+      "caption": "In our toy example, Paris gets the top score.",
+      "note": "Paris 3, Berlin 1, Rome 1, eleven zeros. Keep illustrative probabilities visible. A new question must recompute the whole run.",
+      "predict": "Which city wins?"
+    },
+    {
+      "id": "18.17",
+      "ch": 19,
+      "i": 16,
+      "title": "Deliver the answer",
+      "start": 2791,
+      "end": 2811,
+      "locks": [
+        2792,
+        2801,
+        2809
+      ],
+      "views": [
+        "W",
+        "M",
+        "C"
+      ],
+      "caption": "Your phone shows the reply, “The capital of France is Paris.”",
+      "note": "Software. Stop adds no text. The client can buffer pieces. Keep each arrival unique.",
+      "predict": "What does the full reply say?"
+    },
+    {
+      "id": "18.18",
+      "ch": 19,
+      "i": 17,
+      "title": "Return to the hand",
+      "start": 2811,
+      "end": 2831,
+      "locks": [
+        2812,
+        2821,
+        2828
+      ],
+      "views": [
+        "C",
+        "M",
+        "W"
+      ],
+      "caption": "A grain of sand gave us silicon, and tiny switches helped give us Paris.",
+      "note": "Sand. Same seeded paths and lens. The dissolve is a metaphor. Three seconds of quiet after the last line.",
+      "predict": "Where did we start?"
     }
   ]
 }

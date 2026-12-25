@@ -1,5 +1,5 @@
 const q = new URLSearchParams(location.search)
-const legacy = q.has('scene') || q.has('view') || q.has('t') || q.get('chapter') === '4'
+const legacy = q.has('scene') || q.has('view') || q.has('t')
 async function start() {
   if (legacy) {
     document.body.replaceChildren(document.querySelector('#archive').content)

@@ -25,7 +25,7 @@ test('Paris scroll story chapters, controls and benchmark',async()=>{
    assert.equal(await page.locator('#ruler b').textContent(),'Hand · 2 cm')
   }
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
-  await page.waitForFunction(()=>document.querySelector('#chapterNo').textContent==='03')
+  await page.waitForFunction(()=>document.querySelector('#chapterNo').textContent===window.paris.beats.at(-1).id.split('.')[0])
   await page.evaluate(()=>window.scrollTo(0,0))
   await page.waitForFunction(()=>document.querySelector('#chapterNo').textContent==='01')
   await seekBeat('02.10')

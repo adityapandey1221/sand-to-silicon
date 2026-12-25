@@ -39,8 +39,10 @@ document.body.innerHTML=`<main>
   <div id="stage">
   <canvas id="model" aria-label="Interactive 3D scene. Drag horizontally to turn it."></canvas>
   <div class="vignette"></div>
+  <canvas id="drawing" width="1350" height="1020" hidden aria-hidden="true"></canvas>
+  <div id="toy" hidden>Toy example · illustrative probabilities</div>
   <header>
-    <a class="brand" href="#hook">${logo} Sand to Silicon</a>
+    <a class="brand" href="#hook">${logo} Sand to Paris</a>
     <nav>${button('sources','Sources','book-open','<span>Sources</span>')}${button('menu','Chapters','list','<span>Chapters</span>')}</nav>
   </header>
   <article>
@@ -91,12 +93,12 @@ const fadeMaterial=new T.ShaderMaterial({
 const fadeTriangle=new T.Mesh(fadeGeometry,fadeMaterial)
 fadeTriangle.frustumCulled=false
 fadeScene.add(fadeTriangle)
-const modules=import.meta.glob(['./hook.js','./electric.js','./bits.js'])
+const modules=import.meta.glob('./{hook,electric,bits,wafer,carriers,transistor,logic,adders,memory,cpu,chip,software,tokens,vectors,training,reading,picking,network,finale}.js')
 const entries=new Map(),pending=new Map()
 function load(n){
   if(!pending.has(n)) pending.set(n,(async()=>{
     const loadStart=performance.now()
-    const path=['hook','electric','bits'][n-1]
+    const path=n===2?'electric':chapters[n-1].name
     const make=await modules['./'+path+'.js']()
     const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.01,150)
     lighting(scene)
@@ -104,7 +106,8 @@ function load(n){
     controls.className='controls'
     controls.hidden=true
     $('#widgets').append(controls)
-    const api=make.create({scene,camera,controls,redraw})
+    const api=await make.create({scene,camera,controls,redraw})
+    
     const item={scene,camera,controls,api,loadMs:performance.now()-loadStart,quartz:scene.getObjectByName('One quartz grain')}
     entries.set(n,item)
     return item
@@ -126,25 +129,34 @@ function resize(){
   w=stage.clientWidth;h=stage.clientHeight
   mobile=w/h<1.04
   stage.classList.toggle('compact',mobile)
-  const ratio=scale*(bench?1:Math.min(devicePixelRatio,2))
+  const ratio=scale*(bench?1:Math.min(devicePixelRatio,mobile?2:1.5))
   renderer.setSize(Math.round((bench?2940:w)*ratio),Math.round((bench?1666:h)*ratio),false)
   if(fadeTexture&&(fadeTexture.image.width!==canvas.width||fadeTexture.image.height!==canvas.height))disposeFadeTexture()
   span=document.documentElement.scrollHeight-innerHeight
 }
+const levels=[0,0,0,1,1,2,3,4,5,6,7,8,9,10,11,11,11,12]
+const finaleLevels=[8,12,12,12,12,10,7,10,4,3,2,5,9,11,11,11,8,0]
 function copy(state){
   const {chapter,beat}=state
   const hero=beat===beats[0],first=beat.i===0
   stage.classList.toggle('intro',hero)
-  $('#chapterNo').textContent=pad(beat.ch)
+  $('#chapterNo').textContent=chapter.num??pad(beat.ch)
+  const api=entries.get(beat.ch).api
+  $('#drawing').hidden=!api.diagram
+  $('#model').style.visibility=api.diagram&&!api.hybrid?'hidden':''
+  $('#tools span').hidden=!!api.diagram&&!api.hybrid
+  $('#toy').hidden=!(beat.ch===16||beat.ch===17||beat.ch===19&&beat.i>=12)
+  stage.classList.toggle('extended',beat.ch>3)
   $('.eyebrow strong').textContent=chapter.title
-  $('h1').innerHTML=hero?'From Sand<br> to <em>Silicon</em>':first?chapter.opening:beat.title
+  $('h1').innerHTML=hero?'From Sand<br> to <em>Paris</em>':first?chapter.opening:beat.title
   $('#caption').textContent=hero?chapter.opening:beat.caption
   $('#prev').disabled=hero
   $('#next').disabled=beat===beats.at(-1)
   $('#finish').hidden=beat!==beats.at(-1)
   $('#tip').hidden=true
   $('article').scrollTop=0
-  const level=beat.ch===1&&beat.i<4?-1:0
+  const level=beat.ch===1&&beat.i<4?-1:beat.ch===4&&beat.i<2?0:beat.ch===19?
+    finaleLevels[beat.i]:levels[beat.ch-1]
   dots.forEach((d,i)=>d.classList.toggle('active',level===i))
   $('#ladder b').textContent=level<0?'':ladder[level]
   $('#ladder small').textContent=beat.ch===2?'Electricity':beat.ch===3?'Bits':''
@@ -155,7 +167,7 @@ function prepare(entry,state,time,reduced,snapshot=false){
   const {beat,chapter,p,t,i}=state
   camera.aspect=w/h
   camera.clearViewOffset()
-  const info=api.update({i,p,t,clock:time-chapter.start,mobile,orbit,reduced,snapshot})
+  const info=api.update({i,p,t,clock:time-chapter.start,mobile,orbit,reduced,snapshot,beat})
 
   const desktopRoom=T.MathUtils.smoothstep(camera.aspect,1.24,1.65)
   const framing=beat.ch===2?.055:beat.ch===3&&i<3?.10:0
@@ -203,7 +215,7 @@ function draw(seconds,time=seconds){
   if(!incoming)cachedCut=undefined
   else if(cut!==cachedCut)cacheFade(cut,incoming,reduced)
   const info=prepare(entry,state,time,reduced)
-  renderer.render(scene,camera)
+  if(!entry.api.diagram||entry.api.hybrid)renderer.render(scene,camera)
   if(incoming)drawFade(smooth(seconds,cut.start,cut.end))
   quartzLabel.hidden=beat.id!=='01.05'||p<.61||!entry.quartz?.visible
   if(!quartzLabel.hidden){
@@ -224,7 +236,7 @@ function draw(seconds,time=seconds){
   $('#scrub').value=seconds
   segments.forEach((el,k)=>el.style.transform='scaleX('+clamp((seconds-chapters[k].start)/chapters[k].seconds)+')')
   if(!deterministic&&!reduced&&info.animate&&!modal.open&&target===at)schedule()
-  if(!bench&&chapter.end-seconds<16&&beat.ch<3)load(beat.ch+1).catch(()=>{})
+
 }
 function schedule(){
   if(raf)return
@@ -305,8 +317,8 @@ function open(title,content){
   modal.scrollTop=0
 }
 function menu(){
-  open('Chapters',chapters.map(c=>`<a href="#${c.name}" class="jump"><b>${pad(c.chapter)}</b><span>${c.title}<small>${c.opening}</small></span>↗</a>`).join('')+
-  '<p>This preview covers the first three chapters.</p><h3>Scene index</h3>'+beats.map(b=>`<a class="index" href="#beat-${b.id}">${b.id}　${b.title}</a>`).join(''))
+  open('Chapters',chapters.map(c=>`<a href="#${c.name}" class="jump"><b>${c.num??pad(c.chapter)}</b><span>${c.title}<small>${c.opening}</small></span>↗</a>`).join('')+
+  '<h3>Scene index</h3>'+beats.map(b=>`<a class="index" href="#beat-${b.id}">${b.id}　${b.title}</a>`).join(''))
 }
 function sources(){
   const {beat,chapter}=current
@@ -318,7 +330,7 @@ const anchor=hash=>chapters.find(c=>c.name===hash)?.start??beats.find(b=>'beat-'
 function wire(){
   $('#menu').onclick=menu
   $('#sources').onclick=sources
-  $('#ladder').onclick=()=>open('Zoom ladder','<p>Our first three chapters build the basics at the sand level.</p>'+ladder.map((n,k)=>`<div class="level">${pad(k+1)}　${n}</div>`).join(''))
+  $('#ladder').onclick=()=>open('Zoom ladder','<p>Follow the lit dot as we move from a grain to a working model.</p>'+ladder.map((n,k)=>`<div class="level">${pad(k+1)}　${n}</div>`).join(''))
   modal.onclick=e=>{if(e.target===modal)modal.close()}
   modal.onclose=redraw
   document.addEventListener('click',e=>{
@@ -473,13 +485,41 @@ async function runBench(ch){
 async function start(){
   resize()
   await document.fonts.ready
-  const ch=chapters[+q.get('chapter')-1]
+  const key=q.get('chapter')
+  const ch=chapters.find(c=>key&&(c.name===key||(c.num??String(c.chapter)).replace(/^0/,'')===key.replace(/^0/,'')))
   window.paris={beats,chapters,seek:jump,ready:false,get time(){return at},get metrics(){
     const {calls,triangles}=renderer.info.render
     return {calls,triangles,textureBytes:current?textureBytes(entries.get(current.beat.ch).scene)+fadeTextureBytes():0}
   }}
   if(bench){await runBench(ch);return}
+  loading.hidden=false
+  loading.textContent='Preparing the story…'
+  await renderer.compileAsync(fadeScene,fadeCamera)
   const pos=history.state?.time??anchor(location.hash.slice(1))??ch?.start??(scrollY/span*total||0)
+  // Compile each material and exercise live light/instancing variants with
+  // a one-pixel scissor. No shader work is deferred to a chapter boundary.
+  stage.inert=true
+  await Promise.all(chapters.map(c=>load(c.chapter)))
+  renderer.setScissor(0,0,1,1)
+  renderer.setScissorTest(true)
+  try{
+    for(const c of chapters){
+      const entry=entries.get(c.chapter)
+      if(entry.api.diagram&&!entry.api.hybrid)continue
+      loading.textContent='Lighting '+c.title+'…'
+      await renderer.compileAsync(entry.scene,entry.camera)
+      for(const b of beats){
+        if(b.ch!==c.chapter)continue
+        for(const t of b.locks){
+          prepare(entry,pose(t),t,false,true)
+          renderer.render(entry.scene,entry.camera)
+        }
+      }
+    }
+  }finally{
+    renderer.setScissorTest(false)
+    stage.inert=false
+  }
   if(!await seek(pos))return
   wire()
   window.paris.ready=true

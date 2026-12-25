@@ -140,3 +140,20 @@ textarea{margin:20px 0;width:100%;min-height:30vh}
   .compact:not(.intro) article{top:49%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#drawing{position:absolute;left:67%;top:48%;width:min(53vw,92svh);height:auto;transform:translate(-50%,-50%);pointer-events:none}
+.compact #drawing{left:48%;top:30%;width:min(92vw,47svh)}
+#toy{position:absolute;top:12.5%;left:67%;transform:translateX(-50%);font-size:12px;font-weight:600;color:#ffc481;white-space:nowrap;pointer-events:none}
+.compact #toy{left:50%;top:9%;font-size:11px}
+.extended:not(.compact) h1{font-size:clamp(34px,min(4.1vw,6.8vh),82px)}
+.extended:not(.compact) article{max-height:72svh;overflow:auto;scrollbar-width:thin;pointer-events:auto;padding:5px}
+.extended:not(.compact) #widgets{margin-top:2.3vh}
+.extended #ruler{bottom:12%}
+.extended.compact #ruler{bottom:48%}
+.lesson label{max-width:100%}
+.lesson button{font-size:13px}
+.lesson input[type=range]{width:min(140px,36vw)}
+.lesson select{background:#171e29;border:1px solid var(--line);border-radius:10px;padding:8px}
+#segments{gap:3px}
+.compact #segments{gap:1px}
+@media(max-height:660px){.extended.compact #drawing{top:28%;width:min(85vw,41svh)}}
+.math-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}
