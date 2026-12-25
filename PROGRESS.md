@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 16b · How it picks a word
+
+Replay the score calculation with France or Germany. Values are illustrative.
+Visual / accuracy / beginner clarity **7/9/8**. [Fixed views](evidence/paris/full/16b/sheet.jpg) · [Counters](evidence/paris/full/16b/metrics.json) · 36 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 16a · How a model reads
 
 Look up the row and trace query, key and value through one causal attention layer.
