@@ -26,7 +26,14 @@ export function bar(parent,mat,name,w,h,d,x,y,z){
 export function label(parent,text,size,x,y,z){
  const sprite=tag(parent,text,size)
  sprite.position.set(x,y,z)
+ sprite.material.depthTest=false
+ sprite.renderOrder=6
+ sprite.userData.baseSize=size
  return sprite
+}
+export function scaleLabel(sprite,mult){
+ const v=(sprite.userData.baseSize||.2)*mult
+ sprite.scale.set(3.69*v,v,1)
 }
 export function wire(parent,mat,name,points,r=.028){
  const root=group(parent,name)
@@ -115,8 +122,8 @@ export function makeBench(parent){
  wire(root,copper,'Lamp circuit',[[.61,.37,.14],[.61,.37,-.29],[.92,.37,-.29]],.026)
  const bulb=lamp(root,'Bench lamp',.93,.25,-.28)
  beam(root,steel,'Hinge pin',vec(-.85,.55,.13),vec(-.85,.55,.59),.10)
- label(root,'Lever contact',.145,-.60,1.57,.42)
- label(root,'Gate voltage',.145,.83,1.57,.42)
+ label(root,'Lever contact',.195,-.64,1.66,.42)
+ label(root,'Gate voltage',.195,.84,1.66,.42)
  block(root,dark,'Timing display',2.72,.61,.12,0,1.25,.32)
  const leverTrace=makeSignal(root,'Bouncing lever contact',amber,-1.22,1.06,.41,1.06,motion)
  const gateTrace=makeSignal(root,'Smooth gate voltage',cyan,.14,1.06,.41,1.09,u=>ramp(.2,.60,u))
@@ -147,44 +154,44 @@ export function makeMOS(parent,polarity){
  }
  const source=contacts[n?0:1],drain=contacts[n?1:0]
  const ends=group(root,'Terminal labels')
- label(ends,'Source',.168,sourceX,1.43,.41)
- label(ends,'Drain',.168,-sourceX,1.43,.41)
- label(root,n?'N+':'P+',.144,-1.01,.66,.97)
- label(root,n?'N+':'P+',.144,1.01,.66,.97)
- label(root,n?'P body':'N body',.156,0,.35,.86)
+ const srcTag=label(ends,'Source',.215,sourceX,1.50,.41)
+ const drnTag=label(ends,'Drain',.215,-sourceX,1.50,.41)
+ const endTagL=label(root,n?'N+':'P+',.185,-1.01,.66,.99)
+ const endTagR=label(root,n?'N+':'P+',.185,1.01,.66,.99)
+ const bodyTag=label(root,n?'P body':'N body',.195,0,.35,.91)
  const gate=group(root,'Gate stack')
  const film=block(gate,oxide,'Gate dielectric · insulating film',1.13,.082,1.22,0,.817,.16,.017)
- const filmLabel=label(gate,'Insulating film',.153,0,.87,1.01)
+ const filmLabel=label(gate,'Insulating film',.205,0,.92,1.04)
  const cap=group(gate,'Gate electrode')
  block(cap,gateMetal,'Gate electrode · field-effect control',1.11,.196,1.17,0,.952,.15,.025)
  block(cap,copper,'Gate input contact',.14,.23,.17,0,1.14,.02,.021)
- const gateTag=label(cap,'Gate',.146,0,1.30,.42)
+ const gateTag=label(cap,'Gate',.205,0,1.36,.42)
  const plus=group(cap,'Positive gate charge')
  for(const x of [-.32,0,.32]){
   bar(plus,amber,'Positive gate charge',.104,.017,.013,x,1.085,.753)
   bar(plus,amber,'Positive gate charge',.017,.10,.013,x,1.085,.753)
  }
  const gateLead=wire(root,gateMetal,'Insulated input lead',[[0,1.22,.02],[0,1.67,.02],[0,1.67,-.74],[-.53,1.67,-.74]],.035)
- const inputTag=label(root,'Gate input',.143,-.56,1.80,-.74)
+ const inputTag=label(root,'Gate input',.195,-.95,1.88,-.74)
  const carriers=group(root,n?'Electrons below the dielectric':'Holes below the dielectric')
- const carrierMat=n?new T.MeshBasicMaterial({color:colors.electron,toneMapped:false}):new T.MeshBasicMaterial({color:colors.hole,toneMapped:false})
- const pathMat=light(n?0x2585a3:0xa04568)
- const channel=bar(carriers,pathMat,n?'Electron-rich channel':'Hole-rich channel',1.3,.033,.072,0,.761,.859)
+ const carrierMat=n?new T.MeshBasicMaterial({color:colors.electron,toneMapped:false}):new T.MeshBasicMaterial({color:0xffa8d2,toneMapped:false})
+ const pathMat=light(n?0x26b8d6:0xe05896)
+ const channel=bar(carriers,pathMat,n?'Electron-rich channel':'Hole-rich channel',1.3,.052,.078,0,.758,.862)
  const mobileCharges=Array.from({length:23},(_,j)=>{
   const name=n?'Channel electron':'Channel hole · empty state'
-  const obj=n?ball(carriers,carrierMat,name,.037,0,.761,.904):circle(carriers,carrierMat,name,.040,0,.761,.902)
+  const obj=n?ball(carriers,carrierMat,name,.040,0,.760,.908):circle(carriers,carrierMat,name,.048,0,.760,.908)
   return {obj,u:j/23}
  })
  const majority=Array.from({length:12},(_,j)=>{
   const x=(j%6-2.5)*.19
   const y=.57-Math.floor(j/6)*.10
-  const obj=n?circle(carriers,pink,'Hole repelled from the surface',.027,x,y,.866):ball(carriers,cyan,'Electron repelled from the surface',.026,x,y,.866)
+  const obj=n?circle(carriers,pink,'Hole repelled from the surface',.030,x,y,.868):ball(carriers,cyan,'Electron repelled from the surface',.028,x,y,.868)
   return {obj,y}
  })
  const field=group(root,'Electric field beneath positively charged gate')
- for(const x of [-.39,0,.39])wire(field,white,'Electric field through dielectric',[[x,1.02,.862],[x,.824,.862],[x-.037,.864,.862]],.009)
+ for(const x of [-.39,0,.39])wire(field,white,'Electric field through dielectric',[[x,1.02,.862],[x,.824,.862],[x-.037,.864,.862]],.011)
  const current=arrow(root,white,'Conventional current · towards source',.57,-.57,.636,1.05)
- label(current,'Conventional current',.132,0,.45,1.12)
+ label(current,'Conventional current',.185,0,.43,1.15)
 
  const returnPoints=[[sourceX,1.24,.24],[sourceX*1.47,1.24,.24],[sourceX*1.70,.36,.24],[sourceX*1.70,.36,-.83]]
  const supplyPoints=[[-sourceX,1.24,.24],[-sourceX*1.49,1.24,.24],[-sourceX*1.71,.39,.24],[-sourceX*1.71,.39,-.83]]
@@ -203,9 +210,9 @@ export function makeMOS(parent,polarity){
  block(rail,copper,'Battery terminal',.27,.10,.26,.54,.55,-.92,.028)
  wire(rail,copper,returnName,[[sourceX*1.70,.36,-.83],[sourceX*.54,.36,-.83],[sourceX*.54,.55,-.92]],.030)
  wire(rail,copper,supplyName,[[-sourceX*1.71,.39,-.83],[-sourceX*.54,.39,-.83],[-sourceX*.54,.55,-.92]],.030)
- label(supplyVoltage,n?'Drain bias':'Low rail',.143,-sourceX*.77,.78,-1.03)
- label(zeroVoltage,'0 V',.125,-sourceX*.77,.78,-1.03)
- label(rail,n?'Return · 0 V':'High rail',.143,sourceX*.77,.78,-1.03)
+ label(supplyVoltage,n?'Drain bias':'Low rail',.195,-sourceX*.77,.82,-1.03)
+ label(zeroVoltage,'0 V',.175,-sourceX*.77,.82,-1.03)
+ label(rail,n?'Return · 0 V':'High rail',.195,sourceX*.77,.82,-1.03)
  battery.userData.label='Adjustable bias supply · source and body share one terminal'
  const load=lamp(root,'Simplified drain load',-sourceX*1.65,.40,-.36)
  // The lamp's drain-side terminal and outgoing wire complete the same circuit.
@@ -214,13 +221,19 @@ export function makeMOS(parent,polarity){
  ],.040)
  if(n)for(const [lead,key] of [[source,'source'],[sourceLead,'source'],[sourceTrace,'source'],[drain,'drain'],[drainLead,'drain'],[drainTrace,'drain'],[loadWire,'drain']])markLead(lead,key)
  block(root,copper,'Body connection contact',.15,.11,.10,sourceX*.8,.43,.85,.018)
- const modelName=label(root,n?'nMOS':'pMOS',.18,0,1.7,.51)
- const comparisonRail=label(root,n?'0 V source':'1 V source',.131,sourceX,.97,.62)
+
+ // Clear compare-mode badges showing ON/OFF state and carrier type (electrons vs holes).
+ const stateOn=label(root,n?'nMOS · ON':'pMOS · ON',.32,0,1.98,.34)
+ const stateOff=label(root,n?'nMOS · OFF':'pMOS · OFF',.32,0,1.98,.34)
+ const channelTag=label(root,n?'Electron channel':'Hole channel',.285,0,-.05,1.02)
+ const allTags=[srcTag,drnTag,endTagL,endTagR,bodyTag,filmLabel,gateTag,inputTag,stateOn,stateOff,channelTag]
+
  for(const contact of contacts)contact.traverse(o=>{
   if(o.isMesh)o.userData.label=contact===source?'Source contact':'Drain contact'
  })
  cap.children[0].userData.label='Metal-oxide-semiconductor field-effect transistor · MOSFET gate'
- return {root,set({terminals=true,gateIn=0,filmIn=0,gain=0,bias=0,time=0,settle=0,which=0,circuit=false,showCurrent=false,compare=false,fields=false}){
+ return {root,set({terminals=true,gateIn=0,filmIn=0,gain=0,bias=0,time=0,settle=0,which=0,circuit=false,showCurrent=false,compare=false,fields=false,tagScale=1}){
+  for(const t of allTags)scaleLabel(t,tagScale)
   ends.visible=terminals
   source.visible=drain.visible=terminals
   rail.visible=terminals&&!compare
@@ -240,27 +253,32 @@ export function makeMOS(parent,polarity){
   plus.visible=n&&fields&&gain>.08
   gateLead.visible=inputTag.visible=circuit
   field.visible=fields&&gateIn>.86&&gain>.05
-  modelName.visible=comparisonRail.visible=compare
   carriers.visible=gateIn>.62
   const channelAmount=ramp(.40,.78,gain)
+  const isOn=channelAmount>.2
+  stateOn.visible=compare&&isOn
+  stateOff.visible=compare&&!isOn
+  channelTag.visible=compare&&isOn
   const count=channelAmount>0?Math.max(1,Math.round(23*channelAmount)):0
   const leakage=channelAmount===0&&bias>.07&&showCurrent
   channel.visible=channelAmount>.05
   channel.scale.x=mix(.65,1.30,channelAmount)
+  channel.scale.y=compare?.072:.052
   const drift=settle*(.33*bias*channelAmount+.018*Number(leakage))*time*(n?1:-1)
   for(let j=0;j<mobileCharges.length;j++){
    const {obj,u}=mobileCharges[j]
    obj.visible=j<count||(leakage&&j===0)||(fields&&gain>.05&&j<4)
    if(!obj.visible)continue
    if(leakage){
-    obj.scale.setScalar(.019)
-    obj.position.set(-.62+1.24*(((u+drift)%1+1)%1),.75,.903)
+    obj.scale.setScalar(.022)
+    obj.position.set(-.62+1.24*(((u+drift)%1+1)%1),.75,.906)
     continue
    }
    const v=bias>.01?((u+drift)%1+1)%1:u
    const local=bias>.01?0:.022*Math.sin(j*3.8+time*2)*settle
-   obj.scale.setScalar(mix(.022,.042,channelAmount))
-   obj.position.set(-.625+1.25*v+local,mix(.65,.769,gain)+(j%3-1)*.019,.914+(j%2)*.026)
+   const baseR=n?.044:.056
+   obj.scale.setScalar(mix(.026,baseR,channelAmount))
+   obj.position.set(-.625+1.25*v+local,mix(.65,.766,gain)+(j%3-1)*.021,.916+(j%2)*.026)
   }
   for(let j=0;j<majority.length;j++){
    const {obj,y}=majority[j]

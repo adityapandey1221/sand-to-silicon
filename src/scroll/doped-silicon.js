@@ -8,16 +8,19 @@ export function region(parent,type,w,h,d,x,y,z){
  const root=group(parent,type==='n'?'N type silicon':'P type silicon')
  root.position.set(x,y,z)
  const name=root.name
- block(root,material(colors[type],.25,.37),name,w,h,d,0,0,0)
- const ink=new T.MeshBasicMaterial({color:type==='n'?0x63bcb7:0xd283a9,transparent:true,opacity:.48,depthWrite:false})
+ const base=new T.Color(colors[type]).multiplyScalar(.86)
+ block(root,material(base,.46,.24),name,w,h,d,0,0,0,.042)
+ // Subtle top crystal-wafer sheen strip and clean micro-doping indicators on front face.
+ const rim=material(type==='n'?0x2a948e:0xb8628a,.58,.20)
+ block(root,rim,name,w-.05,.022,d-.05,0,h/2+.002,0,.008)
+ const ink=new T.MeshBasicMaterial({color:type==='n'?0x73e2dc:0xf2a3c8,transparent:true,opacity:.32,depthWrite:false})
  if(type==='n'){
-  repeat(root,new T.CircleGeometry(.014,8),ink,'',42,(o,i)=>{
-   o.position.set((i%7-3)*w*.126,(Math.floor(i/7)-2.5)*h*.13,d/2+.003)
+  repeat(root,new T.CircleGeometry(.016,10),ink,'',30,(o,i)=>{
+   o.position.set((i%6-2.5)*w*.148,(Math.floor(i/6)-2)*h*.165,d/2+.004)
   })
  }else{
-  repeat(root,new T.PlaneGeometry(w*.068,h*.32),ink,'',13,(o,i)=>{
-   o.position.set((i-6)*w*.065,-h*.035,d/2+.003)
-   o.rotation.z=-.38
+  repeat(root,new T.RingGeometry(.014,.023,12),ink,'',24,(o,i)=>{
+   o.position.set((i%6-2.5)*w*.148,(Math.floor(i/6)-1.5)*h*.20,d/2+.004)
   })
  }
  return root
@@ -25,8 +28,8 @@ export function region(parent,type,w,h,d,x,y,z){
 
 export function siliconDevice(parent){
  const root=group(parent,'Silicon cross-section')
- const oil=material(0x36495d,.63,.25)
- const metal=material(0xd49b66,.8,.23)
+ const oil=material(0x28394c,.72,.24)
+ const metal=material(0xd89e66,.84,.21)
  block(root,oil,'Silicon substrate',3.30,.19,1.69,0,.13,0,.055)
  const body=region(root,'p',3.25,.59,1.64,0,.48,0)
  const n=[]
