@@ -1,92 +1,139 @@
 import { diagram, ink } from './diagram.js'
-import { bit, card, title, foot, dark, panel, edge, level, beat, path, group, listeners, control, slider, flipButton } from './circuit-study.js'
+import { card, dark, panel, edge, beat, path, group, listeners, control, slider, flipButton } from './circuit-study.js'
 
 const nand = (a, b) => 1 - (a & b)
 const rows = [[0, 0], [0, 1], [1, 0], [1, 1]]
 
-function switchAt(d, x, y, on, label, color = level(on)) {
-  d.dot(x, y - 36, 7, color)
-  d.dot(x, y + 36, 7, color)
-  d.line(x, y + 36, x - (on ? 0 : 25), y - (on ? 36 : 24), color, 6)
-  d.text(label, x + 51, y, 29, ink.light)
+const wireOff = '#6f92b5'
+const pColor = '#f08db4'
+const nColor = '#4ad0c5'
+const lv = n => (n ? ink.one : wireOff)
+
+export const captions = {
+  '07.04': 'To pass an answer along, chips use a high voltage range for one and a low voltage range for zero (simplified CMOS model).',
+  '07.06': 'A NAND gate flips the AND answer: in this simplified CMOS model, both N switches close only on 1, 1 to pull Y to zero.',
+  '07.08': 'Feed 1 and 1 into NAND to get 0, then flip that 0 with a second NAND wired as NOT to get 1—building AND from NAND alone.'
 }
 
-function lamp(d, x, y, on, label) {
-  const color = level(on)
-  if (on) d.glow(x, y, 55, color)
-  d.dot(x, y, 32, on ? '#1a4e50' : dark, color, 4)
-  d.line(x - 14, y - 14, x + 14, y + 14, color, 3)
-  d.line(x + 14, y - 14, x - 14, y + 14, color, 3)
-  if (label) d.text(label, x, y + 57, 28, ink.light)
+export const formulas = {
+  '07.06': {
+    tex: '\\text{NAND}(1,1) = 0,\\quad \\text{all other pairs} = 1',
+    note: 'NAND is inverted AND: only two 1s pull the output low',
+    aria: 'NAND of 1 and 1 equals 0; all other input pairs equal 1'
+  },
+  '07.08': {
+    tex: '\\text{AND}(a,b) = \\text{NOT}(\\text{NAND}(a,b))',
+    note: 'Trace: 1, 1 → NAND = 0 → NOT = 1',
+    aria: 'AND of a and b equals NOT of NAND of a and b'
+  }
+}
+
+function header(d, main, sub = '') {
+  d.text(main, 450, 56, 42, ink.light, 'center', 700)
+  if (sub) d.text(sub, 450, 100, 26, '#c6d7e9', 'center', 500)
+}
+
+function footer(d, text, color = '#c6d7e9') {
+  d.text(text, 450, 634, 31, color, 'center', 600)
+}
+
+function bitBadge(d, x, y, n, size = 58) {
+  const on = n === 1
+  const border = n === null ? '#7d98b5' : on ? ink.one : '#88aacb'
+  if (on) d.glow(x, y, size * .78, ink.one)
+  d.box(x - size / 2, y - size / 2, size, size, on ? '#1a494d' : '#0b1623', border, 12, 3)
+  d.text(n ?? '–', x, y + 1, size * .62, n === 0 ? '#e6f0fa' : border, 'center', 700)
+}
+
+function switchAt(d, x, y, on, label, color = lv(on), scale = 1) {
+  const r = 8 * scale
+  const h = 38 * scale
+  d.dot(x, y - h, r, color)
+  d.dot(x, y + h, r, color)
+  d.line(x, y + h, x - (on ? 0 : 28 * scale), y - (on ? h : 24 * scale), color, 6.5 * scale)
+  if (label) d.text(label, x + 48 * scale, y, Math.round(31 * Math.max(.88, scale)), ink.light, 'left', 700)
+}
+
+function lamp(d, x, y, on) {
+  const color = lv(on)
+  if (on) d.glow(x, y, 62, color)
+  d.dot(x, y, 35, on ? '#1d5557' : '#0c1724', color, 4.5)
+  d.line(x - 16, y - 16, x + 16, y + 16, color, 4)
+  d.line(x + 16, y - 16, x - 16, y + 16, color, 4)
 }
 
 function transistor(d, f, blend) {
-  title(d, 'A switch in three lines', 'Source and drain carry current. The gate controls their path.')
+  header(d, 'A switch in three lines', 'Source and drain carry current. The gate controls their path.')
   const material = 1 - blend
   d.save()
   d.globalAlpha *= material
-  d.box(169, 325, 533, 141, '#23323e', '#395968', 18)
-  d.box(200, 304, 122, 71, '#264b3b', ink.n, 12)
-  d.box(551, 304, 121, 71, '#264b3b', ink.n, 12)
-  d.box(316, 311, 241, 14, '#604f43', ink.oxide, 4)
-  d.box(345, 230, 184, 78, '#65362d', ink.gate, 12)
-  d.line(323, 350, 550, 350, ink.one, 10)
-  for (let i = 0; i < 5; i++) d.dot(323 + ((i / 5 + f.clock * .3) % 1) * 227, 350, 5, ink.electron)
+  d.box(164, 326, 544, 146, '#233443', '#496e84', 18, 3)
+  d.box(196, 304, 126, 74, '#244e42', ink.n, 12, 3)
+  d.box(550, 304, 126, 74, '#244e42', ink.n, 12, 3)
+  d.box(316, 310, 240, 16, '#6d5b4d', ink.oxide, 4, 2)
+  d.box(342, 226, 188, 80, '#6c382d', ink.gate, 12, 3)
+  d.line(322, 352, 550, 352, ink.one, 11)
+  for (let i = 0; i < 5; i++) d.dot(322 + ((i / 5 + f.clock * .3) % 1) * 228, 352, 6, ink.electron)
   d.restore()
-  const y = 349
-  path(d, [260, 474, 260, y, 615, y, 615, 474], material > .5 ? ink.one : ink.copper, null, 4 + blend * 4)
-  path(d, [437, 207, 437, 293], ink.gate, null, 6)
+  const y = 351
+  path(d, [258, 482, 258, y, 614, y, 614, 482], material > .5 ? ink.one : ink.copper, null, 5 + blend * 4)
+  path(d, [436, 202, 436, 294], ink.gate, null, 7)
   if (blend > .01) {
     d.save()
     d.globalAlpha *= blend
-    d.line(385, 298, 489, 298, ink.gate, 7)
-    d.line(369, 327, 505, 327, ink.one, 7)
+    d.line(380, 298, 492, 298, ink.gate, 8)
+    d.line(364, 328, 508, 328, ink.one, 8)
     d.restore()
   }
-  d.text('Gate', 437, 180, 30, ink.light)
-  d.text('Source', 260, 501, 31, ink.light)
-  d.text('Drain', 615, 501, 31, ink.light)
-  foot(d, 'One gate connection controls one path')
+  d.text('Gate', 436, 172, 34, ink.light, 'center', 700)
+  d.text('Source', 258, 514, 34, ink.light, 'center', 700)
+  d.text('Drain', 614, 514, 34, ink.light, 'center', 700)
+  footer(d, 'One gate connection controls one path')
 }
 
-function table(d, active, values, seen = 15, label = 'Output') {
-  d.box(584, 166, 254, 365, panel, edge)
-  d.text(seen === 15 ? 'Truth table' : 'Test each pair', 711, 198, 31, ink.light)
-  d.text('A    B', 649, 249, 29, ink.muted)
-  d.text(label, 774, 249, 27, ink.muted)
+function table(d, active, values, seen = 15, label = 'Output', x = 574) {
+  const w = 286
+  d.box(x, 158, w, 396, panel, '#557594', 18, 3)
+  d.text(seen === 15 ? 'Truth table' : 'Test each pair', x + w / 2, 194, 32, ink.light, 'center', 700)
+  d.line(x + 20, 222, x + w - 20, 222, '#3a546f', 2)
+  d.text('A', x + 56, 252, 30, '#bdd2e7', 'center', 700)
+  d.text('B', x + 124, 252, 30, '#bdd2e7', 'center', 700)
+  d.text(label, x + 216, 252, 29, '#bdd2e7', 'center', 700)
   for (let i = 0; i < 4; i++) {
-    const y = 294 + i * 58
-    if (i === active) d.box(603, y - 24, 215, 47, '#1a3542', ink.accent, 8)
-    d.text(`${rows[i][0]}    ${rows[i][1]}`, 649, y, 32, ink.light)
+    const y = 308 + i * 64
+    if (i === active) d.box(x + 16, y - 27, w - 32, 54, '#1b3b4c', ink.accent, 10, 3)
+    d.text(rows[i][0], x + 56, y, 35, ink.light, 'center', 700)
+    d.text(rows[i][1], x + 124, y, 35, ink.light, 'center', 700)
     const n = values[i]
-    d.text(seen >> i & 1 ? n : '–', 774, y, 32, n ? ink.one : ink.light)
+    const shown = (seen >> i) & 1
+    d.text(shown ? n : '–', x + 216, y, 36, !shown ? '#94acc4' : n ? ink.one : '#e2edf8', 'center', 700)
   }
 }
 
 function lampCircuit(d, f, a, b, parallel, seen) {
   const output = parallel ? a | b : a & b
-  title(d, parallel ? 'Either switch lights the lamp' : 'Both switches light the lamp', parallel ? 'Each branch offers its own path.' : 'Every part of the single path needs to close.')
-  const x = 289
-  const color = level(output)
+  header(d, parallel ? 'Either switch lights the lamp' : 'Both switches light the lamp', parallel ? 'Each branch offers its own path.' : 'Every part of the single path needs to close.')
+  const x = 284
+  const color = lv(output)
   const move = f.reduced || f.snapshot || !output ? null : f.clock % 2 / 2
-  path(d, [x, 218, x, 180, 82, 180, 82, 501, 503, 501, 503, 180, x + 32, 180], color, move)
-  lamp(d, x, 180, output)
+  path(d, [x, 224, x, 184, 72, 184, 72, 524, 514, 524, 514, 184, x + 36, 184], color, move, 6)
+  lamp(d, x, 184, output)
   if (parallel) {
-    path(d, [x, 218, x, 274, 179, 274, 179, 323], level(a), move)
-    path(d, [x, 274, 383, 274, 383, 323], level(b), move)
-    switchAt(d, 179, 359, a, 'A')
-    switchAt(d, 383, 359, b, 'B')
-    path(d, [179, 395, 179, 443, 383, 443, 383, 395], color, move)
-    path(d, [x, 443, x, 501], color, move)
+    path(d, [x, 224, x, 278, 174, 278, 174, 330], lv(a), move, 6)
+    path(d, [x, 278, 392, 278, 392, 330], lv(b), move, 6)
+    switchAt(d, 174, 368, a, `A = ${a}`, lv(a))
+    switchAt(d, 392, 368, b, `B = ${b}`, lv(b))
+    path(d, [174, 406, 174, 464, 392, 464, 392, 406], color, move, 6)
+    path(d, [x, 464, x, 524], color, move, 6)
   } else {
-    d.line(x, 212, x, 248, color, 5)
-    switchAt(d, x, 284, a, 'A', level(a))
-    d.line(x, 320, x, 370, color, 5)
-    switchAt(d, x, 406, b, 'B', level(b))
-    d.line(x, 442, x, 501, color, 5)
+    d.line(x, 220, x, 256, color, 6)
+    switchAt(d, x, 294, a, `A = ${a}`, lv(a))
+    d.line(x, 332, x, 386, color, 6)
+    switchAt(d, x, 424, b, `B = ${b}`, lv(b))
+    d.line(x, 462, x, 524, color, 6)
   }
-  table(d, 2 * a + b, parallel ? [0, 1, 1, 1] : [0, 0, 0, 1], seen, 'Lamp')
-  foot(d, output ? 'Closed path · lamp on' : 'Open path · lamp off', output ? ink.one : ink.muted)
+  table(d, 2 * a + b, parallel ? [0, 1, 1, 1] : [0, 0, 0, 1], seen, 'Lamp', 566)
+  footer(d, output ? 'Closed path · lamp on (1)' : 'Open path · lamp off (0)', output ? ink.one : '#c6d7e9')
 }
 
 function network(d, f, a, b, type, probe) {
@@ -94,162 +141,245 @@ function network(d, f, a, b, type, probe) {
   const parallelP = type === 'NAND'
   const parallelN = type === 'NOR'
   const y = inv ? 1 - a : type === 'NAND' ? nand(a, b) : 1 - (a | b)
-  const x = 340
-  d.text('High rail', x, 159, 28, ink.one)
-  d.line(151, 186, 527, 186, ink.one, 6)
-  d.line(151, 546, 527, 546, ink.zero, 6)
-  d.text('Low rail', x, 573, 28, ink.light)
+  const x = 330
+  const topY = 186
+  const midY = 368
+  const botY = 550
+
+  d.text('High rail (1)', x, 158, 29, ink.one, 'center', 700)
+  d.line(152, topY, 504, topY, ink.one, 7)
+  d.line(152, botY, 504, botY, '#7ca0c4', 7)
+  d.text('Low rail (0)', x, 578, 29, '#c6d7e9', 'center', 700)
+
   const move = f.snapshot || f.reduced ? null : (f.clock % 1.8) / 1.8
   for (let n = 0; n < 2; n++) {
-    const color = n ? ink.n : ink.p
+    const color = n ? nColor : pColor
     const onA = n ? a : 1 - a
     const onB = n ? b : 1 - b
-    const center = n ? 451 : 273
-    const top = n ? 366 : 186
-    const bottom = n ? 546 : 366
+    const center = n ? 459 : 277
+    const top = n ? midY : topY
+    const bottom = n ? botY : midY
     const active = n ? !y : y
     const parallel = n ? parallelN : parallelP
-    d.text(n ? 'N pull-down' : 'P pull-up', 106, center, 26, color)
+
+    d.text(n ? 'N pull-down' : 'P pull-up', 120, center - 12, 27, color, 'center', 700)
+    d.text(n ? '(closes on 1)' : '(closes on 0)', 120, center + 18, 22, '#a8bfd6', 'center', 500)
+
     if (parallel) {
       for (let k = 0; k < 2; k++) {
-        const bx = 253 + 159 * k
+        const bx = 248 + 158 * k
         const on = k ? onB : onA
-        const fuel = on ? ink.one : ink.zero
-        path(d, [x, top, bx, top, bx, center - 36], fuel, on ? move : null, 5)
-        switchAt(d, bx, center, on, k ? 'B' : 'A', color)
-        path(d, [bx, center + 36, bx, bottom, x, bottom], fuel, on ? move : null, 5)
+        const fuel = on ? ink.one : wireOff
+        path(d, [x, top, bx, top, bx, center - 36], fuel, on ? move : null, 5.5)
+        switchAt(d, bx, center, on, k ? `B=${b}` : `A=${a}`, color, .92)
+        path(d, [bx, center + 36, bx, bottom, x, bottom], fuel, on ? move : null, 5.5)
       }
     } else if (inv) {
-      path(d, [x, top, x, center - 36], active ? ink.one : ink.zero, active ? move : null, 5)
-      switchAt(d, x, center, onA, 'A', color)
-      path(d, [x, center + 36, x, bottom], active ? ink.one : ink.zero, active ? move : null, 5)
+      path(d, [x, top, x, center - 36], active ? ink.one : wireOff, active ? move : null, 5.5)
+      switchAt(d, x, center, onA, `A=${a}`, color, .96)
+      path(d, [x, center + 36, x, bottom], active ? ink.one : wireOff, active ? move : null, 5.5)
     } else {
-      const fuel = active ? ink.one : ink.zero
-      path(d, [x, top, x, center - 73], fuel, active ? move : null, 5)
-      d.save()
-      d.translate(x, center - 38); d.scale(.65, .65); switchAt(d, 0, 0, onA, 'A', color); d.restore()
-      d.save()
-      d.translate(x, center + 38); d.scale(.65, .65); switchAt(d, 0, 0, onB, 'B', color); d.restore()
-      d.line(x, center - 14, x, center + 14, fuel, 5)
-      path(d, [x, center + 62, x, bottom], fuel, active ? move : null, 5)
+      const fuel = active ? ink.one : wireOff
+      path(d, [x, top, x, center - 74], fuel, active ? move : null, 5.5)
+      switchAt(d, x, center - 40, onA, `A=${a}`, color, .78)
+      d.line(x, center - 11, x, center + 11, fuel, 5.5)
+      switchAt(d, x, center + 40, onB, `B=${b}`, color, .78)
+      path(d, [x, center + 70, x, bottom], fuel, active ? move : null, 5.5)
     }
   }
-  d.dot(x, 366, 8, level(y))
-  d.line(x, 366, 525, 366, level(y), 6)
-  d.text('Y', 545, 365, 31, ink.light)
+
+  d.dot(x, midY, 9, lv(y))
+  d.line(x, midY, 502, midY, lv(y), 6.5)
+  bitBadge(d, 530, midY, y, 50)
+  d.text('Y', 530, midY - 40, 29, ink.light, 'center', 700)
+
   if (probe !== null) {
-    const py = [186, 366, 546][probe]
-    d.wire([600, 361, 571, 361, 571, py, 525, py], ink.accent, 5)
-    d.dot(525, py, 9, ink.accent)
-    d.box(612, 178, 217, 105, '#133c43', ink.one)
-    d.box(612, 283, 217, 105, '#3b3321', ink.clock)
-    d.box(612, 388, 217, 105, dark, ink.zero)
+    const py = [topY, midY, botY][probe]
+    const px = probe === 1 ? 556 : 504
+    d.wire([604, 368, 578, 368, 578, py, px, py], ink.accent, 5.5)
+    d.dot(px, py, 9, ink.accent)
+    d.box(608, 174, 248, 118, '#143f46', ink.one, 14, 3)
+    d.box(608, 304, 248, 118, '#3f3620', ink.clock, 14, 3)
+    d.box(608, 434, 248, 118, '#0c1826', '#86a9cb', 14, 3)
     const reading = probe === 0 || (probe === 1 && y)
-    d.text('1 · high range', 720, 229, 29, ink.one)
-    d.text('Uncertain band', 720, 335, 27, ink.clock)
-    d.text('0 · low range', 720, 439, 29, ink.light)
-    d.dot(806, reading ? 259 : 469, 9, ink.accent)
+    d.text('1 · High range', 716, 224, 30, ink.one, 'center', 700)
+    d.text('valid logic high', 716, 260, 22, '#f5d2a8', 'center', 500)
+    d.text('Uncertain band', 716, 354, 29, ink.clock, 'center', 700)
+    d.text('avoid staying here', 716, 390, 22, '#e6d6a3', 'center', 500)
+    d.text('0 · Low range', 716, 484, 30, ink.light, 'center', 700)
+    d.text('valid logic low', 716, 520, 22, '#bdd2e7', 'center', 500)
+    d.glow(838, reading ? 233 : 493, 22, ink.accent)
+    d.dot(838, reading ? 233 : 493, 9, ink.accent)
+    footer(d, 'Simplified CMOS model · high and low are voltage ranges', '#c6d7e9')
   }
   return y
 }
 
-function gate(d, x, y, label, on, w = 108) {
-  d.box(x - w / 2, y - 40, w, 80, panel, level(on), 22, 4)
-  d.text(label, x, y, 29, ink.light)
+function gate(d, x, y, label, on, w = 126, h = 84) {
+  if (on) d.glow(x, y, w * .52, '#ff962f26')
+  d.box(x - w / 2, y - h / 2, w, h, panel, lv(on), 22, 4)
+  d.text(label, x, y + 1, 31, ink.light, 'center', 700)
 }
 
 function inverter(d, x, y, out) {
   d.beginPath()
-  d.moveTo(x - 37, y - 39)
-  d.lineTo(x - 37, y + 39)
-  d.lineTo(x + 39, y)
+  d.moveTo(x - 46, y - 48)
+  d.lineTo(x - 46, y + 48)
+  d.lineTo(x + 48, y)
   d.closePath()
   d.fillStyle = panel
   d.fill()
-  d.strokeStyle = level(out)
-  d.lineWidth = 4
+  d.strokeStyle = lv(out)
+  d.lineWidth = 4.5
   d.stroke()
-  d.dot(x + 48, y, 9, dark, level(out), 4)
+  d.dot(x + 59, y, 11, dark, lv(out), 4.5)
 }
 
 function symbol(d, f, a, b, type) {
   const inv = type === 'NOT'
   const output = inv ? 1 - a : type === 'NAND' ? nand(a, b) : 1 - (a | b)
   const progress = f.reduced || f.snapshot ? null : f.clock % 1.5 / 1.5
-  const x = inv ? 432 : 352
-  bit(d, 118, inv ? 347 : 306, a)
-  if (!inv) bit(d, 118, 392, b)
-  path(d, inv ? [145, 347, x - 40, 347] : [145, 306, 231, 306, 231, 333, x - 55, 333], level(a), progress)
-  if (inv) inverter(d, x, 347, output)
-  else {
-    path(d, [145, 392, 232, 392, 232, 361, x - 55, 361], level(b), progress)
-    gate(d, x, 347, type, output)
+  const x = inv ? 444 : 332
+  bitBadge(d, 104, inv ? 344 : 292, a, 60)
+  d.text('A', 104, inv ? 294 : 242, 29, '#bdd2e7', 'center', 700)
+  if (!inv) {
+    bitBadge(d, 104, 412, b, 60)
+    d.text('B', 104, 464, 29, '#bdd2e7', 'center', 700)
   }
-  path(d, [x + 57, 347, inv ? 735 : 527, 347], level(output), progress)
-  bit(d, inv ? 770 : 547, 347, output)
-  if (!inv) table(d, a * 2 + b, type === 'NAND' ? [1, 1, 1, 0] : [1, 0, 0, 0], 15, 'Y')
-  foot(d, inv ? `${a} in → ${output} out` : type === 'NAND' ? 'NAND flips AND' : 'NOR flips OR', ink.one)
+  path(d, inv ? [136, 344, x - 48, 344] : [136, 292, 214, 292, 214, 332, x - 64, 332], lv(a), progress, 6.5)
+  if (inv) inverter(d, x, 344, output)
+  else {
+    path(d, [136, 412, 214, 412, 214, 372, x - 64, 372], lv(b), progress, 6.5)
+    gate(d, x, 352, type, output, 128, 88)
+  }
+  path(d, [inv ? x + 70 : x + 64, inv ? 344 : 352, inv ? 746 : 472, inv ? 344 : 352], lv(output), progress, 6.5)
+  bitBadge(d, inv ? 780 : 504, inv ? 344 : 352, output, 60)
+  d.text('Y', inv ? 780 : 504, inv ? 294 : 302, 29, ink.light, 'center', 700)
+  if (!inv) table(d, a * 2 + b, type === 'NAND' ? [1, 1, 1, 0] : [1, 0, 0, 0], 15, 'Y', 574)
+  if (type === 'NAND') {
+    d.box(64, 514, 474, 52, '#132234', a && b ? ink.accent : '#4c6d8c', 12, 2.5)
+    d.text(a && b ? 'Trace: 1, 1 → NAND = 0 (only 1,1 gives 0)' : `Trace: ${a}, ${b} → NAND = ${output}`, 301, 540, 26, a && b ? ink.accent : ink.light, 'center', 600)
+  }
+  footer(d, inv ? `${a} in → ${output} out` : type === 'NAND' ? 'NAND flips AND · add NOT to get AND back' : 'NOR flips OR', ink.one)
+}
+
+function wirePill(d, x, y, text, on) {
+  const w = Math.max(54, text.length * 16 + 24)
+  d.box(x - w / 2, y - 19, w, 38, on ? '#1a494d' : '#101d2c', on ? ink.one : '#88aacb', 10, 2.5)
+  d.text(text, x, y + 1, 25, on ? ink.one : '#e6f0fa', 'center', 700)
 }
 
 function builders(d, f, a, b, stage, hint, xor) {
   const p = f.snapshot || f.reduced ? null : f.clock % 1.6 / 1.6
   const first = nand(a, b)
   let answer
-  title(d, xor ? 'XOR · exactly one' : 'One kind of gate is enough', xor ? 'Four NAND gates pick out the two different input rows.' : 'Reuse NAND and test the finished circuit.')
-  const ax = 114, ay = 264, by = 423
-  bit(d, ax, ay, a, 50)
-  if (stage !== 0 || xor) bit(d, ax, by, b, 50)
+  header(d, xor ? 'XOR · exactly one' : 'One kind of gate is enough', xor ? 'Four NAND gates pick out the two different input rows.' : 'Reuse NAND to build NOT, AND, and OR.')
+  const ax = 86, ay = 252, by = 418
+  bitBadge(d, ax, ay, a, 58)
+  d.text('A', ax, ay - 46, 30, '#bdd2e7', 'center', 700)
+  if (stage !== 0 || xor) {
+    bitBadge(d, ax, by, b, 58)
+    d.text('B', ax, by + 48, 30, '#bdd2e7', 'center', 700)
+  }
+
   if (xor) {
     const upper = nand(a, first), lower = nand(b, first)
     answer = nand(upper, lower)
-    path(d, [139, ay, 238, ay, 238, 326, 276, 326], level(a), p)
-    path(d, [139, by, 238, by, 238, 356, 276, 356], level(b), p)
-    path(d, [238, ay, 238, 242, 446, 242], level(a), p)
-    path(d, [238, by, 238, 440, 446, 440], level(b), p)
-    path(d, [383, 340, 416, 340, 416, 270, 446, 270], level(first), p)
-    path(d, [416, 340, 416, 411, 446, 411], level(first), p)
-    path(d, [552, 252, 610, 252, 610, 327, 657, 327], level(upper), p)
-    path(d, [552, 427, 610, 427, 610, 356, 657, 356], level(lower), p)
-    d.dot(416, 340, 7, level(first))
-    d.dot(238, ay, 7, level(a))
-    d.dot(238, by, 7, level(b))
-    gate(d, 330, 341, 'NAND', first)
-    gate(d, 499, 252, 'NAND', upper)
-    gate(d, 499, 427, 'NAND', lower)
-    gate(d, 711, 342, 'NAND', answer)
-    bit(d, 813, 342, answer, 50)
-    d.line(766, 342, 788, 342, level(answer), 5)
-    d.text('Inputs', ax, 190, 28, ink.light)
-    d.text('XOR', 813, 280, 28, ink.light)
-    d.text('00   01   10   11', 450, 510, 28, ink.muted)
-    d.text('0     1     1     0', 450, 552, 31, ink.one)
-    foot(d, `${a}${b}  ·  XOR ${answer}  ·  OR ${a | b}`, ink.light)
+    path(d, [116, ay, 198, ay, 198, 318, 240, 318], lv(a), p, 5.5)
+    path(d, [116, by, 198, by, 198, 354, 240, 354], lv(b), p, 5.5)
+    path(d, [198, ay, 198, 212, 434, 212], lv(a), p, 5.5)
+    path(d, [198, by, 198, 460, 434, 460], lv(b), p, 5.5)
+    path(d, [356, 336, 396, 336, 396, 250, 434, 250], lv(first), p, 5.5)
+    path(d, [396, 336, 396, 422, 434, 422], lv(first), p, 5.5)
+    path(d, [550, 231, 608, 231, 608, 318, 646, 318], lv(upper), p, 5.5)
+    path(d, [550, 441, 608, 441, 608, 354, 646, 354], lv(lower), p, 5.5)
+    d.dot(396, 336, 8, lv(first))
+    d.dot(198, ay, 8, lv(a))
+    d.dot(198, by, 8, lv(b))
+    gate(d, 298, 336, 'NAND', first, 116, 76)
+    gate(d, 492, 231, 'NAND', upper, 116, 76)
+    gate(d, 492, 441, 'NAND', lower, 116, 76)
+    gate(d, 704, 336, 'NAND', answer, 116, 76)
+    d.line(762, 336, 792, 336, lv(answer), 6)
+    bitBadge(d, 822, 336, answer, 60)
+    d.text('XOR', 822, 286, 31, ink.light, 'center', 700)
+    wirePill(d, 396, 336, String(first), first)
+    wirePill(d, 608, 231, String(upper), upper)
+    wirePill(d, 608, 441, String(lower), lower)
+
+    // Clean mini truth-table bar
+    d.box(164, 514, 572, 74, panel, '#4f7090', 14, 2.5)
+    const pairs = ['00', '01', '10', '11']
+    const outs = [0, 1, 1, 0]
+    for (let k = 0; k < 4; k++) {
+      const cx = 236 + k * 142
+      const active = a * 2 + b === k
+      if (active) d.box(cx - 56, 522, 112, 58, '#1b3b4c', ink.accent, 10, 2.5)
+      d.text(`${pairs[k]} → ${outs[k]}`, cx, 551, 29, active ? ink.one : '#dce8f5', 'center', 700)
+    }
+    footer(d, `Inputs ${a}, ${b}  ·  XOR = ${answer}  ·  OR = ${a | b}`, ink.light)
     return
   }
+
   const or = stage === 2
   const left = stage === 0 ? nand(a, a) : or ? nand(a, a) : first
   const right = nand(b, b)
   answer = stage === 0 ? left : or ? nand(left, right) : nand(left, left)
-  gate(d, 367, 264, 'NAND', left)
-  path(d, [139, ay, 219, ay, 219, 251, 312, 251], level(a), p)
-  if (stage !== 0 && !or) path(d, [139, by, 220, by, 220, 278, 313, 278], level(b), p)
-  else path(d, [219, 251, 219, 278, 313, 278], hint ? ink.clock : level(a), p)
-  if (or) {
-    gate(d, 367, by, 'NAND', right)
-    path(d, [139, by, 219, by, 219, 411, 313, 411], level(b), p)
-    path(d, [219, by, 219, 436, 313, 436], hint ? ink.clock : level(b), p)
+
+  const g1x = 324, g2x = 626
+  const g1y = stage === 1 ? 336 : ay
+
+  if (stage === 0) {
+    // NOT from one NAND
+    path(d, [116, ay, 206, ay, 206, ay - 18, g1x - 66, ay - 18], lv(a), p, 6)
+    path(d, [206, ay, 206, ay + 18, g1x - 66, ay + 18], hint ? ink.clock : lv(a), p, 6)
+    d.dot(206, ay, 8, lv(a))
+    gate(d, g1x, ay, 'NAND', left, 132, 86)
+    path(d, [g1x + 66, ay, 540, ay, 540, 336, 778, 336], lv(answer), p, 6.5)
+    d.text('Joined inputs act as NOT', 450, 488, 30, '#c6d7e9', 'center', 600)
+  } else if (stage === 1) {
+    // AND from NAND + NOT(NAND) — concrete 1, 1 → NAND=0 → NOT=1 trace
+    path(d, [116, ay, 204, ay, 204, g1y - 18, g1x - 66, g1y - 18], lv(a), p, 6)
+    path(d, [116, by, 204, by, 204, g1y + 18, g1x - 66, g1y + 18], lv(b), p, 6)
+    gate(d, g1x, g1y, 'NAND', left, 132, 86)
+    path(d, [g1x + 66, g1y, 514, g1y, 514, g1y - 18, g2x - 66, g1y - 18], lv(left), p, 6)
+    path(d, [514, g1y, 514, g1y + 18, g2x - 66, g1y + 18], hint ? ink.clock : lv(left), p, 6)
+    d.dot(514, g1y, 8, lv(left))
+    gate(d, g2x, g1y, 'NAND', answer, 132, 86)
+    d.text('wired as NOT', g2x, g1y + 62, 24, ink.clock, 'center', 600)
+    path(d, [g2x + 66, g1y, 778, g1y], lv(answer), p, 6.5)
+    wirePill(d, 452, g1y - 44, `NAND=${left}`, left)
+  } else {
+    // OR from 3 NANDs
+    path(d, [116, ay, 200, ay, 200, ay - 16, g1x - 66, ay - 16], lv(a), p, 5.5)
+    path(d, [200, ay, 200, ay + 16, g1x - 66, ay + 16], hint ? ink.clock : lv(a), p, 5.5)
+    d.dot(200, ay, 8, lv(a))
+    gate(d, g1x, ay, 'NAND', left, 130, 82)
+    path(d, [116, by, 200, by, 200, by - 16, g1x - 66, by - 16], lv(b), p, 5.5)
+    path(d, [200, by, 200, by + 16, g1x - 66, by + 16], hint ? ink.clock : lv(b), p, 5.5)
+    d.dot(200, by, 8, lv(b))
+    gate(d, g1x, by, 'NAND', right, 130, 82)
+    path(d, [g1x + 65, ay, 502, ay, 502, 318, g2x - 66, 318], lv(left), p, 6)
+    path(d, [g1x + 65, by, 502, by, 502, 354, g2x - 66, 354], lv(right), p, 6)
+    wirePill(d, 452, ay, String(left), left)
+    wirePill(d, 452, by, String(right), right)
+    gate(d, g2x, 336, 'NAND', answer, 132, 86)
+    path(d, [g2x + 66, 336, 778, 336], lv(answer), p, 6.5)
   }
-  if (stage > 0) {
-    gate(d, 658, 340, 'NAND', answer)
-    path(d, [422, ay, 516, ay, 516, 327, 603, 327], level(left), p)
-    if (or) path(d, [422, by, 516, by, 516, 353, 603, 353], level(right), p)
-    else path(d, [516, 327, 516, 353, 603, 353], hint ? ink.clock : level(left), p)
-    d.line(712, 340, 786, 340, level(answer), 5)
-  } else path(d, [422, ay, 555, ay, 555, 340, 786, 340], level(answer), p)
-  bit(d, 811, 340, answer, 50)
-  d.text(['NOT', 'AND', 'OR'][stage], 811, 278, 28, ink.light)
-  d.text(stage === 0 ? 'Tie both inputs to A.' : or ? 'Invert both inputs, then NAND.' : 'Feed the first result into both inputs.', 450, 513, 31, ink.light)
-  foot(d, stage === 0 ? 'A: 01  ·  Result: 10' : or ? '00   01   10   11  →  0   1   1   1' : '00   01   10   11  →  0   0   0   1', ink.one)
+
+  bitBadge(d, 814, 336, answer, 64)
+  d.text(['NOT', 'AND', 'OR'][stage], 814, 282, 32, ink.light, 'center', 700)
+
+  // Concrete trace callout banner
+  const traceText = stage === 0
+    ? `Trace: ${a} → NAND(${a}, ${a}) = ${answer}   (NOT)`
+    : stage === 1
+      ? `Trace: ${a}, ${b} → NAND = ${left} → NOT = ${answer}   (AND)`
+      : `Trace: ${a}, ${b} → invert (${left}, ${right}) → NAND = ${answer}   (OR)`
+  d.box(106, 514, 688, 60, '#132335', ink.accent, 14, 3)
+  d.text(traceText, 450, 544, 29, ink.accent, 'center', 700)
+
+  footer(d, stage === 0 ? 'Tie both NAND inputs together to flip a bit' : stage === 1 ? 'Flipping NAND gives AND · 00→0  01→0  10→0  11→1' : 'Invert both inputs, then NAND · 00→0  01→1  10→1  11→1', ink.one)
 }
 
 export function create(ctx) {
@@ -284,7 +414,10 @@ export function create(ctx) {
         s.scene = i
         s.a = s.b = s.symbol = null
       }
-      const demoPair = i === 8 ? (p < .24 ? 2 : p < .52 ? 1 : 3) : i === 1 || i === 2 || i === 5 || i === 6 ? Math.min(3, Math.floor(p * 4.65)) : p > .5 ? 3 : 0
+      const demoPair = i === 8 ? (p < .24 ? 2 : p < .52 ? 1 : 3)
+        : i === 7 ? (p < .34 ? 0 : 3)
+        : i === 1 || i === 2 || i === 5 || i === 6 ? Math.min(3, Math.floor(p * 4.65))
+        : p > .5 ? 3 : 0
       const a = s.a ?? demoPair >> 1, b = s.b ?? demoPair & 1
       s.current = { a, b }
       group(f, i === 0, ['blend-wrap'])
@@ -299,20 +432,26 @@ export function create(ctx) {
         return lampCircuit(d, f, a, b, i === 2, seen)
       }
       if (i === 3) {
-        title(d, 'Pass a voltage along', 'A wire can carry the answer to another switch.')
+        header(d, 'Pass a voltage along', 'A wire carries a high or low voltage range to the next switch.')
         return network(d, f, a, 0, 'NOT', s.probe ?? (p < .24 ? 0 : p < .74 ? 1 : 2))
       }
       if (i <= 6) {
         const type = ['NOT', 'NAND', 'NOR'][i - 4]
-        title(d, `${type} gate`, ['One input, opposite output.', 'Both N switches must close to pull Y low.', 'Either N switch can pull Y low.'][i - 4])
+        header(d, `${type} gate`, ['One input, opposite output (simplified CMOS).', 'Both N switches close on 1, 1 to pull Y low.', 'Either N switch closes to pull Y low.'][i - 4])
         s.isSymbol = i === 4 ? p > .61 : p < .18 || p > .86
         if (s.symbol ?? s.isSymbol) return symbol(d, f, a, b, type)
         const output = network(d, f, a, b, type, null)
-        if (i > 4) table(d, a * 2 + b, i === 5 ? [1, 1, 1, 0] : [1, 0, 0, 0], 15, 'Y')
-        else d.text(`A = ${a} → Y = ${output}`, 701, 365, 36, level(output))
+        if (i > 4) {
+          table(d, a * 2 + b, i === 5 ? [1, 1, 1, 0] : [1, 0, 0, 0], 15, 'Y', 574)
+          footer(d, i === 5 ? `Trace: ${a}, ${b} → NAND = ${output} · flip with NOT to make AND` : `Trace: ${a}, ${b} → NOR = ${output}`, ink.one)
+        } else {
+          d.box(592, 314, 248, 108, panel, lv(output), 16, 3)
+          d.text(`A = ${a}  →  Y = ${output}`, 716, 368, 35, lv(output), 'center', 700)
+          footer(d, 'Simplified CMOS inverter · high ↔ low', '#c6d7e9')
+        }
         return
       }
-      s.buildStage = Math.min(2, Math.floor(p * 3))
+      s.buildStage = p < .34 ? 0 : p < .86 ? 1 : 2
       builders(d, f, a, b, s.build ?? s.buildStage, s.hint, i === 8)
     }
   })
