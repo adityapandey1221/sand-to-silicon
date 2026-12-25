@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 09 · Memory
+
+Follow one bit through feedback, a clock edge, a register, rows of cells and a cache.
+Visual / accuracy / beginner clarity **7.5/9/8**. [Fixed views](evidence/paris/full/09/sheet.jpg) · [Counters](evidence/paris/full/09/metrics.json) · 33 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 08 · Adders
 
 Edit operands and step through the ripple carry. Separated the place labels from the subtitle.
