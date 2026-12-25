@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 14 · Vectors, matrices and GPUs
+
+Compare directions, work one row by one column and send a tile to parallel workers.
+Visual / accuracy / beginner clarity **7/9/8**. [Fixed views](evidence/paris/full/14/sheet.jpg) · [Counters](evidence/paris/full/14/metrics.json) · 42 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 13 · Text as numbers
 
 Inspect the seven o200k_base IDs and why a leading space matters.
