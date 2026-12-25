@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 11 · Making the chip
+
+Verified both Tiny Tapeout digests. The overview uses the actual layout, with a local 8 × 6 µm extrusion. Heights and the factory process are schematic.
+Visual / accuracy / beginner clarity **7.5/8/8**. [Fixed views](evidence/paris/full/11/sheet.jpg) · [Counters](evidence/paris/full/11/metrics.json) · 64 desktop and phone captures. WebGL peaks 74 calls and 73,896 triangles.
+
 ### 10 · The CPU
 
 Follow the four instruction bytes into the adder and back to the register. Timing is illustrative.
