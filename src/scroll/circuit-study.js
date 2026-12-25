@@ -1,21 +1,22 @@
 import { ink } from './diagram.js'
 
-export const panel = '#101c2a'
-export const edge = '#31485c'
+export const panel = '#111e2e'
+export const edge = '#415d77'
 export const dark = '#09131d'
+export const dimWire = '#557392'
 export const bits = (n, width = 4) => n.toString(2).padStart(width, '0')
-export const level = n => n ? ink.one : ink.zero
+export const level = n => n ? ink.one : dimWire
 export const clamp = n => Math.max(0, Math.min(1, n))
 export const smooth = n => { const p = clamp(n); return p * p * (3 - 2 * p) }
 export const beat = (f, start, end) => smooth((f.p - start) / (end - start))
 
 export function title(d, text, detail = '') {
-  d.text(text, 450, 77, 44, ink.light)
-  if (detail) d.text(detail, 450, 126, 28, ink.muted)
+  d.text(text, 450, 68, 43, ink.light)
+  if (detail) d.text(detail, 450, 114, 27, '#bfd0e3')
 }
 
-export function foot(d, text, color = ink.muted) {
-  d.text(text, 450, 609, 31, color)
+export function foot(d, text, color = '#bfd0e3') {
+  d.text(text, 450, 628, 31, color)
 }
 
 export function card(d, x, y, w, h, label, value, color = ink.one) {
@@ -25,10 +26,10 @@ export function card(d, x, y, w, h, label, value, color = ink.one) {
 }
 
 export function bit(d, x, y, n, size = 55) {
-  const color = n === null ? ink.muted : level(n)
-  if (n === 1) d.glow(x, y, size * .7, color)
-  d.box(x - size / 2, y - size / 2, size, size, n === 1 ? '#133e43' : dark, color, 10)
-  d.text(n ?? '–', x, y + 1, size * .61, n === 0 ? ink.light : color)
+  const color = n === null ? ink.muted : n === 1 ? ink.one : '#7a97b5'
+  if (n === 1) d.glow(x, y, size * .72, ink.one)
+  d.box(x - size / 2, y - size / 2, size, size, n === 1 ? '#133e43' : dark, color, 10, 2.5)
+  d.text(n ?? '–', x, y + 1, size * .62, n === 0 ? '#dbe7f4' : color)
 }
 
 export function word(d, x, y, n, width = 4, step = 62) {
@@ -95,33 +96,34 @@ export const add = (a, b) => additions[(a & 15) * 16 + (b & 15)]
 
 export function ripple(d, a, b, step, spread = 0, compact = false) {
   const { carry, sum } = add(a, b)
-  const origin = compact ? 271 : 244
-  const gap = compact ? 136 : 142 + spread * 24
-  const top = compact ? 221 : 229
-  const middle = top + 191
-  d.text('a', 100, top, 30, ink.light)
-  d.text('b', 100, top + 65, 30, ink.light)
-  d.text('sum', 100, middle + 105, 30, ink.light)
+  const origin = compact ? 256 : 238
+  const gap = compact ? 142 : 148 + spread * 22
+  const top = compact ? 236 : 244
+  const middle = top + 188
+  d.text('a', 96, top, 32, ink.light)
+  d.text('b', 96, top + 66, 32, ink.light)
+  d.text('sum', 96, middle + 106, 32, ink.light)
   for (let i = 3; i >= 0; i--) {
     const x = origin + (3 - i) * gap
-    d.text(8 >> (3 - i), x, top - 49, 32, ink.light)
-    bit(d, x, top, a >> i & 1, 43)
-    bit(d, x, top + 65, b >> i & 1, 43)
-    d.wire([x - 12, top + 23, x - 40, top + 25, x - 40, middle - 51, x - 16, middle - 51, x - 16, middle - 32], level(a >> i & 1), 3)
-    d.line(x + 12, top + 88, x + 12, middle - 32, level(b >> i & 1), 4)
-    d.box(x - 43, middle - 32, 86, 64, panel, step >= i + 1 ? ink.one : edge, 10)
-    d.text('ADD', x, middle, 27, ink.light)
-    d.line(x, middle + 32, x, middle + 79, step >= i + 1 ? level(sum[i]) : ink.zero, 4)
-    bit(d, x, middle + 105, step >= i + 1 ? sum[i] : null, 46)
-    const next = i === 3 ? 113 : x - gap + 43
-    smoothPath(d, x - 43, middle, next, middle, step >= i + 1 ? level(carry[i + 1]) : ink.zero, step - i - 1)
-    d.text(`C${i + 1}`, (x - 43 + next) / 2, middle - 45, 30, carry[i + 1] && step >= i + 1 ? ink.one : ink.muted)
+    d.text(8 >> (3 - i), x, top - 52, 34, ink.accent)
+    bit(d, x, top, a >> i & 1, 46)
+    bit(d, x, top + 66, b >> i & 1, 46)
+    d.wire([x - 14, top + 25, x - 44, top + 27, x - 44, middle - 54, x - 18, middle - 54, x - 18, middle - 34], level(a >> i & 1), 4)
+    d.line(x + 14, top + 90, x + 14, middle - 34, level(b >> i & 1), 4.5)
+    d.box(x - 46, middle - 34, 92, 68, panel, step >= i + 1 ? ink.one : edge, 12, 3)
+    d.text('ADD', x, middle, 29, ink.light)
+    d.line(x, middle + 34, x, middle + 79, step >= i + 1 ? level(sum[i]) : dimWire, 4.5)
+    bit(d, x, middle + 106, step >= i + 1 ? sum[i] : null, 50)
+    const next = i === 3 ? 114 : x - gap + 46
+    smoothPath(d, x - 46, middle, next, middle, step >= i + 1 ? level(carry[i + 1]) : dimWire, step - i - 1, 6.5)
+    const midX = (x - 46 + next) / 2
+    d.text(`C${i + 1}`, midX, middle - 46, 30, carry[i + 1] && step >= i + 1 ? ink.one : '#c8d6e6')
   }
-  d.line(113, middle, 113, middle - 22, step >= 4 ? level(carry[4]) : ink.zero, 4)
-  bit(d, 113, middle - 42, step >= 4 ? carry[4] : null, 40)
-  d.text('overflow', 113, middle + 41, 25, ink.muted)
-  d.line(origin + 3 * gap + 43, middle, 832, middle, ink.zero, 4)
-  d.text('C0 = 0', 805, middle + 41, 26, ink.muted)
+  d.line(114, middle, 114, middle - 24, step >= 4 ? level(carry[4]) : dimWire, 4.5)
+  bit(d, 114, middle - 46, step >= 4 ? carry[4] : null, 44)
+  d.text('overflow', 114, middle + 44, 26, '#bfd0e3')
+  d.line(origin + 3 * gap + 46, middle, 844, middle, dimWire, 4.5)
+  d.text('C0 = 0', 808, middle + 44, 28, '#bfd0e3')
 }
 
 export const instruction = Object.freeze({
@@ -144,8 +146,8 @@ export function instructionFields(d, focus = -1, dest = 10) {
 }
 
 export function locator(d, text = 'x = a + b') {
-  d.box(674, 17, 180, 38, '#201c19', '#63482f', 10)
-  d.text(text, 764, 36, 26, ink.accent)
+  d.box(704, 6, 166, 32, '#201c19', '#63482f', 9)
+  d.text(text, 787, 22, 22, ink.accent)
 }
 
 export const delaySlider = slider('ripple', 'Carry progress', 0, 400, 400)

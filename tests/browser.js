@@ -1,8 +1,9 @@
 import {chromium} from 'playwright'
 import {existsSync} from 'node:fs'
 export const origin=process.env.ORIGIN||'http://localhost:3000'
+const chromePath=process.env.CHROMIUM||['/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>existsSync(p))
 export async function browser(){
- return chromium.launch({executablePath:process.env.CHROMIUM||(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),args:['--enable-unsafe-swiftshader','--disable-dev-shm-usage']})
+ return chromium.launch({executablePath:chromePath,args:['--enable-unsafe-swiftshader','--disable-dev-shm-usage']})
 }
 export function observe(page){
  const errors=[]

@@ -8,6 +8,8 @@ import {lighting} from '../stage.js'
 import {benchmark} from '../bench.js'
 import {colors} from './palette.js'
 import {chapters,beats,total,clamp,pose,scaleBar} from './time.js'
+import {findSection,loadSectionModule} from './registry.js'
+import {renderFormula} from './formula.js'
 import './story.css'
 
 const $=s=>document.querySelector(s)
@@ -49,6 +51,7 @@ document.body.innerHTML=`<main>
     <div class="eyebrow"><b id="chapterNo"></b><span></span><strong></strong></div>
     <h1></h1>
     <p id="caption"></p>
+    <div id="formula" hidden></div>
     <button id="scroll"><i>${icon('arrow-down')}</i>Scroll to explore</button>
     <div id="widgets"></div>
     <div id="tools">${button('reset','Reset this experiment','rotate-ccw','Reset')}<span>${icon('move-horizontal')} Drag to turn</span></div>
@@ -69,7 +72,7 @@ document.body.innerHTML=`<main>
   <output id="loading" hidden></output>
   <dialog><form method="dialog">${button('close','Close','x')}</form><div id="panel"></div></dialog>
   </div>
-  <div id="pages">${chapters.map(c=>`<section aria-label="${c.title}" id="${c.name}">${beats.filter(b=>b.ch===c.chapter).map(b=>`<div id="beat-${b.id}" style="height:${(b.end-b.start)*10}svh"><span>${b.title}. ${b.caption}</span></div>`).join('')}</section>`).join('')}</div>
+  <div id="pages">${chapters.map(c=>`<section aria-label="${c.title}" id="${c.name}">${beats.filter(b=>b.ch===c.chapter).map(b=>`<div id="beat-${b.id}"${b.predict?' class="predict"':''} style="height:${(b.end-b.start)*10}svh"><span>${b.title}. ${b.caption}</span></div>`).join('')}</section>`).join('')}</div>
 </main>`
 createIcons({icons:{BookOpen,Maximize,Minimize,ArrowDown,ArrowRight,ArrowLeft,X,RotateCcw,Play,Pause,List,ChevronRight,Layers,MoveHorizontal}})
 for(const [key,value] of Object.entries(colors))document.documentElement.style.setProperty('--'+key,'#'+value.toString(16).padStart(6,'0'))
@@ -93,13 +96,11 @@ const fadeMaterial=new T.ShaderMaterial({
 const fadeTriangle=new T.Mesh(fadeGeometry,fadeMaterial)
 fadeTriangle.frustumCulled=false
 fadeScene.add(fadeTriangle)
-const modules=import.meta.glob('./{hook,electric,bits,wafer,carriers,transistor,logic,adders,memory,cpu,chip,software,tokens,vectors,training,reading,picking,network,finale}.js')
 const entries=new Map(),pending=new Map()
 function load(n){
   if(!pending.has(n)) pending.set(n,(async()=>{
     const loadStart=performance.now()
-    const path=n===2?'electric':chapters[n-1].name
-    const make=await modules['./'+path+'.js']()
+    const make=await loadSectionModule(n)
     const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.01,150)
     lighting(scene)
     const controls=document.createElement('div')
@@ -107,8 +108,7 @@ function load(n){
     controls.hidden=true
     $('#widgets').append(controls)
     const api=await make.create({scene,camera,controls,redraw})
-    
-    const item={scene,camera,controls,api,loadMs:performance.now()-loadStart,quartz:scene.getObjectByName('One quartz grain')}
+    const item={scene,camera,controls,api,captions:make.captions,formulas:make.formulas,loadMs:performance.now()-loadStart,quartz:scene.getObjectByName('One quartz grain')}
     entries.set(n,item)
     return item
   })().catch(error=>{
@@ -117,7 +117,7 @@ function load(n){
   }))
   return pending.get(n)
 }
-let mobile=false,w=0,h=0,span=0,at=0,target=0,expectedScroll=scrollY,current
+let mobile=false,w=0,h=0,span=0,at=0,target=0,expectedScroll=scrollY,current,baselinePrograms=0
 let playing=false,raf=0,last=0,idle=0,requestId=0,scrolling=false
 let cachedCut,fadeTexture
 let orbit={x:0,y:0}
@@ -129,7 +129,7 @@ function resize(){
   w=stage.clientWidth;h=stage.clientHeight
   mobile=w/h<1.04
   stage.classList.toggle('compact',mobile)
-  const ratio=scale*(bench?1:Math.min(devicePixelRatio,mobile?2:1.5))
+  const ratio=scale*(bench?1:Math.min(devicePixelRatio,mobile?1.25:1.5))
   renderer.setSize(Math.round((bench?2940:w)*ratio),Math.round((bench?1666:h)*ratio),false)
   if(fadeTexture&&(fadeTexture.image.width!==canvas.width||fadeTexture.image.height!==canvas.height))disposeFadeTexture()
   span=document.documentElement.scrollHeight-innerHeight
@@ -141,7 +141,7 @@ function copy(state){
   const hero=beat===beats[0],first=beat.i===0
   stage.classList.toggle('intro',hero)
   $('#chapterNo').textContent=chapter.num??pad(beat.ch)
-  const api=entries.get(beat.ch).api
+  const entry=entries.get(beat.ch),api=entry.api
   $('#drawing').hidden=!api.diagram
   $('#model').style.visibility=api.diagram&&!api.hybrid?'hidden':''
   $('#tools span').hidden=!!api.diagram&&!api.hybrid
@@ -149,7 +149,8 @@ function copy(state){
   stage.classList.toggle('extended',beat.ch>3)
   $('.eyebrow strong').textContent=chapter.title
   $('h1').innerHTML=hero?'From Sand<br> to <em>Paris</em>':first?chapter.opening:beat.title
-  $('#caption').textContent=hero?chapter.opening:beat.caption
+  $('#caption').textContent=hero?chapter.opening:(entry.captions?.[beat.id]??beat.caption)
+  renderFormula($('#formula'),api.formula?.(state)??entry.formulas?.[beat.id])
   $('#prev').disabled=hero
   $('#next').disabled=beat===beats.at(-1)
   $('#finish').hidden=beat!==beats.at(-1)
@@ -160,7 +161,7 @@ function copy(state){
   dots.forEach((d,i)=>d.classList.toggle('active',level===i))
   $('#ladder b').textContent=level<0?'':ladder[level]
   $('#ladder small').textContent=beat.ch===2?'Electricity':beat.ch===3?'Bits':''
-  for(const [k,entry] of entries)entry.controls.hidden=k!==beat.ch
+  for(const [k,e] of entries)e.controls.hidden=k!==beat.ch
 }
 function prepare(entry,state,time,reduced,snapshot=false){
   const {camera,api}=entry
@@ -326,7 +327,13 @@ function sources(){
     chapter.links.map(([text,url])=>`<a href="${url}" rel="noopener" target="_blank">${text} ↗</a>`).join('')+
     '<p>This is a simulation. Nothing you type is sent to a model.</p>')
 }
-const anchor=hash=>chapters.find(c=>c.name===hash)?.start??beats.find(b=>'beat-'+b.id===hash)?.start
+const anchor=hash=>{
+  if(!hash)return undefined
+  const clean=hash.replace(/^#/,'')
+  const sec=findSection(clean)
+  if(sec)return chapters[sec.chapter-1]?.start
+  return beats.find(b=>'beat-'+b.id===clean||b.id===clean)?.start
+}
 function wire(){
   $('#menu').onclick=menu
   $('#sources').onclick=sources
@@ -486,10 +493,12 @@ async function start(){
   resize()
   await document.fonts.ready
   const key=q.get('chapter')
-  const ch=chapters.find(c=>key&&(c.name===key||(c.num??String(c.chapter)).replace(/^0/,'')===key.replace(/^0/,'')))
+  const sec=findSection(key)
+  const ch=sec?chapters[sec.chapter-1]:undefined
   window.paris={beats,chapters,seek:jump,ready:false,get time(){return at},get metrics(){
     const {calls,triangles}=renderer.info.render
-    return {calls,triangles,textureBytes:current?textureBytes(entries.get(current.beat.ch).scene)+fadeTextureBytes():0}
+    const programs=renderer.info.programs?.length??0
+    return {calls,triangles,programs,compiled:baselinePrograms?Math.max(0,programs-baselinePrograms):0,textureBytes:current?textureBytes(entries.get(current.beat.ch).scene)+fadeTextureBytes():0}
   }}
   if(bench){await runBench(ch);return}
   loading.hidden=false
@@ -520,6 +529,7 @@ async function start(){
     renderer.setScissorTest(false)
     stage.inert=false
   }
+  baselinePrograms=renderer.info.programs?.length??0
   if(!await seek(pos))return
   wire()
   window.paris.ready=true
