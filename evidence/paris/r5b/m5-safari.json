@@ -1,0 +1,649 @@
+{
+  "tests": [
+    "hook",
+    "electricity",
+    "bits"
+  ],
+  "bench": true,
+  "preset": "native",
+  "seed": 130571,
+  "scale": 1,
+  "samples": 0,
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "devicePixelRatio": 2,
+  "chapters": [
+    {
+      "name": "hook",
+      "chapter": 1,
+      "includesOverlay": true,
+      "loadMs": 136,
+      "shaderCompileMs": 663,
+      "frameMs": {
+        "frames": 3480,
+        "avgFps": 30.012,
+        "p50": 33,
+        "p95": 34,
+        "p99": 42,
+        "worst": 48,
+        "over16_7": 3479,
+        "over33_3": 1299
+      },
+      "slowestOver33": [
+        {
+          "frame": 2370,
+          "t": 39.511,
+          "calls": 34,
+          "triangles": 317844,
+          "ms": 48,
+          "submitMs": 19,
+          "programsBefore": 21,
+          "programsAfter": 21
+        },
+        {
+          "frame": 447,
+          "t": 7.452,
+          "calls": 28,
+          "triangles": 317456,
+          "ms": 47,
+          "submitMs": 18,
+          "programsBefore": 21,
+          "programsAfter": 21
+        },
+        {
+          "frame": 750,
+          "t": 12.504,
+          "calls": 28,
+          "triangles": 317456,
+          "ms": 47,
+          "submitMs": 18,
+          "programsBefore": 21,
+          "programsAfter": 21
+        },
+        {
+          "frame": 1860,
+          "t": 31.009,
+          "calls": 28,
+          "triangles": 317456,
+          "ms": 47,
+          "submitMs": 18,
+          "programsBefore": 21,
+          "programsAfter": 21
+        },
+        {
+          "frame": 2100,
+          "t": 35.01,
+          "calls": 33,
+          "triangles": 317844,
+          "ms": 47,
+          "submitMs": 18,
+          "programsBefore": 21,
+          "programsAfter": 21
+        },
+        {
+          "frame": 648,
+          "t": 10.803,
+          "calls": 28,
+          "triangles": 317456,
+          "ms": 46,
+          "submitMs": 18,
+          "programsBefore": 21,
+          "programsAfter": 21
+        },
+        {
+          "frame": 1014,
+          "t": 16.905,
+          "calls": 28,
+          "triangles": 317456,
+          "ms": 46,
+          "submitMs": 17,
+          "programsBefore": 21,
+          "programsAfter": 21
+        },
+        {
+          "frame": 1098,
+          "t": 18.305,
+          "calls": 28,
+          "triangles": 317456,
+          "ms": 46,
+          "submitMs": 18,
+          "programsBefore": 21,
+          "programsAfter": 21
+        }
+      ],
+      "resolution": [
+        {
+          "frame": 0,
+          "w": 2940,
+          "h": 1666
+        }
+      ],
+      "drops": 0,
+      "calls": 87,
+      "triangles": 478336,
+      "textureBytes": 27096032,
+      "gpuMs": {
+        "available": false,
+        "disjoint": false,
+        "main": null,
+        "shadows": null,
+        "ao": null,
+        "bloom": null,
+        "volumetrics": null,
+        "post": null
+      },
+      "hidden": false,
+      "atTargetSize": true,
+      "fullTest": true,
+      "withinLimits": false,
+      "checkpoints": [
+        {
+          "t": 0,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 3.634,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 7.269,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 10.903,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 14.538,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 18.172,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 21.806,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 25.441,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 29.075,
+          "calls": 28,
+          "triangles": 317456
+        },
+        {
+          "t": 32.709,
+          "calls": 33,
+          "triangles": 317844
+        },
+        {
+          "t": 36.344,
+          "calls": 33,
+          "triangles": 317844
+        },
+        {
+          "t": 39.978,
+          "calls": 34,
+          "triangles": 317844
+        },
+        {
+          "t": 43.613,
+          "calls": 37,
+          "triangles": 478336
+        },
+        {
+          "t": 47.247,
+          "calls": 8,
+          "triangles": 160880
+        },
+        {
+          "t": 50.881,
+          "calls": 9,
+          "triangles": 161060
+        },
+        {
+          "t": 54.516,
+          "calls": 9,
+          "triangles": 161060
+        },
+        {
+          "t": 58,
+          "calls": 9,
+          "triangles": 161060
+        }
+      ]
+    },
+    {
+      "name": "electricity",
+      "chapter": 2,
+      "includesOverlay": true,
+      "loadMs": 78,
+      "shaderCompileMs": 49,
+      "frameMs": {
+        "frames": 7080,
+        "avgFps": 30.002,
+        "p50": 33,
+        "p95": 34,
+        "p99": 34,
+        "worst": 39,
+        "over16_7": 7080,
+        "over33_3": 2425
+      },
+      "slowestOver33": [
+        {
+          "frame": 1135,
+          "t": 18.919,
+          "calls": 59,
+          "triangles": 15116,
+          "ms": 39,
+          "submitMs": 2,
+          "programsBefore": 34,
+          "programsAfter": 34
+        },
+        {
+          "frame": 706,
+          "t": 11.768,
+          "calls": 78,
+          "triangles": 41532,
+          "ms": 36,
+          "submitMs": 2,
+          "programsBefore": 34,
+          "programsAfter": 34
+        },
+        {
+          "frame": 578,
+          "t": 9.635,
+          "calls": 78,
+          "triangles": 41532,
+          "ms": 35,
+          "submitMs": 2,
+          "programsBefore": 34,
+          "programsAfter": 34
+        },
+        {
+          "frame": 1125,
+          "t": 18.753,
+          "calls": 59,
+          "triangles": 15116,
+          "ms": 35,
+          "submitMs": 3,
+          "programsBefore": 34,
+          "programsAfter": 34
+        },
+        {
+          "frame": 1335,
+          "t": 22.253,
+          "calls": 60,
+          "triangles": 15118,
+          "ms": 35,
+          "submitMs": 2,
+          "programsBefore": 34,
+          "programsAfter": 34
+        },
+        {
+          "frame": 1356,
+          "t": 22.603,
+          "calls": 60,
+          "triangles": 15118,
+          "ms": 35,
+          "submitMs": 2,
+          "programsBefore": 34,
+          "programsAfter": 34
+        },
+        {
+          "frame": 1845,
+          "t": 30.754,
+          "calls": 54,
+          "triangles": 13362,
+          "ms": 35,
+          "submitMs": 2,
+          "programsBefore": 34,
+          "programsAfter": 34
+        },
+        {
+          "frame": 2490,
+          "t": 41.506,
+          "calls": 119,
+          "triangles": 30234,
+          "ms": 35,
+          "submitMs": 2,
+          "programsBefore": 34,
+          "programsAfter": 34
+        }
+      ],
+      "resolution": [
+        {
+          "frame": 0,
+          "w": 2940,
+          "h": 1666
+        }
+      ],
+      "drops": 0,
+      "calls": 223,
+      "triangles": 94784,
+      "textureBytes": 23162233,
+      "gpuMs": {
+        "available": false,
+        "disjoint": false,
+        "main": null,
+        "shadows": null,
+        "ao": null,
+        "bloom": null,
+        "volumetrics": null,
+        "post": null
+      },
+      "hidden": false,
+      "atTargetSize": true,
+      "fullTest": true,
+      "withinLimits": false,
+      "checkpoints": [
+        {
+          "t": 0,
+          "calls": 78,
+          "triangles": 41532
+        },
+        {
+          "t": 7.384,
+          "calls": 78,
+          "triangles": 41532
+        },
+        {
+          "t": 14.769,
+          "calls": 74,
+          "triangles": 41524
+        },
+        {
+          "t": 22.153,
+          "calls": 60,
+          "triangles": 15118
+        },
+        {
+          "t": 29.538,
+          "calls": 54,
+          "triangles": 13362
+        },
+        {
+          "t": 36.922,
+          "calls": 54,
+          "triangles": 13362
+        },
+        {
+          "t": 44.306,
+          "calls": 119,
+          "triangles": 30234
+        },
+        {
+          "t": 51.691,
+          "calls": 109,
+          "triangles": 65174
+        },
+        {
+          "t": 59.075,
+          "calls": 139,
+          "triangles": 73334
+        },
+        {
+          "t": 66.459,
+          "calls": 137,
+          "triangles": 73330
+        },
+        {
+          "t": 73.844,
+          "calls": 109,
+          "triangles": 65490
+        },
+        {
+          "t": 81.228,
+          "calls": 109,
+          "triangles": 65490
+        },
+        {
+          "t": 88.613,
+          "calls": 107,
+          "triangles": 65170
+        },
+        {
+          "t": 95.997,
+          "calls": 74,
+          "triangles": 41524
+        },
+        {
+          "t": 103.381,
+          "calls": 76,
+          "triangles": 41528
+        },
+        {
+          "t": 110.766,
+          "calls": 107,
+          "triangles": 65170
+        },
+        {
+          "t": 118,
+          "calls": 111,
+          "triangles": 65178
+        }
+      ]
+    },
+    {
+      "name": "bits",
+      "chapter": 3,
+      "includesOverlay": true,
+      "loadMs": 195,
+      "shaderCompileMs": 95,
+      "frameMs": {
+        "frames": 6660,
+        "avgFps": 30,
+        "p50": 33,
+        "p95": 34,
+        "p99": 34,
+        "worst": 59,
+        "over16_7": 6656,
+        "over33_3": 2300
+      },
+      "slowestOver33": [
+        {
+          "frame": 5127,
+          "t": 85.463,
+          "calls": 87,
+          "triangles": 199534,
+          "ms": 59,
+          "submitMs": 39,
+          "programsBefore": 36,
+          "programsAfter": 36
+        },
+        {
+          "frame": 2142,
+          "t": 35.705,
+          "calls": 37,
+          "triangles": 74834,
+          "ms": 55,
+          "submitMs": 38,
+          "programsBefore": 36,
+          "programsAfter": 36
+        },
+        {
+          "frame": 4416,
+          "t": 73.611,
+          "calls": 88,
+          "triangles": 199536,
+          "ms": 55,
+          "submitMs": 38,
+          "programsBefore": 36,
+          "programsAfter": 36
+        },
+        {
+          "frame": 3633,
+          "t": 60.559,
+          "calls": 38,
+          "triangles": 74836,
+          "ms": 52,
+          "submitMs": 35,
+          "programsBefore": 36,
+          "programsAfter": 36
+        },
+        {
+          "frame": 240,
+          "t": 4.001,
+          "calls": 7,
+          "triangles": 12474,
+          "ms": 41,
+          "submitMs": 1,
+          "programsBefore": 36,
+          "programsAfter": 36
+        },
+        {
+          "frame": 387,
+          "t": 6.451,
+          "calls": 8,
+          "triangles": 12476,
+          "ms": 39,
+          "submitMs": 1,
+          "programsBefore": 36,
+          "programsAfter": 36
+        },
+        {
+          "frame": 4292,
+          "t": 71.544,
+          "calls": 39,
+          "triangles": 87298,
+          "ms": 38,
+          "submitMs": 1,
+          "programsBefore": 36,
+          "programsAfter": 36
+        },
+        {
+          "frame": 780,
+          "t": 13.002,
+          "calls": 8,
+          "triangles": 12476,
+          "ms": 37,
+          "submitMs": 12,
+          "programsBefore": 36,
+          "programsAfter": 36
+        }
+      ],
+      "resolution": [
+        {
+          "frame": 0,
+          "w": 2940,
+          "h": 1666
+        }
+      ],
+      "drops": 0,
+      "calls": 88,
+      "triangles": 199536,
+      "textureBytes": 28568886,
+      "gpuMs": {
+        "available": false,
+        "disjoint": false,
+        "main": null,
+        "shadows": null,
+        "ao": null,
+        "bloom": null,
+        "volumetrics": null,
+        "post": null
+      },
+      "hidden": false,
+      "atTargetSize": true,
+      "fullTest": true,
+      "withinLimits": false,
+      "checkpoints": [
+        {
+          "t": 0,
+          "calls": 7,
+          "triangles": 12474
+        },
+        {
+          "t": 6.951,
+          "calls": 8,
+          "triangles": 12476
+        },
+        {
+          "t": 13.902,
+          "calls": 8,
+          "triangles": 12476
+        },
+        {
+          "t": 20.853,
+          "calls": 8,
+          "triangles": 12476
+        },
+        {
+          "t": 27.804,
+          "calls": 8,
+          "triangles": 12476
+        },
+        {
+          "t": 34.755,
+          "calls": 19,
+          "triangles": 37418
+        },
+        {
+          "t": 41.706,
+          "calls": 18,
+          "triangles": 37416
+        },
+        {
+          "t": 48.657,
+          "calls": 19,
+          "triangles": 37418
+        },
+        {
+          "t": 55.608,
+          "calls": 18,
+          "triangles": 37416
+        },
+        {
+          "t": 62.559,
+          "calls": 19,
+          "triangles": 37418
+        },
+        {
+          "t": 69.51,
+          "calls": 34,
+          "triangles": 74828
+        },
+        {
+          "t": 76.461,
+          "calls": 44,
+          "triangles": 99768
+        },
+        {
+          "t": 83.413,
+          "calls": 44,
+          "triangles": 99768
+        },
+        {
+          "t": 90.364,
+          "calls": 44,
+          "triangles": 99768
+        },
+        {
+          "t": 97.315,
+          "calls": 44,
+          "triangles": 99768
+        },
+        {
+          "t": 104.266,
+          "calls": 7,
+          "triangles": 908
+        },
+        {
+          "t": 111,
+          "calls": 9,
+          "triangles": 946
+        }
+      ]
+    }
+  ]
+}
