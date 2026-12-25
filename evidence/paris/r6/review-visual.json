@@ -1,0 +1,28 @@
+{
+  "review": "Independent visual comparison against Branch reference stills",
+  "scores_out_of_10": {
+    "lighting": 7,
+    "materials": 6,
+    "composition": 7,
+    "motion": 6,
+    "labels": 7,
+    "atmosphere": 7,
+    "overall": 7
+  },
+  "assessment": {
+    "lighting": "Consistent dark blue stage and warm highlights, with convincing bulb glow and edge light. Branch uses more varied neutral studio lighting and stronger object modeling.",
+    "materials": "The phone, sand and circuit parts have attractive texture and gloss, but the diagrammatic switches, wireframe hand and faceted quartz look more illustrative and simplified than Branch's detailed industrial and microscopic models.",
+    "composition": "Clear persistent left narrative and right visual balance with generous negative space. Branch more often lets the object occupy the frame and varies camera distance and viewpoint; this presentation feels more like a fixed interactive dashboard.",
+    "motion": "The 10 fps montage shows changing particles, controls and objects, and repeated dark fades between scenes. Motion within many shots is subtle; some intermediate fades briefly superimpose incompatible objects. The montage is an edited slice, so scene jumps should not all be interpreted as live cuts.",
+    "labels": "Large explanatory headings and main diagram labels are legible in desktop stills. Small annotations and helper text become crowded on complex scenes; some labels lie directly over objects, such as the switch and 64 demo switches.",
+    "atmosphere": "Cohesive cinematic blue and amber palette with depth, particles and a technical grid. Branch is more varied and industrial, with neutral gray environments and detailed scale changes."
+  },
+  "defects_and_limitations": [
+    "Some diagram labels overlap physical objects, especially Switch in the circuit and 64 demo switches on the phone outline.",
+    "The eight-bit pattern display is very dense and its individual entries are too small to comfortably read at montage scale.",
+    "The quartz is visibly low-poly and opaque compared with a natural crystalline material; the sand pile on the hand reads as a separate granular overlay.",
+    "Transitions in the supplied montage include brief dark and ghosted intermediate frames, notably hand to circuit and drawing to phone outline; montage edit boundaries cannot be reliably attributed to live playback.",
+    "Mobile landing is readable and avoids obvious clipping, though its hero and content consume most of the viewport; no mobile interaction states were supplied."
+  ],
+  "evidence": "Six lock sheets, desktop and mobile stills, selected full-size stills, 10 fps contact sheets of slice.mp4, and Branch reference stills. Motion judged only from the supplied edited slice."
+}

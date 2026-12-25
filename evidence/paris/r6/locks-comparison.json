@@ -1,0 +1,398 @@
+{
+  "baseline": "r5b",
+  "candidate": "r6",
+  "dimensions": [
+    1200,
+    750
+  ],
+  "metric": "Per-pixel absolute RGB channel difference, averaged across all pixels and channels (0\u2013255). Near-black pixels have all channels <= 8.",
+  "tileCount": 48,
+  "meanAbsoluteRgbError": 0.000423,
+  "pixelIdenticalCount": 42,
+  "tiles": [
+    {
+      "file": "01.01-1.jpg",
+      "storySeconds": 1,
+      "meanAbsoluteRgbError": 0.003705,
+      "maxAbsoluteRgbError": 67,
+      "baselineNearBlackPixelFraction": 0.001026,
+      "candidateNearBlackPixelFraction": 0.001026
+    },
+    {
+      "file": "01.01-2.jpg",
+      "storySeconds": 13,
+      "meanAbsoluteRgbError": 0.001412,
+      "maxAbsoluteRgbError": 44,
+      "baselineNearBlackPixelFraction": 0.00194,
+      "candidateNearBlackPixelFraction": 0.00194
+    },
+    {
+      "file": "01.02-1.jpg",
+      "storySeconds": 16,
+      "meanAbsoluteRgbError": 0.00144,
+      "maxAbsoluteRgbError": 45,
+      "baselineNearBlackPixelFraction": 0.001746,
+      "candidateNearBlackPixelFraction": 0.001746
+    },
+    {
+      "file": "01.02-2.jpg",
+      "storySeconds": 23,
+      "meanAbsoluteRgbError": 0.003513,
+      "maxAbsoluteRgbError": 62,
+      "baselineNearBlackPixelFraction": 0.001697,
+      "candidateNearBlackPixelFraction": 0.001697
+    },
+    {
+      "file": "01.03-1.jpg",
+      "storySeconds": 26,
+      "meanAbsoluteRgbError": 0.003354,
+      "maxAbsoluteRgbError": 55,
+      "baselineNearBlackPixelFraction": 0.001821,
+      "candidateNearBlackPixelFraction": 0.001821
+    },
+    {
+      "file": "01.03-2.jpg",
+      "storySeconds": 35,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.052521,
+      "candidateNearBlackPixelFraction": 0.052521
+    },
+    {
+      "file": "01.04-1.jpg",
+      "storySeconds": 38,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.052617,
+      "candidateNearBlackPixelFraction": 0.052617
+    },
+    {
+      "file": "01.04-2.jpg",
+      "storySeconds": 45,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 9.9e-05,
+      "candidateNearBlackPixelFraction": 9.9e-05
+    },
+    {
+      "file": "01.05-1.jpg",
+      "storySeconds": 48,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.00012,
+      "candidateNearBlackPixelFraction": 0.00012
+    },
+    {
+      "file": "01.05-2.jpg",
+      "storySeconds": 56,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.000121,
+      "candidateNearBlackPixelFraction": 0.000121
+    },
+    {
+      "file": "02.01-1.jpg",
+      "storySeconds": 59,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 6.8e-05,
+      "candidateNearBlackPixelFraction": 6.8e-05
+    },
+    {
+      "file": "02.01-2.jpg",
+      "storySeconds": 70,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 6e-05,
+      "candidateNearBlackPixelFraction": 6e-05
+    },
+    {
+      "file": "02.02-1.jpg",
+      "storySeconds": 73,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 7.8e-05,
+      "candidateNearBlackPixelFraction": 7.8e-05
+    },
+    {
+      "file": "02.02-2.jpg",
+      "storySeconds": 82,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 3.7e-05,
+      "candidateNearBlackPixelFraction": 3.7e-05
+    },
+    {
+      "file": "02.03-1.jpg",
+      "storySeconds": 85,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 4.2e-05,
+      "candidateNearBlackPixelFraction": 4.2e-05
+    },
+    {
+      "file": "02.03-2.jpg",
+      "storySeconds": 94,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 3.9e-05,
+      "candidateNearBlackPixelFraction": 3.9e-05
+    },
+    {
+      "file": "02.04-1.jpg",
+      "storySeconds": 97,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 1.4e-05,
+      "candidateNearBlackPixelFraction": 1.4e-05
+    },
+    {
+      "file": "02.04-2.jpg",
+      "storySeconds": 105,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 9e-06,
+      "candidateNearBlackPixelFraction": 9e-06
+    },
+    {
+      "file": "02.05-1.jpg",
+      "storySeconds": 108,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 5.7e-05,
+      "candidateNearBlackPixelFraction": 5.7e-05
+    },
+    {
+      "file": "02.05-2.jpg",
+      "storySeconds": 117,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 4.3e-05,
+      "candidateNearBlackPixelFraction": 4.3e-05
+    },
+    {
+      "file": "02.06-1.jpg",
+      "storySeconds": 120,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 3.9e-05,
+      "candidateNearBlackPixelFraction": 3.9e-05
+    },
+    {
+      "file": "02.06-2.jpg",
+      "storySeconds": 128,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 4e-05,
+      "candidateNearBlackPixelFraction": 4e-05
+    },
+    {
+      "file": "02.07-1.jpg",
+      "storySeconds": 131,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 4.2e-05,
+      "candidateNearBlackPixelFraction": 4.2e-05
+    },
+    {
+      "file": "02.07-2.jpg",
+      "storySeconds": 139,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 4.1e-05,
+      "candidateNearBlackPixelFraction": 4.1e-05
+    },
+    {
+      "file": "02.08-1.jpg",
+      "storySeconds": 142,
+      "meanAbsoluteRgbError": 0.006868,
+      "maxAbsoluteRgbError": 169,
+      "baselineNearBlackPixelFraction": 5.1e-05,
+      "candidateNearBlackPixelFraction": 5.1e-05
+    },
+    {
+      "file": "02.08-2.jpg",
+      "storySeconds": 150,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 6e-05,
+      "candidateNearBlackPixelFraction": 6e-05
+    },
+    {
+      "file": "02.09-1.jpg",
+      "storySeconds": 153,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 4.6e-05,
+      "candidateNearBlackPixelFraction": 4.6e-05
+    },
+    {
+      "file": "02.09-2.jpg",
+      "storySeconds": 162,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 4.4e-05,
+      "candidateNearBlackPixelFraction": 4.4e-05
+    },
+    {
+      "file": "02.10-1.jpg",
+      "storySeconds": 165,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 6e-05,
+      "candidateNearBlackPixelFraction": 6e-05
+    },
+    {
+      "file": "02.10-2.jpg",
+      "storySeconds": 174,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 4.3e-05,
+      "candidateNearBlackPixelFraction": 4.3e-05
+    },
+    {
+      "file": "03.01-1.jpg",
+      "storySeconds": 177,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.001681,
+      "candidateNearBlackPixelFraction": 0.001681
+    },
+    {
+      "file": "03.01-2.jpg",
+      "storySeconds": 187,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.001684,
+      "candidateNearBlackPixelFraction": 0.001684
+    },
+    {
+      "file": "03.02-1.jpg",
+      "storySeconds": 190,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.001488,
+      "candidateNearBlackPixelFraction": 0.001488
+    },
+    {
+      "file": "03.02-2.jpg",
+      "storySeconds": 199,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.001376,
+      "candidateNearBlackPixelFraction": 0.001376
+    },
+    {
+      "file": "03.03-1.jpg",
+      "storySeconds": 202,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.001372,
+      "candidateNearBlackPixelFraction": 0.001372
+    },
+    {
+      "file": "03.03-2.jpg",
+      "storySeconds": 211,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.004093,
+      "candidateNearBlackPixelFraction": 0.004093
+    },
+    {
+      "file": "03.04-1.jpg",
+      "storySeconds": 214,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.0028,
+      "candidateNearBlackPixelFraction": 0.0028
+    },
+    {
+      "file": "03.04-2.jpg",
+      "storySeconds": 223,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.002796,
+      "candidateNearBlackPixelFraction": 0.002796
+    },
+    {
+      "file": "03.05-1.jpg",
+      "storySeconds": 226,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.002739,
+      "candidateNearBlackPixelFraction": 0.002739
+    },
+    {
+      "file": "03.05-2.jpg",
+      "storySeconds": 236,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.002717,
+      "candidateNearBlackPixelFraction": 0.002717
+    },
+    {
+      "file": "03.06-1.jpg",
+      "storySeconds": 239,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.00175,
+      "candidateNearBlackPixelFraction": 0.00175
+    },
+    {
+      "file": "03.06-2.jpg",
+      "storySeconds": 249,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.00223,
+      "candidateNearBlackPixelFraction": 0.00223
+    },
+    {
+      "file": "03.07-1.jpg",
+      "storySeconds": 252,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.002864,
+      "candidateNearBlackPixelFraction": 0.002864
+    },
+    {
+      "file": "03.07-2.jpg",
+      "storySeconds": 261,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.002897,
+      "candidateNearBlackPixelFraction": 0.002897
+    },
+    {
+      "file": "03.08-1.jpg",
+      "storySeconds": 264,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.000823,
+      "candidateNearBlackPixelFraction": 0.000823
+    },
+    {
+      "file": "03.08-2.jpg",
+      "storySeconds": 273,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 0.000776,
+      "candidateNearBlackPixelFraction": 0.000776
+    },
+    {
+      "file": "03.09-1.jpg",
+      "storySeconds": 276,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 3e-05,
+      "candidateNearBlackPixelFraction": 3e-05
+    },
+    {
+      "file": "03.09-2.jpg",
+      "storySeconds": 285,
+      "meanAbsoluteRgbError": 0.0,
+      "maxAbsoluteRgbError": 0,
+      "baselineNearBlackPixelFraction": 1.9e-05,
+      "candidateNearBlackPixelFraction": 1.9e-05
+    }
+  ]
+}

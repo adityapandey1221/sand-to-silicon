@@ -1,5 +1,51 @@
 # From Sand to Silicon · Progress
 
+## BENCH NEEDED
+
+The pre-optimization M5 receipt records a full native-size Safari run at 2940 × 1666 (device pixel ratio 2), with Low Power Mode off. Safari reported Version 27.2 and macOS 10.15.7 in its user agent. The report is [M5 Safari](evidence/paris/r5b/m5-safari.json); its file timestamp is 2026-12-24 19:45:55 -0500. All 17,220 chapter frames completed with the tab visible, no resolution drops and the target buffer maintained. Every chapter averaged about 30 fps and had p95 33–34 ms, and all three chapters missed the 60 fps gate. The near-30 cadence may come from requestAnimationFrame itself; it does not establish a clock or power cause. The benchmark source now measures 60 non-drawing `requestAnimationFrame` callbacks and CPU submission time (`rafBaseline` and `submitMs`, commit `a61c974`).
+
+| Chapter | Frames | Load / compile (ms) | FPS avg | p50 / p95 / p99 / worst (ms) | >16.7 / >33.3 ms | Drops / hidden | Peak calls / triangles / texture bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| Hook | 3,480 | 136 / 663 | 30.012 | 33 / 34 / 42 / 48 | 3,479 / 1,299 | 0 / no | 87 / 478,336 / 27,096,032 |
+| Electricity | 7,080 | 78 / 49 | 30.002 | 33 / 34 / 34 / 39 | 7,080 / 2,425 | 0 / no | 223 / 94,784 / 23,162,233 |
+| Bits | 6,660 | 195 / 95 | 30.000 | 33 / 34 / 34 / 59 | 6,656 / 2,300 | 0 / no | 88 / 199,536 / 28,568,886 |
+
+Five sampled Bits outliers were at 4.001 s (41 ms, 1 ms submit), 35.705 s (55 ms, 38 ms submit), 60.559 s (52 ms, 35 ms submit), and 73.611 s (55 ms, 38 ms submit); the 85.463 s frame was slowest at 59 ms (39 ms submit). Some Bits poses had expensive synchronous submission. The near-30 fps cadence may reflect browser pacing, and the limiting clock remains uncertain. GPU timers were unavailable in all chapters. The baseline check below should come first; there is no need to repeat another full 30 fps run before it.
+
+First run one short [Chapter 3 diagnostic](https://sand-to-silicon.vercel.app/?bench=1&chapter=3&samples=60&preset=native&scale=1) in each browser, including Safari and Chrome, with a consistent power source and Low Power Mode off. Use Chrome with hardware acceleration on, 100% zoom and a 60 Hz display. Keep the benchmark visible with DevTools closed. Compare the 60-callback `rafBaseline` with the chapter sample timing. If callback cadence is steady at 60 fps, run the [full native benchmark](https://sand-to-silicon.vercel.app/?bench=1&preset=native&scale=1) in that browser. Record each browser version and power source/setting with the result.
+
+R6 also removes the waiting-dot full-texture invalidations (8 → 0 verified) and reduces indexing from 60 to 12 vertices per 20-facet grain across 12,500 grains. The 18 native-size fade samples show one GPU copy on entry to a fade and reuse of one 19,592,160-byte texture, with zero raster copies, pixel reads or `finish()` calls. A settled 19-draw sample at 211.69 s rose to 38 while caching the destination at 211.705 s and returned to 20 on the cached fade at 212.35 s. Directional fade comparisons were identical at settled endpoints; moving frames differed by mean absolute RGB 0.316 (max 2) at 213 and 0.474 (max 3) at 263, with all but about 5.5 pixels per million within two RGB levels. [Fade direction comparison](evidence/paris/r6/fades/desktop-direction-comparison.json) · [Native-size counters](evidence/paris/r6/fades/native-size-after.json)
+
+The production build passed. The initial serial suite passed 16 of 18 checks. After restoring benchmark disposal, the final build passed all six targeted reruns, including the initial Journey timeout and Paris benchmark failure. The single-chapter benchmark and a four-sample all-chapter benchmark both completed. Production verified READY at `02421f9` (GPU fades) following `14cffcd` (Hook). The deployed index matched the local production build.
+
+### R6 · Cloud benchmark and capture comparison
+
+Both cloud fixtures used software-rendered Headless Chrome 156 at 735 × 417, seed 130571, native preset and eight samples per chapter. The runs had unequal load and the sparse samples make p95 equal to the worst frame. All sampled frames exceeded 33.3 ms. Both fixtures kept their resolution and had no available GPU timing. These figures cannot establish native M5 performance or isolate a speedup. [R5.1 cloud JSON](evidence/paris/r5b/cloud.json) · [R6 cloud JSON](evidence/paris/r6/cloud.json)
+
+| Section | p50 (ms) R5.1 → R6 | p95 (ms) R5.1 → R6 | Calls | Triangles | Estimated texture bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hook | 1243.5 → 1105.6 | 2252.5 → 1230.9 | 87 → 88 | 474,096 → 474,096 | 8,729,852 → 8,729,852 |
+| Electricity | 265.6 → 228.5 | 533.4 → 576.3 | 137 → 137 | 77,652 → 77,653 | 4,796,053 → 4,796,053 |
+| Bits | 267.9 → 371.9 | 672.8 → 1176.3 | 44 → 44 | 99,768 → 99,768 | 8,976,726 → 8,976,726 |
+
+Of 48 paired 1200 × 750 views, 42 were pixel-identical. Mean absolute RGB difference across all views was 0.000423 on a 0–255 scale. The largest view mean was 0.006868 at 142 s, concentrated at the resistance slider thumb. The five other differing views changed near the phone cursor or animated reply dots. Near-black pixel coverage matched across all 48 pairs. [Fixed views](evidence/paris/r6/locks/) · [48-view comparison](evidence/paris/r6/locks-comparison.json) · [Evidence index](evidence/paris/r6/README.md)
+
+[R6 landing](https://sand-to-silicon.vercel.app/review/landing.jpg) · [Quartz](https://sand-to-silicon.vercel.app/review/quartz.jpg) · [Electricity](https://sand-to-silicon.vercel.app/review/electric.jpg) · [Bits](https://sand-to-silicon.vercel.app/review/bits.jpg) · [Mobile](https://sand-to-silicon.vercel.app/review/mobile.jpg) · [Clip](https://sand-to-silicon.vercel.app/review/slice.mp4)
+
+### R6 · Independent capture reviews
+
+Ratings varied across reviewers despite unchanged captions and nearly identical fixed poses. The stills and edited 10 fps montage provide limited evidence about live interaction and motion.
+
+| Review | Scores out of 10 | Gate |
+| --- | --- | --- |
+| Visual and motion | Overall 7, lighting 7, materials 6, composition 7, motion 6, labels 7, atmosphere 7 | Open. Overall target 8 |
+| Accuracy | Hook 8, Electricity 9, Bits 9 | No confirmed factual errors. No overall score reported |
+| Beginner clarity | Hook 8, Electricity 8, Bits 8 | Open in every chapter. Target 9 each |
+
+- The visual review flagged simple materials, crowded switch annotations, a dense eight-bit grid and brief ghosted montage frames. [Visual review](evidence/paris/r6/review-visual.json)
+- The accuracy review flagged a possible phone-versus-server implication in the opening and identified simplifications in the quartz, circuit and bit examples. [Accuracy review](evidence/paris/r6/review-accuracy.json)
+- The clarity review flagged the screen-dot-to-chip jump, the pressure analogy and the dense grid and lower-byte mapping. [Clarity review](evidence/paris/r6/review-clarity.json)
+
 ### R5.1 · Corrected ruler, captions and review clip
 
 The stage ruler now stays at hand scale throughout 01.05 and labels the hand separately from the enlarged quartz. The Paris browser regression checks `Hand · 2 cm` at both locks. The captions distinguish the phone’s waiting indicator from computing chips, spell out circuit units, identify the bitmap’s displayed byte as the bottom two rows and connect transistor voltage states to calculation. The new review clip fades through dark between selected shots, avoiding the earlier montage’s overlapping headlines. The source commit `3fd3d2ec13adbeb24194c4c8c307b602f7e5154f` was verified READY. The production build and all three targeted tests passed, including the ruler, cross-chapter controls and per-chapter benchmark. The ten-test serial suite passed in R5. [Live preview](https://sand-to-silicon.vercel.app/)
@@ -28,10 +74,10 @@ Both isolated fixtures used Headless Chrome 156, software rendering, native pres
 | Electricity | 290.0 → 533.4 | 137 | 77,652 | 4,796,053 |
 | Bits | 401.1 → 672.8 | 44 | 99,768 | 8,976,726 |
 
-Section 04 remains at the storyboard stage. The visual gate, Hook and Electricity clarity gates, and physical M5 performance gate remain open at the Sections 01–03 checkpoint. [BENCH NEEDED](#bench-needed)
+Section 04 remains at the storyboard stage. The visual gate, Hook and Electricity clarity gates, and physical M5 performance gate remain open at the Sections 01–03 checkpoint. [Current BENCH NEEDED](#bench-needed)
 
 
-## BENCH NEEDED
+### Archived R5 BENCH NEEDED request
 
 The physical checkpoint for the R5.1 source at `3fd3d2ec13adbeb24194c4c8c307b602f7e5154f` is open. On an M5 MacBook Air, use Chrome at 100% zoom with hardware acceleration on, Low Power Mode off, and a 60 Hz display. Keep one benchmark tab in the foreground with DevTools closed. Run the native preset at scale 1, without the `samples` parameter, to measure the full path at 2940 × 1666.
 

@@ -1,0 +1,28 @@
+{
+  "perspective": "Novice 16-year-old; blind review of rendered stills only, not an interaction or motion test.",
+  "chapters": [
+    {
+      "chapter": "01 The Question",
+      "clarity_score": 8,
+      "in_my_own_words": "A question sent to ChatGPT triggers electrical signals in tiny switches. Those switches are made on silicon, which can come from quartz sand, after purification and manufacturing.",
+      "predicted_change": "Increasing Magnify should enlarge a waiting dot; tilting the hand should change its orientation. Selecting the manufacturing cards should explain the chosen step.",
+      "obstacles": ["The enlarged waiting dot looks like screen pixels, so the jump from a displayed dot to switches in chips could be mistaken for a literal view inside the chip.", "The phone framing could imply that the phone's own switches run ChatGPT; the actual computing location is not explained in these stills.", "The three manufacturing cards communicate the sequence but omit how quartz becomes pure silicon, as their note acknowledges."]
+    },
+    {
+      "chapter": "02 Electricity",
+      "clarity_score": 8,
+      "in_my_own_words": "A complete circuit lets charge move and light the bulb. Voltage pushes charge, current measures charge per second, and resistance limits the current. Copper has electrons that can drift more freely than in glass.",
+      "predicted_change": "Closing the switch lights the bulb; cutting the wire stops current. With resistance fixed, raising voltage increases current; with voltage fixed, raising resistance reduces it.",
+      "obstacles": ["The water analogy helps, but the pressure gauges and pump do not explicitly show where pressure is higher or lower.", "The distinction between fast electrical influence and slow electron drift is stated but difficult to infer from two static images.", "The cyan dots and 3D atom models are stylized; a beginner may read their positions as literal electron orbits."]
+    },
+    {
+      "chapter": "03 Bits",
+      "clarity_score": 8,
+      "in_my_own_words": "A switch can stand for 0 or 1. More switches double the number of possible patterns each time. Place values convert binary patterns to numbers, and agreed codes can give patterns meanings such as letters or pixels.",
+      "predicted_change": "Turning on the 4 and 1 switches gives 101, or 5. Adding a third switch doubles four patterns to eight; changing a picture pixel should change its corresponding bit.",
+      "obstacles": ["The jump from 3 to 8 switches makes the pattern grid very dense and difficult to read at sheet scale.", "ASCII 65 means A is clear, but why a particular number represents a letter depends on the idea of an agreed code, not the switches themselves.", "The 16-pixel picture uses two bytes while only eight switches are shown; the explanation says the bottom two rows but the mapping takes careful reading.", "The final 64-switch illustration is explicitly a demo, but it does not quantify the scale difference from real chips or explain how switches perform calculations."]
+    }
+  ],
+  "readability": "Desktop full-size headline and body text are legible in the sampled images, with some small labels and notes. The mobile landing is legible; later mobile chapters were not available in the reviewed stills.",
+  "overall": "The visual sequence supports useful predictions and builds from a familiar question to circuits and binary. The main conceptual gaps are the screen-dot-to-chip transition and where ChatGPT computation happens. Static images cannot establish whether controls, motion, or mobile chapter layouts work as intended."
+}

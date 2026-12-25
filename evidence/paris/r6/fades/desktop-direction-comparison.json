@@ -1,0 +1,58 @@
+[
+  {
+    "sample": "213-end",
+    "meanAbsoluteRgbDelta": 0.0,
+    "maxAbsoluteRgbDelta": 0,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": true
+  },
+  {
+    "sample": "213-forward",
+    "meanAbsoluteRgbDelta": 0.31635,
+    "maxAbsoluteRgbDelta": 2,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": false
+  },
+  {
+    "sample": "213-reverse",
+    "meanAbsoluteRgbDelta": 0.31635,
+    "maxAbsoluteRgbDelta": 2,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": false
+  },
+  {
+    "sample": "213-start",
+    "meanAbsoluteRgbDelta": 0.0,
+    "maxAbsoluteRgbDelta": 0,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": true
+  },
+  {
+    "sample": "263-end",
+    "meanAbsoluteRgbDelta": 0.0,
+    "maxAbsoluteRgbDelta": 0,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": true
+  },
+  {
+    "sample": "263-forward",
+    "meanAbsoluteRgbDelta": 0.473711,
+    "maxAbsoluteRgbDelta": 3,
+    "pixelsWithinTwo": 0.9999944842801985,
+    "pixelIdentical": false
+  },
+  {
+    "sample": "263-reverse",
+    "meanAbsoluteRgbDelta": 0.473711,
+    "maxAbsoluteRgbDelta": 3,
+    "pixelsWithinTwo": 0.9999944842801985,
+    "pixelIdentical": false
+  },
+  {
+    "sample": "263-start",
+    "meanAbsoluteRgbDelta": 0.0,
+    "maxAbsoluteRgbDelta": 0,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": true
+  }
+]

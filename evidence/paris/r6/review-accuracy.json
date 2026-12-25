@@ -1,0 +1,20 @@
+{
+  "scope": "Blind review of r6 locks sheets 1–6 and landing, electric, bits, mobile, and quartz stills. Scores are educational accuracy out of 10; only chapters 1–3 appear in these supplied images.",
+  "chapters": [
+    {"chapter": 1, "title": "The Question", "score_out_of_10": 8, "findings": [
+      {"type": "potentially misleading implication", "location": "01.03–01.05", "detail": "The phone image followed by chips running ChatGPT can suggest that the answer is computed entirely on the phone. ChatGPT generally sends the request over a network for server-side model inference; the phone also performs local processing. A brief cloud/server distinction would clarify this."},
+      {"type": "teaching simplification", "location": "01.05", "detail": "Quartz contains silicon chemically bound to oxygen; converting silica to ultra-pure silicon, growing a crystal and fabricating chips requires many intermediate steps. The page explicitly says many manufacturing steps are omitted, so the sequence is acceptable as an overview."}
+    ]},
+    {"chapter": 2, "title": "Electricity", "score_out_of_10": 9, "findings": [
+      {"type": "teaching simplification", "location": "02.05–02.08", "detail": "The pressure analogy and I = V/R are suitable for the stated fixed-resistance model. An incandescent filament's resistance changes with temperature, so the displayed linear current values should be understood as an idealized fixed-resistance circuit."},
+      {"type": "teaching simplification", "location": "02.02–02.04", "detail": "Spheres and dots are schematic: conduction electrons in copper are delocalized, and glass is an amorphous insulating material rather than a regular array with electrons literally frozen in place."},
+      {"type": "teaching simplification", "location": "02.10", "detail": "An unbroken loop is needed for sustained current in this simple DC circuit; transient and capacitive currents in other circuits are outside the model."}
+    ]},
+    {"chapter": 3, "title": "Bits", "score_out_of_10": 9, "findings": [
+      {"type": "teaching simplification", "location": "03.02, 03.09", "detail": "Dark/lit and low/high are explicitly chosen representations of bits. Transistors control currents and voltages in circuits; a transistor is not inherently one stored bit, and logic voltage conventions can differ."},
+      {"type": "teaching simplification", "location": "03.07–03.08", "detail": "ASCII 65 is uppercase A and the displayed 01000001 is correct; ASCII is a 7-bit code commonly carried in an 8-bit byte. One bit per pixel is valid for the shown two-color example, not all images."}
+    ]}
+  ],
+  "confirmed_factual_errors": [],
+  "limitations": "Static captures do not establish the behavior of animations or controls between the shown states. No later chapters are visible in the permitted evidence; they are not scored."
+}

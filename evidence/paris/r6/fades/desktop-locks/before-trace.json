@@ -1,0 +1,464 @@
+[
+  {
+    "t": 211.69,
+    "elapsed": 61.5,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 19
+    },
+    "metrics": {
+      "calls": 19,
+      "triangles": 37418,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 211.705,
+    "elapsed": 653.8999999985099,
+    "counters": {
+      "rasterCopy": 1,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 37
+    },
+    "metrics": {
+      "calls": 37,
+      "triangles": 74834,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 212.35,
+    "elapsed": 14.300000000745058,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 19
+    },
+    "metrics": {
+      "calls": 19,
+      "triangles": 37418,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 213,
+    "elapsed": 74.10000000149012,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 18
+    },
+    "metrics": {
+      "calls": 18,
+      "triangles": 37416,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 214,
+    "elapsed": 2.100000001490116,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 18
+    },
+    "metrics": {
+      "calls": 18,
+      "triangles": 37416,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 236.54,
+    "elapsed": 23.600000001490116,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 19
+    },
+    "metrics": {
+      "calls": 19,
+      "triangles": 37418,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 236.559,
+    "elapsed": 442.9000000022352,
+    "counters": {
+      "rasterCopy": 1,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 38
+    },
+    "metrics": {
+      "calls": 38,
+      "triangles": 74836,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 237.25,
+    "elapsed": 14.399999998509884,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 19
+    },
+    "metrics": {
+      "calls": 19,
+      "triangles": 37418,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 238,
+    "elapsed": 14.699999999254942,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 19
+    },
+    "metrics": {
+      "calls": 19,
+      "triangles": 37418,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 239,
+    "elapsed": 2.600000001490116,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 19
+    },
+    "metrics": {
+      "calls": 19,
+      "triangles": 37418,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 249.59,
+    "elapsed": 54.5,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 44
+    },
+    "metrics": {
+      "calls": 44,
+      "triangles": 99768,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 249.611,
+    "elapsed": 494.19999999925494,
+    "counters": {
+      "rasterCopy": 1,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 88
+    },
+    "metrics": {
+      "calls": 88,
+      "triangles": 199536,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 250.3,
+    "elapsed": 2.600000001490116,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 44
+    },
+    "metrics": {
+      "calls": 44,
+      "triangles": 99768,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 251,
+    "elapsed": 36.69999999925494,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 44
+    },
+    "metrics": {
+      "calls": 44,
+      "triangles": 99768,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 252,
+    "elapsed": 6,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 44
+    },
+    "metrics": {
+      "calls": 44,
+      "triangles": 99768,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 261.44,
+    "elapsed": 2,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 44
+    },
+    "metrics": {
+      "calls": 44,
+      "triangles": 99768,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 261.463,
+    "elapsed": 966.7999999970198,
+    "counters": {
+      "rasterCopy": 1,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 87
+    },
+    "metrics": {
+      "calls": 87,
+      "triangles": 199534,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 262.25,
+    "elapsed": 1.6000000014901161,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 44
+    },
+    "metrics": {
+      "calls": 44,
+      "triangles": 99768,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 263,
+    "elapsed": 16.399999998509884,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 43
+    },
+    "metrics": {
+      "calls": 43,
+      "triangles": 99766,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 264,
+    "elapsed": 2.199999999254942,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 43
+    },
+    "metrics": {
+      "calls": 43,
+      "triangles": 99766,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 262.25,
+    "elapsed": 715.6999999992549,
+    "counters": {
+      "rasterCopy": 1,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 87
+    },
+    "metrics": {
+      "calls": 87,
+      "triangles": 199534,
+      "textureBytes": 11119026
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  },
+  {
+    "t": 263,
+    "elapsed": 20.199999999254942,
+    "counters": {
+      "rasterCopy": 0,
+      "gpuCopy": 0,
+      "textureStorage": 0,
+      "reads": 0,
+      "finishes": 0,
+      "draws": 43
+    },
+    "metrics": {
+      "calls": 43,
+      "triangles": 99766,
+      "textureBytes": 8976726
+    },
+    "dimensions": [
+      965,
+      555
+    ]
+  }
+]

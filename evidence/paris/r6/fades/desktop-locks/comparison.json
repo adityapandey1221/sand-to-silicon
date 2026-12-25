@@ -1,0 +1,58 @@
+[
+  {
+    "storySeconds": 212.35,
+    "meanAbsoluteRgbDelta": 0.3163498192069621,
+    "maxAbsoluteRgbDelta": 2,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": false
+  },
+  {
+    "storySeconds": 214.0,
+    "meanAbsoluteRgbDelta": 0.0,
+    "maxAbsoluteRgbDelta": 0,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": true
+  },
+  {
+    "storySeconds": 237.25,
+    "meanAbsoluteRgbDelta": 0.47998958141815284,
+    "maxAbsoluteRgbDelta": 3,
+    "pixelsWithinTwo": 0.9999963228534657,
+    "pixelIdentical": false
+  },
+  {
+    "storySeconds": 239.0,
+    "meanAbsoluteRgbDelta": 0.0,
+    "maxAbsoluteRgbDelta": 0,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": true
+  },
+  {
+    "storySeconds": 250.3,
+    "meanAbsoluteRgbDelta": 0.2917490960348103,
+    "maxAbsoluteRgbDelta": 2,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": false
+  },
+  {
+    "storySeconds": 252.0,
+    "meanAbsoluteRgbDelta": 0.0,
+    "maxAbsoluteRgbDelta": 0,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": true
+  },
+  {
+    "storySeconds": 262.25,
+    "meanAbsoluteRgbDelta": 0.4737114665686094,
+    "maxAbsoluteRgbDelta": 3,
+    "pixelsWithinTwo": 0.9999944842801985,
+    "pixelIdentical": false
+  },
+  {
+    "storySeconds": 264.0,
+    "meanAbsoluteRgbDelta": 0.0,
+    "maxAbsoluteRgbDelta": 0,
+    "pixelsWithinTwo": 1.0,
+    "pixelIdentical": true
+  }
+]
