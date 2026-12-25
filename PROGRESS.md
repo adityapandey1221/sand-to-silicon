@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 06 · The transistor
+
+Interactive gate and drain bias, two switch types and a FinFET. Pulled the comparison camera back to keep both devices in frame.
+Visual / accuracy / beginner clarity **7/9/8**. [Fixed views](evidence/paris/full/06/sheet.jpg) · [Counters](evidence/paris/full/06/metrics.json) · 27 desktop and phone captures. WebGL peaks 148 calls and 29,476 triangles.
+
 ### 05 · Semiconductors
 
 Shared bonds, a movable hole, donor atoms and the balanced junction. Clarified that carriers can still cross.
