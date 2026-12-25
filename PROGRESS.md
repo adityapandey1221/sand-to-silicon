@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 07 · Logic gates
+
+Try switch paths, voltage, live truth tables and a NAND construction.
+Visual / accuracy / beginner clarity **7.5/9/8**. [Fixed views](evidence/paris/full/07/sheet.jpg) · [Counters](evidence/paris/full/07/metrics.json) · 27 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 06 · The transistor
 
 Interactive gate and drain bias, two switch types and a FinFET. Pulled the comparison camera back to keep both devices in frame.
