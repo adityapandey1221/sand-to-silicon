@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 08 · Adders
+
+Edit operands and step through the ripple carry. Separated the place labels from the subtitle.
+Visual / accuracy / beginner clarity **6.5/10/9**. [Fixed views](evidence/paris/full/08/sheet.jpg) · [Counters](evidence/paris/full/08/metrics.json) · 28 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 07 · Logic gates
 
 Try switch paths, voltage, live truth tables and a NAND construction.
