@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 17 · The data center
+
+Travel along a fiber into racks and an eight-accelerator server. The equipment and path are examples.
+Visual / accuracy / beginner clarity **7.5/9/9**. [Fixed views](evidence/paris/full/17/sheet.jpg) · [Counters](evidence/paris/full/17/metrics.json) · 19 desktop and phone captures. WebGL peaks 36 calls and 28,800 triangles.
+
 ### 16b · How it picks a word
 
 Replay the score calculation with France or Germany. Values are illustrative.

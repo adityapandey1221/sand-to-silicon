@@ -1,0 +1,4 @@
+{
+  "17": {"score": 9, "fix": "17.02–17.03 show one plausible Wi-Fi and fiber route, not every connection; retain the 'can' qualification. 17.05 depicts a simplified resident model: weights may be distributed across several GPUs or moved between memory tiers. The server and GPU visuals are schematic."},
+  "18": {"score": 9, "fix": "18.02–18.03: qualify the fiber route as an example; a question need not travel by light for most of every possible route. 18.05: seven pieces are specific to the tokenizer shown. 18.08–18.12: label the attention arithmetic, 5 + 3 ripple adder and register sequence as connected teaching illustrations rather than a literal trace of the GPU's calculation; tensor cores normally use specialized multiply-accumulate hardware and numerical formats. 18.11: specify the gate voltage is raised relative to the source for this n-channel example. 18.13–18.16 appropriately mark the model and probabilities as illustrative."}
+}

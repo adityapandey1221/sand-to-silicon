@@ -1,0 +1,4 @@
+{
+  "17": {"score": 7.5, "fix": "17.04–17.06: the data-center-to-GPU transition lacks visual hierarchy: the building becomes a small anonymous block and the GPU tray/package abruptly replaces it. Establish the rack/server context and use a clearer, continuous scale transition with stronger labels."},
+  "18": {"score": 7, "fix": "18.08–18.14: the zoom into computation becomes a repetitive stack of similar striped blocks; the named adder, gate, transistor and register are difficult to distinguish, while overlays obscure their geometry. Give each level a distinct, recognizable structure and clearly highlight the active component, with callouts placed outside the focal area."}
+}

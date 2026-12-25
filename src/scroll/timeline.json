@@ -4050,7 +4050,7 @@
         "M",
         "W"
       ],
-      "caption": "Your phone sends the question in bits, and light carries them most of the way.",
+      "caption": "On this route, the bits leave your phone by radio. Light carries them most of the way.",
       "note": "Radio to router, fiber on long links. Encrypted example. Software lights up.",
       "predict": "What leaves your phone?"
     },
@@ -4113,7 +4113,7 @@
         "C",
         "X"
       ],
-      "caption": "A computer splits your question into seven pieces.",
+      "caption": "With our splitter, the server turns the question into seven tokens.",
       "note": "Tokens rung. Chat formatting omitted. Open the message only at the service.",
       "predict": "What did the computer split up?"
     },
@@ -4197,7 +4197,7 @@
         "C",
         "P"
       ],
-      "caption": "The carry moves left, all the way from the ones to the eights.",
+      "caption": "Think back to 5 + 3. Our four-bit adder passes a carry from the ones to the eights.",
       "note": "Adder rung. Teaching circuit recalls a principle used inside more complex floating-point arithmetic.",
       "predict": "What travels left?"
     },
@@ -4239,7 +4239,7 @@
         "C",
         "M"
       ],
-      "caption": "Raising the gate voltage opens a path for electrons.",
+      "caption": "Here the gate voltage rises above the source voltage. A path opens for electrons.",
       "note": "Transistor and Silicon. Show a separate drain bias. From this point the camera backs out without cuts.",
       "predict": "What opens the path?"
     },
@@ -4344,7 +4344,7 @@
         "F",
         "H"
       ],
-      "caption": "In our toy example, Paris gets the top score.",
+      "caption": "Our toy model gives Paris the highest score. Sampling would mean picking by chance instead.",
       "note": "Paris 3, Berlin 1, Rome 1, eleven zeros. Keep illustrative probabilities visible. A new question must recompute the whole run.",
       "predict": "Which city wins?"
     },

@@ -78,7 +78,7 @@ function conversation(amount){
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace
   texture.anisotropy=8
-  let previousValue,previousSend,previousDots,previousPulse
+  let previousValue,previousSend,previousDots,previousPulse,previousReply
   function box(x,y,w,h,r,color){
     ctx.fillStyle=color
     ctx.beginPath()
@@ -166,7 +166,7 @@ function conversation(amount){
     `)
   }
   const dotOpacity=phase=>.73+.27*Math.cos(phase)**2
-  function paint(value,send,time,dots,caret){
+  function paint(value,send,time,dots,caret,reply=''){
     const pulse=dots?Math.round(time*20)*.3:null
     if(pulse!==previousPulse){
       previousPulse=pulse
@@ -174,7 +174,8 @@ function conversation(amount){
       else dotAlpha.value.set(0,0,0)
     }
     caretLeft.value=caret&&!send?(value?Math.min(599,70+value.length*15):104):-64
-    if(value===previousValue&&send===previousSend&&dots===previousDots)return
+    if(value===previousValue&&send===previousSend&&dots===previousDots&&reply===previousReply)return
+    previousReply=reply
     previousValue=value
     previousSend=send
     previousDots=dots
@@ -224,6 +225,7 @@ function conversation(amount){
       }
       ctx.restore()
     }
+    if(reply)lines(reply,65,774,652,58,71)
     box(40,1334,688,107,53,'#292a2c')
     if(!send&&value)lines(value,69,1378,510,32,36)
     else print('Message',121,1399,34,500,'#a9a9ad')
@@ -506,4 +508,23 @@ export function create({scene,camera,controls,redraw}){
     return {metres:.044,distance,animate:!reduced}
   }
   return {update,reset,pick}
+}
+
+// The return trip uses the same shell, screen shader and grain paths.
+export function returnPhone(scene){
+  const phone=group(scene,'The original question'),amount={value:0}
+  chassis(phone,amount)
+  const chat=conversation(amount)
+  mesh(phone,face(glassW,glassH,.17),chat.material,'Conversation',0,0,front)
+  const shine=reflection(phone,amount)
+  const dust=makeDust(scene)
+  return {phone,paint(prompt,send,time,reply,dissolve){
+    amount.value=1.2*dissolve
+    shine.shift.value=.14
+    chat.paint(prompt,send,time,!reply&&send===1,false,reply)
+    dust.visible=dissolve>0&&dissolve<1
+    dust.position.copy(phone.position)
+    dust.rotation.copy(phone.rotation)
+    dust.material.uniforms.progress.value=dissolve*1.11
+  }}
 }
