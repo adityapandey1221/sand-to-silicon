@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 13 · Text as numbers
+
+Inspect the seven o200k_base IDs and why a leading space matters.
+Visual / accuracy / beginner clarity **8/9/9**. [Fixed views](evidence/paris/full/13/sheet.jpg) · [Counters](evidence/paris/full/13/metrics.json) · 21 desktop and phone captures. WebGL peaks 0 calls and 0 triangles. The diagram uses Canvas 2D.
+
 ### 12 · Software
 
 Trace the plus sign through code, addresses, instructions, and a trip through the operating system.
