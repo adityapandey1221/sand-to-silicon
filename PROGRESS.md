@@ -11,6 +11,11 @@
 
 ## Rollout
 
+### 05 · Semiconductors
+
+Shared bonds, a movable hole, donor atoms and the balanced junction. Clarified that carriers can still cross.
+Visual / accuracy / beginner clarity **7.5/9/8**. [Fixed views](evidence/paris/full/05/sheet.jpg) · [Counters](evidence/paris/full/05/metrics.json) · 24 desktop and phone captures. WebGL peaks 51 calls and 11,970 triangles.
+
 ### 04 · Sand to wafer
 
 From selected quartz through gas purification, crystal growth, slicing and polishing. Clarified what boils and how it separates.
